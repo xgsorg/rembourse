@@ -29,6 +29,17 @@ const PRODUCTS = {
   'guide-succession-testament': { name: 'Guide — Succession et testament', nameEn: 'Guide — Estates and Wills', price: 77.99 },
   'guide-budget-dettes': { name: 'Guide — Budget et dettes', nameEn: 'Guide — Budget and Debt', price: 51.99 },
   'bundle-complet': { name: 'Bundle complet — Les 23 guides (FR + EN)', nameEn: 'Complete Bundle — All 23 Guides (FR + EN)', price: 599.99 },
+  'ebook-argent-quebec': { name: "eBook — L'Argent au Québec : budget, dettes, épargne", nameEn: 'eBook — Money in Quebec: Budget, Debt and Saving', price: 39.99 },
+  'ebook-impots-complet': { name: 'eBook — Impôts Québec + fédéral : le livre complet', nameEn: 'eBook — Quebec + Federal Taxes: The Complete Book', price: 49.99 },
+  'ebook-travailleur-autonome': { name: 'eBook — Devenir travailleur autonome au Québec', nameEn: 'eBook — Becoming Self-Employed in Quebec', price: 49.99 },
+  'ebook-immobilier': { name: 'eBook — Immobilier : locatif, flip et impôts', nameEn: 'eBook — Real Estate: Rentals, Flipping and Taxes', price: 59.99 },
+  'ebook-investir': { name: 'eBook — Investir : REER, CELI, bourse et crypto', nameEn: 'eBook — Investing: RRSP, TFSA, Stocks and Crypto', price: 49.99 },
+  'ebook-entreprise': { name: 'eBook — Entreprise : incorporation, comptabilité et taxes', nameEn: 'eBook — Business: Incorporation, Accounting and Taxes', price: 59.99 },
+  'bundle-ebooks': { name: 'Bundle eBooks — Les 6 eBooks premium (EPUB + PDF, FR + EN)', nameEn: 'eBook Bundle — All 6 Premium eBooks (EPUB + PDF, FR + EN)', price: 199.99 },
+  'cours-argent': { name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", nameEn: 'Online Course — Money in Quebec (4 Videos FR/EN)', price: 149.99 },
+  'cours-impots': { name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', nameEn: 'Online Course — Quebec + Federal Taxes (4 Videos FR/EN)', price: 179.99 },
+  'cours-business': { name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', nameEn: 'Online Course — Business & Self-Employment (4 Videos FR/EN)', price: 179.99 },
+  'bundle-cours': { name: 'Bundle cours — Les 3 cours vidéo (FR/EN)', nameEn: 'Course Bundle — All 3 Video Courses (FR/EN)', price: 399.99 },
 };
 
 /* English translations for every [data-i18n] / [data-i18n-html] element.
@@ -36,6 +47,30 @@ const PRODUCTS = {
 const I18N_EN = {
   navAria: 'Main navigation',
   navGuides: 'Guides',
+  navEbooks: 'eBooks',
+  navCours: 'Courses',
+  ebooksTitle: 'Our premium eBooks',
+  ebooksSub: 'Complete books, longer and deeper than the guides: 12 chapters, fictional examples and checklists.',
+  ebooksLangNote: 'Every eBook is delivered in EPUB + PDF, in French AND English (CAD, taxes included).',
+  bundleEbooksTag: 'Best value — save $109.95',
+  bundleEbooksTitle: 'eBook bundle — all 6 premium eBooks (EPUB + PDF, FR + EN)',
+  bundleEbooksDesc: 'All 6 eBooks: money in Quebec, complete taxes, self-employment, real estate, investing and business. Each in EPUB + PDF, in French and English. Total value of $309.94 if bought separately.',
+  bundleEbooksLi1: 'All 6 complete books, 24 files (EPUB + PDF, FR + EN)',
+  bundleEbooksLi2: 'Money, taxes, business, real estate and investing',
+  bundleEbooksLi3: 'One payment, one email delivery',
+  coursTitle: 'Our online courses',
+  coursSub: 'Every course is 4 narrated video lessons in French and 4 in English, with slides, burned-in subtitles and a written summary per module. eBooks are separate products.',
+  coursLangNote: 'Access by signed link for 365 days after your order is released (CAD, taxes included).',
+  bundleCoursTag: 'Best value — save $109.98',
+  bundleCoursTitle: 'Course bundle — all 3 video courses (FR/EN)',
+  bundleCoursDesc: 'All 3 complete video courses: Money in Quebec, Quebec + Federal Taxes and Business & Self-Employment. 24 narrated video lessons (12 FR + 12 EN) with written summaries. Total value of $509.97 if bought separately.',
+  bundleCoursLi1: 'Written summary and checklist per module',
+  bundleCoursLi2: '24 narrated video lessons with slides and subtitles',
+  bundleCoursLi3: 'Access by signed link for 365 days',
+  faq8q: 'What format are the eBooks in?',
+  faq8a: 'Every premium eBook is delivered in EPUB (for e-readers, tablets and phones) and PDF, in French AND English: 4 files per eBook, emailed after your Interac e-Transfer is received, within 24 hours.',
+  faq9q: 'How does access to the video courses work?',
+  faq9a: 'Every course is 4 narrated video lessons in French plus 4 in English, with slides, burned-in subtitles and a written summary per module. After payment is received, you get a signed access link by email, valid for 365 days, to watch the videos. eBooks are separate products.',
   navHow: 'How it works',
   navOrder: 'Order',
   heroEyebrow: 'REMBOURSÉ · Digital tax guides · Quebec & federal',
@@ -124,7 +159,8 @@ const I18N_EN = {
   closeAria: 'Close',
   promoTitle: '📣 Complete bundle — all 23 guides (FR + EN)',
   promoText: 'All <strong>23 guides</strong> in French and English for <strong>$599.99</strong> CAD, taxes included — ' +
-    'instead of $1,452.77 if bought separately. You save $852.78.',
+    'instead of $1,452.77. Also: <strong>6 premium eBooks</strong> (EPUB + PDF, FR + EN) bundled at <strong>$199.99</strong> ' +
+    '<strong>3 online video courses</strong> (FR/EN) bundled at <strong>$399.99</strong>, taxes included.',
   promoPoint1: '✓ Pay by Interac e-Transfer',
   promoPoint2: '✓ Delivered by email within 24 hours after payment is received',
   promoPoint3: '✓ Taxes included, no hidden fees',
@@ -377,6 +413,51 @@ const CARDS_EN = {
       'French PDF + English PDF included',
     ],
   },
+  'ebook-argent-quebec': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Money in Quebec', subtitle: 'Budget, debt, saving: the complete book',
+    desc: '12 chapters to take back control: financial picture, budget, emergency fund, debt payoff, credit, TFSA/RRSP and Quebec benefits.',
+    contents: ['A budget that holds, irregular expenses provisioned', 'Avalanche or snowball: paying off debt faster', 'Consumer proposals and bankruptcy explained', '90-day action plan with checklists', 'EPUB + PDF in French AND English included'],
+  },
+  'ebook-impots-complet': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Quebec + Federal Taxes', subtitle: 'The complete book of both returns',
+    desc: 'From the first T4 slip to the notice of assessment: income, deductions, credits, benefits, filing and planning.',
+    contents: ['Federal slips matched with Quebec relevés', 'Refundable credits and monthly benefits', 'Students, families, retirees, newcomers', 'Reassessments, reviews and objections', 'EPUB + PDF in French AND English included'],
+  },
+  'ebook-travailleur-autonome': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Becoming Self-Employed in Quebec', subtitle: 'Start, invoice, deduct, pay your taxes',
+    desc: 'Status, business structure, GST/QST, pricing, bookkeeping, deductible expenses, instalments and insurance.',
+    contents: ['Sole proprietorship or incorporation: the math', 'Small-supplier threshold and tax registration', 'Home office, vehicle and equipment deductions', 'Provisioning income tax and QPP from every invoice', 'EPUB + PDF in French AND English included'],
+  },
+  'ebook-immobilier': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Real Estate: Rentals, Flipping and Taxes', subtitle: 'Buy, rent, renovate, resell',
+    desc: 'Property analysis, financing, leases and the TAL, rental taxation, CCA, flipping, the anti-flipping rule and GST/QST on resale.',
+    contents: ['Net operating income and capitalization rate', 'Current expenses vs. capital expenses', 'Business income or capital gain for a flip', 'Short-term rentals and Quebec rules', 'EPUB + PDF in French AND English included'],
+  },
+  'ebook-investir': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Investing: RRSP, TFSA, Stocks and Crypto', subtitle: 'A simple, tax-efficient portfolio',
+    desc: 'Registered accounts, low-fee ETFs, asset allocation, investment taxes, prudent crypto and retirement drawdown.',
+    contents: ['TFSA, RRSP, FHSA, RESP: which account first', 'Management fees: the guaranteed negative return', 'Dividends, interest and capital gains taxed', 'Crypto: prudent share, security and taxes', 'EPUB + PDF in French AND English included'],
+  },
+  'ebook-entreprise': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Business: Incorporation, Accounting and Taxes', subtitle: 'Structure and manage without losing control',
+    desc: 'Incorporation in Quebec, governance, financial statements, GST/QST, payroll, corporate tax, cash flow and exit.',
+    contents: ['When incorporation really pays', 'Salary or dividends: the yearly trade-off', '13-week cash flow and break-even point', 'Selling or transferring: preparing the exit', 'EPUB + PDF in French AND English included'],
+  },
+  'cours-argent': {
+    tag: 'Online course — video lessons', title: 'Money in Quebec', subtitle: '4 narrated video lessons FR + 4 EN',
+    desc: 'The complete course: budget, debt, credit, emergency fund, TFSA/RRSP and a 90-day plan, in narrated video with slides and subtitles.',
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'cours-impots': {
+    tag: 'Online course — video lessons', title: 'Quebec + Federal Taxes', subtitle: '4 narrated video lessons FR + 4 EN',
+    desc: 'Both returns explained on video: slips, deductions, credits, benefits, filing and planning.',
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'cours-business': {
+    tag: 'Online course — video lessons', title: 'Business & Self-Employment', subtitle: '4 narrated video lessons FR + 4 EN',
+    desc: 'Start and run your activity: status, registration, pricing, bookkeeping, GST/QST, income tax, payroll and incorporation.',
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
 };
 
 /* Dynamic UI strings (cart, form, order result, chat). */
@@ -414,8 +495,8 @@ const STR = {
     autoDepositValue: 'oui — aucune question de sécurité',
     transferMsgLabel: 'Message du virement (obligatoire) : ',
     deliveryLabel: 'Livraison : ',
-    deliveryText: 'Vos guides vous seront envoyés manuellement par courriel sous 24 h après réception du paiement. Vérifiez aussi vos courriels indésirables.',
-    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les prix, le paiement Interac ou la livraison. (Ne transmettez jamais votre NAS ici.)',
+    deliveryText: 'Vos documents (guides, eBooks EPUB/PDF et accès aux cours vidéo) vous seront envoyés par courriel sous 24 h après réception du paiement. Vérifiez aussi vos courriels indésirables.',
+    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les eBooks, les cours vidéo, les prix, le paiement Interac ou la livraison. (Ne transmettez jamais votre NAS ici.)',
     chatError: 'Désolé, je n’ai pas pu répondre. Écrivez-nous à ligne15000@outlook.com et nous vous répondrons par courriel.',
   },
   en: {
@@ -451,8 +532,8 @@ const STR = {
     autoDepositValue: 'yes — no security question needed',
     transferMsgLabel: 'Transfer message (required): ',
     deliveryLabel: 'Delivery: ',
-    deliveryText: 'Your guides will be sent manually by email within 24 hours after your payment is received. Check your junk mail folder too.',
-    chatGreeting: 'Hello! Ask me about the guides, prices, Interac payment or delivery. Every guide includes both the French and English PDF. (Never share your SIN here.)',
+    deliveryText: 'Your documents (guides, EPUB/PDF eBooks and video course access) will be emailed within 24 hours after your payment is received. Check your junk mail folder too.',
+    chatGreeting: 'Hello! Ask me about the guides, eBooks, video courses, prices, Interac payment or delivery. Guides include FR + EN PDFs; eBooks are EPUB + PDF FR/EN. (Never share your SIN here.)',
     chatError: 'Sorry, I could not reply. Write to us at ligne15000@outlook.com and we will answer by email.',
   },
 };
