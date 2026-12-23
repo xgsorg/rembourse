@@ -43,10 +43,16 @@ const PRODUCTS = {
     name: 'Guide — Revenus locatifs',
     priceCents: 3999,
   },
+  'guide-etudiant': { id: 'guide-etudiant', name: 'Guide — Étudiant : crédits et remboursement', priceCents: 1999 },
+  'guide-nouvel-arrivant': { id: 'guide-nouvel-arrivant', name: 'Guide — Nouvel arrivant au Canada', priceCents: 2999 },
+  'guide-famille-enfants': { id: 'guide-famille-enfants', name: 'Guide — Famille et enfants', priceCents: 2999 },
+  'guide-retraite': { id: 'guide-retraite', name: 'Guide — Retraité : pensions et crédits', priceCents: 2999 },
+  'guide-crypto-investissements': { id: 'guide-crypto-investissements', name: 'Guide — Crypto et investissements', priceCents: 3999 },
+  'guide-deductions-employes': { id: 'guide-deductions-employes', name: 'Guide — Déductions des employés', priceCents: 2499 },
   'bundle-complet': {
     id: 'bundle-complet',
-    name: 'Bundle complet — Les 4 guides',
-    priceCents: 7999,
+    name: 'Bundle complet — Les 10 guides',
+    priceCents: 14999,
   },
 };
 
@@ -131,7 +137,7 @@ function validateOrder(payload) {
   if (!rawItems && typeof payload.productId === 'string') {
     rawItems = [{ id: payload.productId, qty: 1 }];
   }
-  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 10) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 11) {
     return { error: 'Veuillez choisir au moins un produit.' };
   }
 
