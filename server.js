@@ -74,29 +74,146 @@ const PRODUCTS = {
     name: 'Bundle complet — Les 23 guides (FR + EN)',
     priceCents: 59999,
   },
+  'ebook-argent-quebec': { id: 'ebook-argent-quebec', name: "eBook — L'Argent au Québec : budget, dettes, épargne", priceCents: 3999 },
+  'ebook-impots-complet': { id: 'ebook-impots-complet', name: 'eBook — Impôts Québec + fédéral : le livre complet', priceCents: 4999 },
+  'ebook-travailleur-autonome': { id: 'ebook-travailleur-autonome', name: 'eBook — Devenir travailleur autonome au Québec', priceCents: 4999 },
+  'ebook-immobilier': { id: 'ebook-immobilier', name: 'eBook — Immobilier : locatif, flip et impôts', priceCents: 5999 },
+  'ebook-investir': { id: 'ebook-investir', name: 'eBook — Investir : REER, CELI, bourse et crypto', priceCents: 4999 },
+  'ebook-entreprise': { id: 'ebook-entreprise', name: 'eBook — Entreprise : incorporation, comptabilité et taxes', priceCents: 5999 },
+  'bundle-ebooks': {
+    id: 'bundle-ebooks',
+    name: 'Bundle eBooks — Les 6 eBooks premium (EPUB + PDF, FR + EN)',
+    priceCents: 19999,
+  },
+  'cours-argent': { id: 'cours-argent', name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", priceCents: 14999 },
+  'cours-impots': { id: 'cours-impots', name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', priceCents: 17999 },
+  'cours-business': { id: 'cours-business', name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', priceCents: 17999 },
+  'bundle-cours': {
+    id: 'bundle-cours',
+    name: 'Bundle cours — Les 3 cours vidéo (FR/EN)',
+    priceCents: 39999,
+  },
 };
-const BUNDLES = { 'bundle-complet': 'CAD' };
+const GUIDE_IDS = [
+  'guide-remboursement', 'checklist-feuillets', 'guide-travailleur-autonome',
+  'guide-revenus-locatifs', 'guide-etudiant', 'guide-nouvel-arrivant',
+  'guide-famille-enfants', 'guide-retraite', 'guide-crypto-investissements',
+  'guide-deductions-employes', 'guide-dons-charite', 'guide-frais-medicaux',
+  'guide-epargne-reer-celi', 'guide-premiere-maison', 'guide-separation-divorce',
+  'guide-handicap-ciph', 'guide-acomptes-provisionnels', 'guide-erreurs-redressement',
+  'guide-audit-verification', 'guide-protection-audit', 'guide-flip-immobilier',
+  'guide-succession-testament', 'guide-budget-dettes',
+];
+const EBOOK_IDS = [
+  'ebook-argent-quebec', 'ebook-impots-complet', 'ebook-travailleur-autonome',
+  'ebook-immobilier', 'ebook-investir', 'ebook-entreprise',
+];
+const COURSE_IDS = ['cours-argent', 'cours-impots', 'cours-business'];
+// Bundles expand ONLY to their explicit member list (never to every product).
+const BUNDLES = {
+  'bundle-complet': GUIDE_IDS,
+  'bundle-ebooks': EBOOK_IDS,
+  'bundle-cours': COURSE_IDS,
+};
 const productCurrency = (prod) => (prod && prod.currency) || 'CAD';
 
-// Product -> PDF filename inside the encrypted guides archive.
+// Product -> deliverable files inside the encrypted guides archive, with labels.
+// Guides: FR PDF + EN PDF. eBooks (and the eBook inside each course):
+// FR PDF + EN PDF + FR EPUB + EN EPUB.
 const PRODUCT_PDF = {
   'guide-remboursement': 'guide-maximiser-remboursement.pdf',
   'checklist-feuillets': 'checklist-feuillets-impots.pdf',
   'guide-protection-audit': 'guide-protection-audit-declaration.pdf',
 };
-for (const id of Object.keys(PRODUCTS)) {
-  if (!BUNDLES[id] && !PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
+for (const id of GUIDE_IDS) {
+  if (!PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
 }
-// Every guide is delivered in BOTH languages: French PDF + English PDF.
-// English file = French base name + '-en.pdf' (stored flat in guides.enc).
+const PRODUCT_FILES = {};
+for (const id of GUIDE_IDS) {
+  PRODUCT_FILES[id] = [
+    { file: PRODUCT_PDF[id], label: 'FR PDF' },
+    { file: PRODUCT_PDF[id].replace(/\.pdf$/, '-en.pdf'), label: 'EN PDF' },
+  ];
+}
+function ebookFiles(id) {
+  return [
+    { file: id + '.pdf', label: 'FR PDF' },
+    { file: id + '-en.pdf', label: 'EN PDF' },
+    { file: id + '.epub', label: 'FR EPUB' },
+    { file: id + '-en.epub', label: 'EN EPUB' },
+  ];
+}
+for (const id of EBOOK_IDS) PRODUCT_FILES[id] = ebookFiles(id);
+
+// Videos live ONLY in the encrypted videos.enc part files and are streamed
+// with a signed token naming the purchased course.
+// Online courses are VIDEO LESSONS ONLY (separate from the eBooks, which are
+// their own products): 4 narrated video modules in French and 4 in English
+// (slides + burned subtitles), with a written summary/checklist per module
+// on the course page. No eBook file is included in a course.
+const COURSES = {
+  'cours-argent': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Le portrait de vos finances et le budget qui tient", titleEn: "Module 1 — Your Money Picture and a Budget That Holds",
+        pointsFr: ["Portrait complet : dettes, revenus nets, dépenses réelles", "Budget en trois blocs : fixes, variables, épargne automatique", "Dépenses irrégulières provisionnées chaque mois", "Surplus dirigé consciemment, même petit"],
+        pointsEn: ["Full picture: debts, net income, real spending", "Three-block budget: fixed, variable, automatic saving", "Irregular expenses provisioned monthly", "Surplus directed on purpose, even if small"] },
+      { id: 'm2', titleFr: "Module 2 — Dettes, crédit et remboursement stratégique", titleEn: "Module 2 — Debt, Credit and Strategic Payoff",
+        pointsFr: ["Classer les dettes par taux d'intérêt", "Avalanche ou boule de neige : une seule dette à la fois", "Minimums automatisés, paiements libérés roulés sur la suivante", "Proposition de consommateur ou faillite si la mathématique ne fonctionne plus"],
+        pointsEn: ["Rank debts by interest rate", "Avalanche or snowball: one debt at a time", "Automated minimums, freed payments rolled to the next debt", "Consumer proposal or bankruptcy if the math no longer works"] },
+      { id: 'm3', titleFr: "Module 3 — Fonds d'urgence et épargne automatique", titleEn: "Module 3 — Emergency Fund and Automatic Saving",
+        pointsFr: ["Mini-fonds de 500 $ à 1 000 $ avant le remboursement agressif", "Objectif : 3 à 6 mois de dépenses essentielles", "Fonds liquide et séparé, idéalement dans un CELI", "Cotisation de l'employeur toujours prise"],
+        pointsEn: ["Starter fund of $500 to $1,000 before aggressive payoff", "Goal: 3 to 6 months of essential expenses", "Liquid and separate, ideally in a TFSA", "Always take the employer match"] },
+      { id: 'm4', titleFr: "Module 4 — CELI, REER, aides du Québec et plan 90 jours", titleEn: "Module 4 — TFSA, RRSP, Quebec Benefits and Your 90-Day Plan",
+        pointsFr: ["CELI d'abord à revenu modeste, REER à revenu élevé", "Solidarité, allocation famille, ACE et crédit TPS/TVQ vérifiés", "Assurances, testament notarié et protection contre la fraude", "Plan 90 jours : portrait, budget, mini-fonds, bilan"],
+        pointsEn: ["TFSA first at modest income, RRSP at high income", "Solidarity, family allowance, CCB and GST/QST credit checked", "Insurance, notarial will and fraud protection", "90-day plan: picture, budget, starter fund, review"] },
+    ],
+  },
+  'cours-impots': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Deux déclarations : feuillets et documents", titleEn: "Module 1 — Two Returns: Slips and Documents",
+        pointsFr: ["Deux déclarations : T1 fédérale et TP-1 québécoise", "Chaque revenu jumelé à son feuillet (T4/Relevé 1, T5/Relevé 3…)", "Documents de crédits rassemblés avant de produire", "Feuillets manquants cherchés en ligne, aucun montant deviné"],
+        pointsEn: ["Two returns: federal T1 and Quebec TP-1", "Every income matched to its slip (T4/Relevé 1, T5/Relevé 3…)", "Credit documents gathered before filing", "Missing slips found online, no guessed amounts"] },
+      { id: 'm2', titleFr: "Module 2 — Revenus et déductions sans oubli", titleEn: "Module 2 — Income and Deductions Without Missing Anything",
+        pointsFr: ["Revenus sans feuillet déclarés quand même", "Déductions permises, prouvées et raisonnables", "REER : cotiser et déduire sont deux décisions", "Dépenses courantes vs dépenses en capital distinguées"],
+        pointsEn: ["Income without slips still reported", "Deductions allowed, proven and reasonable", "RRSP: contributing and deducting are two decisions", "Current vs. capital expenses distinguished"] },
+      { id: 'm3', titleFr: "Module 3 — Crédits, prestations et situations de vie", titleEn: "Module 3 — Credits, Benefits and Life Situations",
+        pointsFr: ["Crédits non remboursables des deux paliers vérifiés", "Dons et frais médicaux optimisés (regroupement, conjoint)", "Prestations : produire chaque année, renseignements à jour", "Étudiants, familles, retraités, nouveaux arrivants"],
+        pointsEn: ["Non-refundable credits from both levels checked", "Donations and medical expenses optimized (pooling, spouse)", "Benefits: file every year, information up to date", "Students, families, retirees, newcomers"] },
+      { id: 'm4', titleFr: "Module 4 — Produire, vérifier, corriger et planifier", titleEn: "Module 4 — File, Verify, Correct and Plan Ahead",
+        pointsFr: ["30 avril : production et paiement (15 juin autonome, solde au 30 avril)", "Résumé des deux déclarations relu avant l'envoi", "Avis de cotisation comparés, erreurs corrigées soi-même", "Planifier avant le 31 décembre : dons, pertes, REER"],
+        pointsEn: ["April 30: filing and payment (June 15 self-employed, balance April 30)", "Both return summaries reviewed before sending", "Notices of assessment compared, errors self-corrected", "Plan before December 31: donations, losses, RRSP"] },
+    ],
+  },
+  'cours-business': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Statut, forme d'entreprise et enregistrements", titleEn: "Module 1 — Status, Business Structure and Registration",
+        pointsFr: ["Statut réel : contrôle, outils, risque, clientèle", "Entreprise individuelle pour démarrer, société quand les chiffres le commandent", "Immatriculation, NEQ et permis vérifiés", "Inscription TPS/TVQ au-delà du seuil de petit fournisseur"],
+        pointsEn: ["Real status: control, tools, risk, clientele", "Sole proprietorship to start, corporation when the numbers call for it", "Registration, NEQ and permits checked", "GST/QST registration beyond the small-supplier threshold"] },
+      { id: 'm2', titleFr: "Module 2 — Prix, facturation et tenue de livres", titleEn: "Module 2 — Pricing, Invoicing and Bookkeeping",
+        pointsFr: ["Prix calculé sur les heures facturables réelles, charges incluses", "Factures complètes : numéros de taxes, échéance, conditions", "Compte d'entreprise séparé, reçus numérisés", "Réconciliation mensuelle, registres conservés six ans"],
+        pointsEn: ["Price based on real billable hours, charges included", "Complete invoices: tax numbers, due date, terms", "Separate business account, digitized receipts", "Monthly reconciliation, records kept six years"] },
+      { id: 'm3', titleFr: "Module 3 — Dépenses déductibles, TPS/TVQ et impôts", titleEn: "Module 3 — Deductible Expenses, GST/QST and Income Tax",
+        pointsFr: ["Portion d'affaires seulement, méthode documentée", "Bureau à domicile au prorata, registre de kilométrage", "Taxes perçues séparées, remises à temps", "Provisionner impôts et RRQ dès chaque encaissement"],
+        pointsEn: ["Business portion only, documented method", "Home office pro-rated, mileage log kept", "Taxes collected kept separate, remitted on time", "Provision income tax and QPP from every payment"] },
+      { id: 'm4', titleFr: "Module 4 — Croissance, paie et incorporation", titleEn: "Module 4 — Growth, Payroll and Incorporation",
+        pointsFr: ["Assurance invalidité et responsabilité adaptées", "Sous-traitants réellement autonomes, coût complet d'un employé", "Incorporation sur bénéfices durables, pas sur l'image", "Comptable consulté avant la fin d'année"],
+        pointsEn: ["Disability and liability insurance in place", "Truly independent subcontractors, full cost of an employee", "Incorporate on lasting profits, not image", "Accountant consulted before year-end"] },
+    ],
+  },
+};
+for (const id of COURSE_IDS) PRODUCT_FILES[id] = []; // video lessons only, no downloadable file
+function courseVideoFile(courseId, moduleId, lang) {
+  return courseId + '-' + moduleId + '-' + (lang === 'en' ? 'en' : 'fr') + '.mp4';
+}
+// Backward-compatible filename lists (guides FR/EN PDFs, eBooks 4 files).
 const PRODUCT_PDFS = {};
-for (const id of Object.keys(PRODUCT_PDF)) {
-  PRODUCT_PDFS[id] = [PRODUCT_PDF[id], PRODUCT_PDF[id].replace(/\.pdf$/, '-en.pdf')];
+for (const id of Object.keys(PRODUCT_FILES)) {
+  PRODUCT_PDFS[id] = PRODUCT_FILES[id].map((f) => f.file);
 }
 function expandProductIds(ids) {
   const out = [];
   for (const id of ids || []) {
-    if (BUNDLES[id]) out.push(...Object.values(PRODUCTS).filter((x) => !BUNDLES[x.id] && productCurrency(x) === BUNDLES[id]).map((x) => x.id));
+    if (BUNDLES[id]) out.push(...BUNDLES[id]);
     else if (PRODUCTS[id]) out.push(id);
   }
   return [...new Set(out)];
@@ -404,7 +521,7 @@ function validateOrder(payload) {
   if (!rawItems && typeof payload.productId === 'string') {
     rawItems = [{ id: payload.productId, qty: 1 }];
   }
-  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 30) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 40) {
     return { error: 'Veuillez choisir au moins un produit.' };
   }
 
@@ -474,7 +591,7 @@ function buildOrderResponse(order) {
     (usd ? 'Transfer message: ' : 'Message du virement : ') + interacMessage,
     '',
     usd ? 'Please email my guides after payment is received (within 24 hours).'
-        : 'Merci de m’envoyer mes guides par courriel après réception du paiement (délai 24 h).',
+        : 'Merci de m’envoyer mes documents par courriel après réception du paiement (délai 24 h).',
   ];
   const mailto =
     'mailto:' + INTERAC_EMAIL +
@@ -518,7 +635,7 @@ function buildOrderResponse(order) {
     ] : [
       '1. Cliquez sur le bouton pour envoyer votre commande par courriel (ou écrivez à ' + INTERAC_EMAIL + ' avec la référence ' + reference + ').',
       '2. Envoyez le virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL + ' avec le message : ' + interacMessage,
-      '3. Vous recevrez vos guides par courriel dans les 24 h suivant la réception du paiement.',
+      '3. Vous recevrez vos documents (guides, eBooks et accès aux cours) par courriel dans les 24 h suivant la réception du paiement.',
     ],
   };
 }
@@ -573,7 +690,7 @@ async function sendOrderEmail(response) {
     releaseLines = ['', 'RELEASE DOCS (après réception du paiement Interac seulement) :', url];
     releaseSection = {
       title: '🚀 Release docs',
-      rows: [['', 'Quand le virement Interac est reçu, cliquez le bouton : le client recevra ses PDF par courriel automatiquement. Lien valide 30 jours, ne le partagez pas.']],
+      rows: [['', 'Quand le virement Interac est reçu, cliquez le bouton : le client recevra ses documents (PDF/EPUB et accès aux cours vidéo) par courriel automatiquement. Lien valide 30 jours, ne le partagez pas.']],
       raw: '<div style="padding:16px 14px;"><a href="' + escapeHtml(url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
         'padding:15px 22px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;">✅ Paiement reçu — Release docs</a></div>',
     };
@@ -592,7 +709,7 @@ async function sendOrderEmail(response) {
     'Paiement : virement Interac de ' + response.totalFormatted + ' ' + cur + ' à ' + INTERAC_EMAIL + ' (dépôt automatique)',
     'Message du virement : ' + response.payment.message,
     '',
-    'Après réception du paiement : cliquez Release docs, le client reçoit ses liens PDF par courriel.',
+    'Après réception du paiement : cliquez Release docs, le client reçoit ses liens de téléchargement et d\'accès aux cours par courriel.',
     ...releaseLines,
     'Répondez à ce courriel pour écrire directement au client.',
   ].join('\n');
@@ -622,7 +739,7 @@ async function sendOrderEmail(response) {
     },
     {
       title: '📧 Livraison',
-      rows: [['Délai', 'Après réception du paiement : cliquez Release docs ci-dessous, le client reçoit ses liens PDF par courriel.']],
+      rows: [['Délai', 'Après réception du paiement : cliquez Release docs ci-dessous, le client reçoit ses liens de téléchargement et d\'accès aux cours par courriel.']],
     },
     ...(releaseSection ? [releaseSection] : []),
   ]);
@@ -674,7 +791,7 @@ function verifyToken(token, type) {
   if (!payload || payload.t !== type) return null;
   if (!Number.isFinite(payload.exp) || Date.now() > payload.exp) return null;
   if (!EMAIL_RE.test(String(payload.e || ''))) return null;
-  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 30) return null;
+  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 40) return null;
   if (!payload.i.every((id) => PRODUCTS[id] && !BUNDLES[id])) return null;
   if (typeof payload.r !== 'string' || !/^REMBOURSE-[A-Z0-9]{6}$/.test(payload.r)) return null;
   return payload;
@@ -740,38 +857,48 @@ function handleReleaseConfirm(req, res) {
     }
     if (!emailjsConfigured() || !releaseConfigured()) {
       return sendReleasePage(res, releasePage('Non configuré',
-        '<h1>Envoi non configuré</h1><p>Le courriel automatique n\'est pas configuré sur le serveur. Envoyez les PDF manuellement à ' + escapeHtml(payload.e) + '.</p>', 503));
+        '<h1>Envoi non configuré</h1><p>Le courriel automatique n\'est pas configuré sur le serveur. Envoyez les documents manuellement à ' + escapeHtml(payload.e) + '.</p>', 503));
     }
+    const hasCourse = payload.i.some((id) => COURSES[id]);
+    const validDays = hasCourse ? 365 : 14;
     const downloadToken = signToken({
       t: 'download', r: payload.r, e: payload.e, n: payload.n, i: payload.i,
-      exp: Date.now() + 14 * 24 * 3600 * 1000,
+      exp: Date.now() + validDays * 24 * 3600 * 1000,
     });
-    const links = payload.i.flatMap((id) => PRODUCT_PDFS[id].map((file, k) => ({
-      name: PRODUCTS[id].name + (k === 0 ? ' (FR)' : ' (EN)'),
+    const links = payload.i.flatMap((id) => PRODUCT_FILES[id].map((f) => ({
+      name: PRODUCTS[id].name + ' (' + f.label + ')',
       url: PUBLIC_BASE_URL + '/download?token=' + encodeURIComponent(downloadToken) +
-        '&p=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(file),
+        '&p=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(f.file),
     })));
-    const subject = 'Vos guides REMBOURSÉ — ' + payload.r;
+    const courseLinks = payload.i.filter((id) => COURSES[id]).map((id) => ({
+      name: PRODUCTS[id].name + ' — accès aux vidéos / video access',
+      url: PUBLIC_BASE_URL + '/cours?token=' + encodeURIComponent(downloadToken) +
+        '&c=' + encodeURIComponent(id),
+    }));
+    const allLinks = [...courseLinks, ...links];
+    const subject = 'Vos documents REMBOURSÉ — ' + payload.r;
     const message = [
       'Bonjour ' + (payload.n || '') + ',',
       '',
-      'Merci pour votre commande ' + payload.r + '. Voici vos guides en français (FR) et en anglais (EN) — liens valides 14 jours, téléchargez-les et gardez-les :',
+      'Merci pour votre commande ' + payload.r + '. Voici vos documents en français (FR) et en anglais (EN)' +
+        (hasCourse ? ', avec accès à vos cours vidéo (leçons narrées avec diapositives et sous-titres, FR + EN)' : '') +
+        ' — liens valides ' + validDays + ' jours, téléchargez vos fichiers et gardez-les :',
       '',
-      ...links.map((l) => '- ' + l.name + '\n  ' + l.url),
+      ...allLinks.map((l) => '- ' + l.name + '\n  ' + l.url),
       '',
-      'Les guides sont de l\'information générale seulement, pas un avis fiscal personnalisé.',
+      'Le contenu est de l\'information générale seulement, pas un avis fiscal personnalisé.',
       'Une question? Répondez à ce courriel ou écrivez à ' + OWNER_EMAIL + '.',
     ].join('\n');
-    const raw = '<div style="padding:16px 14px;">' + links.map((l) =>
+    const raw = '<div style="padding:16px 14px;">' + allLinks.map((l) =>
       '<p style="margin:0 0 12px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
       'padding:13px 18px;border-radius:9px;text-decoration:none;font-weight:bold;">⬇ Télécharger : ' + escapeHtml(l.name) + '</a></p>').join('') +
-      '<p style="color:#5b7186;font-size:13px;line-height:1.6;">Liens valides 14 jours. Téléchargez vos PDF et gardez-les. ' +
+      '<p style="color:#5b7186;font-size:13px;line-height:1.6;">Liens valides ' + validDays + ' jours. Téléchargez vos fichiers (PDF/EPUB) et gardez-les. ' +
       'Information générale seulement, pas un avis fiscal personnalisé.</p></div>';
     try {
       await sendEmailJS({
         name: 'REMBOURSÉ', email: OWNER_EMAIL, replyTo: OWNER_EMAIL, toEmail: payload.e,
         subject, message,
-        htmlMessage: buildHtmlEmail(subject, [{ title: '📚 Vos guides', rows: [['Commande', payload.r]], raw }]),
+        htmlMessage: buildHtmlEmail(subject, [{ title: '📚 Vos documents', rows: [['Commande', payload.r]], raw }]),
       });
     } catch {
       return sendReleasePage(res, releasePage('Échec d\'envoi',
@@ -786,25 +913,173 @@ function handleReleaseConfirm(req, res) {
 function handleDownload(req, res, url) {
   const payload = verifyToken(url.searchParams.get('token') || '', 'download');
   const id = url.searchParams.get('p') || '';
-  const file = url.searchParams.get('f') || (PRODUCT_PDFS[id] && PRODUCT_PDFS[id][0]) || '';
-  if (!payload || !payload.i.includes(id) || !PRODUCT_PDFS[id] || !PRODUCT_PDFS[id].includes(file)) {
+  const files = PRODUCT_FILES[id] || [];
+  const file = url.searchParams.get('f') || (files[0] && files[0].file) || '';
+  if (!payload || !payload.i.includes(id) || !files.some((f) => f.file === file)) {
     return sendReleasePage(res, releasePage('Lien invalide',
-      '<h1>Lien invalide ou expiré</h1><p>Ce lien de téléchargement n\'est plus valide (14 jours). Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
+      '<h1>Lien invalide ou expiré</h1><p>Ce lien de téléchargement n\'est plus valide. Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
   }
-  let pdf;
+  let data;
   try {
     const b64 = loadGuides()[file];
     if (!b64) throw new Error('absent');
-    pdf = Buffer.from(b64, 'base64');
+    data = Buffer.from(b64, 'base64');
   } catch {
     return sendReleasePage(res, releasePage('Indisponible',
-      '<h1>Guide indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
+      '<h1>Document indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
   }
+  const type = file.endsWith('.epub') ? 'application/epub+zip' : 'application/pdf';
   res.writeHead(200, {
-    ...securityHeaders(), 'Content-Type': 'application/pdf', 'Content-Length': pdf.length,
+    ...securityHeaders(), 'Content-Type': type, 'Content-Length': data.length,
     'Content-Disposition': 'attachment; filename="' + file + '"', 'Cache-Control': 'no-store',
   });
-  return res.end(req.method === 'HEAD' ? undefined : pdf);
+  return res.end(req.method === 'HEAD' ? undefined : data);
+}
+
+// --- Encrypted course videos (videos.enc part files, AES-256-GCM) --------
+// Each MP4 is encrypted individually (key derived from REMBOURSE_SECRET,
+// label 'videos'); ciphertexts are concatenated and split into part files
+// videos.enc.part001, part002, ... (<20 MB each, safe to commit). The plain
+// videos-index.json holds only filenames, offsets, IVs and tags — no content.
+// Streaming decrypts in memory (small LRU cache) and honours Range requests.
+// A valid signed download token naming the purchased course is required;
+// anything else gets 403. Plain MP4s never exist in the repo.
+const VIDEOS_INDEX_PATH = path.join(__dirname, 'videos-index.json');
+let videosIndexCache = null;
+const videoPlainCache = new Map(); // file -> Buffer, max 2 entries
+function loadVideosIndex() {
+  if (videosIndexCache) return videosIndexCache;
+  videosIndexCache = JSON.parse(fs.readFileSync(VIDEOS_INDEX_PATH, 'utf8'));
+  return videosIndexCache;
+}
+function videosConfigured() {
+  try {
+    const idx = loadVideosIndex();
+    return !!masterSecret() && idx.parts.every((part) => fs.existsSync(path.join(__dirname, part)));
+  } catch { return false; }
+}
+function readVideoCipher(entry) {
+  const idx = loadVideosIndex();
+  const chunks = [];
+  let pos = entry.offset;
+  let remaining = entry.length;
+  let partIdx = 0;
+  let partStart = 0;
+  while (remaining > 0 && partIdx < idx.parts.length) {
+    const partPath = path.join(__dirname, idx.parts[partIdx]);
+    const partSize = fs.statSync(partPath).size;
+    if (pos < partStart + partSize) {
+      const within = pos - partStart;
+      const take = Math.min(remaining, partSize - within);
+      const fd = fs.openSync(partPath, 'r');
+      const buf = Buffer.alloc(take);
+      fs.readSync(fd, buf, 0, take, within);
+      fs.closeSync(fd);
+      chunks.push(buf);
+      pos += take;
+      remaining -= take;
+    }
+    partStart += partSize;
+    partIdx++;
+  }
+  if (remaining > 0) throw new Error('archive vidéo incomplète');
+  return Buffer.concat(chunks);
+}
+function loadVideoPlain(file) {
+  if (videoPlainCache.has(file)) {
+    const buf = videoPlainCache.get(file);
+    videoPlainCache.delete(file);
+    videoPlainCache.set(file, buf);
+    return buf;
+  }
+  const entry = loadVideosIndex().files[file];
+  if (!entry) throw new Error('vidéo absente');
+  const decipher = crypto.createDecipheriv('aes-256-gcm', deriveKey('videos'),
+    Buffer.from(entry.iv, 'base64'));
+  decipher.setAuthTag(Buffer.from(entry.tag, 'base64'));
+  const plain = Buffer.concat([decipher.update(readVideoCipher(entry)), decipher.final()]);
+  if (plain.length !== entry.plainLength) throw new Error('vidéo corrompue');
+  videoPlainCache.set(file, plain);
+  while (videoPlainCache.size > 2) videoPlainCache.delete(videoPlainCache.keys().next().value);
+  return plain;
+}
+function handleCoursePage(req, res, url) {
+  const token = url.searchParams.get('token') || '';
+  const payload = verifyToken(token, 'download');
+  const courseId = url.searchParams.get('c') || '';
+  if (!payload || !COURSES[courseId] || !payload.i.includes(courseId)) {
+    return sendReleasePage(res, releasePage('Lien invalide',
+      '<h1>Lien invalide ou expiré</h1><p>Ce lien d\'accès au cours n\'est plus valide. Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
+  }
+  const course = COURSES[courseId];
+  const moduleHtml = (lang) => course.modules.map((m) =>
+    '<h2>' + escapeHtml(lang === 'en' ? m.titleEn : m.titleFr) + '</h2>' +
+    '<video controls preload="metadata" style="width:100%;max-width:860px;background:#000;border-radius:10px" src="/video?token=' +
+    encodeURIComponent(token) + '&c=' + encodeURIComponent(courseId) + '&m=' + encodeURIComponent(m.id) +
+    '&lang=' + lang + '"></video>' +
+    '<p><strong>' + (lang === 'en' ? 'Written summary / checklist:' : 'Résumé écrit / liste de contrôle :') + '</strong></p><ul>' +
+    (lang === 'en' ? m.pointsEn : m.pointsFr).map((pt) => '<li>☐ ' + escapeHtml(pt) + '</li>').join('') + '</ul>').join('');
+  const page = releasePage(PRODUCTS[courseId].name,
+    '<h1>' + escapeHtml(PRODUCTS[courseId].name) + '</h1>' +
+    '<p>Leçons vidéo narrées avec diapositives et sous-titres intégrés (français et anglais), avec résumé écrit et liste de contrôle par module. ' +
+    'Narrated video lessons with slides and burned-in subtitles (French and English), with a written summary and checklist per module. ' +
+    'Information générale seulement, pas un avis personnalisé. / General information only, not personalized advice.</p>' +
+    '<h2>🎬 Vidéos en français</h2>' + moduleHtml('fr') +
+    '<h2>🎬 Videos in English</h2>' + moduleHtml('en'));
+  const headers = { ...securityHeaders(), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
+  headers['Content-Security-Policy'] =
+    "default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'";
+  res.writeHead(page.status, headers);
+  return res.end(page.html);
+}
+function handleVideo(req, res, url) {
+  const payload = verifyToken(url.searchParams.get('token') || '', 'download');
+  const courseId = url.searchParams.get('c') || '';
+  const moduleId = url.searchParams.get('m') || '';
+  const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'fr';
+  const course = COURSES[courseId];
+  if (!payload || !course || !payload.i.includes(courseId) ||
+      !course.modules.some((m) => m.id === moduleId)) {
+    return sendReleasePage(res, releasePage('Lien invalide',
+      '<h1>Lien invalide ou expiré</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
+  }
+  let plain;
+  try {
+    plain = loadVideoPlain(courseVideoFile(courseId, moduleId, lang));
+  } catch {
+    return sendReleasePage(res, releasePage('Indisponible',
+      '<h1>Vidéo indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
+  }
+  const total = plain.length;
+  const range = String(req.headers.range || '');
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (m && (m[1] !== '' || m[2] !== '')) {
+    let start, end;
+    if (m[1] === '') { // suffix range
+      const suffix = Number(m[2]);
+      start = Math.max(0, total - suffix);
+      end = total - 1;
+    } else {
+      start = Number(m[1]);
+      end = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1);
+    }
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= total) {
+      res.writeHead(416, { ...securityHeaders(), 'Content-Range': 'bytes */' + total, 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+    const chunk = plain.subarray(start, end + 1);
+    res.writeHead(206, {
+      ...securityHeaders(), 'Content-Type': 'video/mp4', 'Content-Length': chunk.length,
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + total,
+      'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
+    });
+    return res.end(req.method === 'HEAD' ? undefined : chunk);
+  }
+  res.writeHead(200, {
+    ...securityHeaders(), 'Content-Type': 'video/mp4', 'Content-Length': total,
+    'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
+  });
+  return res.end(req.method === 'HEAD' ? undefined : plain);
 }
 
 function handleOrder(req, res) {
@@ -839,6 +1114,17 @@ function handleOrder(req, res) {
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
+  ['bundle-ebooks', ['bundle ebook', 'bundle ebooks', 'les 6 ebooks', '6 ebooks', 'tous les ebooks', 'all ebooks', 'all the ebooks']],
+  ['bundle-cours', ['bundle cours', 'les 3 cours', '3 cours', 'tous les cours', 'all courses', 'all the courses', 'bundle courses']],
+  ['cours-argent', ['cours argent', 'cours budget', 'cours finances', 'money course', 'budget course']],
+  ['cours-impots', ['cours impot', 'cours impots', 'cours fiscal', 'tax course', 'cours declaration']],
+  ['cours-business', ['cours business', 'cours autonome', 'cours entreprise', 'business course', 'self-employed course', 'self employed course']],
+  ['ebook-argent-quebec', ['ebook argent', 'livre argent', 'ebook budget', 'money ebook', 'ebook finances']],
+  ['ebook-impots-complet', ['ebook impot', 'ebook impots', 'livre impot', 'livre impots', 'tax ebook', 'ebook fiscal']],
+  ['ebook-travailleur-autonome', ['ebook autonome', 'livre autonome', 'self-employed ebook', 'self employed ebook']],
+  ['ebook-immobilier', ['ebook immobilier', 'livre immobilier', 'real estate ebook', 'ebook locatif', 'ebook flip']],
+  ['ebook-investir', ['ebook investir', 'livre investir', 'investing ebook', 'ebook bourse', 'ebook reer', 'ebook celi']],
+  ['ebook-entreprise', ['ebook entreprise', 'livre entreprise', 'business ebook', 'ebook incorporation', 'ebook comptabilite']],
   ['bundle-complet', ['bundle', 'complet', 'tous les guides', 'all guides', '23 guides', '20 guides', 'ensemble complet']],
   ['guide-flip-immobilier', ['flip', 'flipping', 'renover revendre', 'house flipping']],
   ['guide-succession-testament', ['succession', 'testament', 'heritage', 'estate', 'my will', 'a will', 'wills', 'deces', 'liquidateur']],
@@ -867,12 +1153,14 @@ const CHAT_PRODUCT_KEYWORDS = [
 function normalizeChatText(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-function chatGuideList() {
-  return Object.values(PRODUCTS)
-    .filter((p) => !BUNDLES[p.id])
+function chatProductList(ids) {
+  return ids.map((id) => PRODUCTS[id])
     .map((p) => '• ' + p.name + ' — ' + formatMoney(p.priceCents, productCurrency(p)) + ' ' + productCurrency(p))
     .join('\n');
 }
+function chatGuideList() { return chatProductList(GUIDE_IDS); }
+function chatEbookList() { return chatProductList(EBOOK_IDS); }
+function chatCourseList() { return chatProductList(COURSE_IDS); }
 function chatReply(rawMessage, lang) {
   const en = lang === 'en';
   const t = normalizeChatText(rawMessage);
@@ -884,8 +1172,8 @@ function chatReply(rawMessage, lang) {
     ? 'Payment: Interac e-Transfer to ' + INTERAC_EMAIL + ' (autodeposit, no security question). In the transfer message, always write your order reference + your email (e.g. REMBOURSE-XXXXXX — you@example.com).'
     : 'Paiement : virement Interac à ' + INTERAC_EMAIL + ' (dépôt automatique, aucune question de sécurité). Dans le message du virement, indiquez toujours votre référence de commande + votre courriel (ex. REMBOURSE-XXXXXX — vous@exemple.com).';
   const deliveryLine = en
-    ? 'Delivery is manual by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF.'
-    : 'La livraison est manuelle par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais.';
+    ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each eBook includes EPUB + PDF in French and English; each online course is 4 narrated video lessons in French and 4 in English (slides with burned-in subtitles, written summary per module); eBooks are separate products.'
+    : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook inclut EPUB + PDF en français et en anglais; chaque cours en ligne comprend 4 leçons vidéo narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés.';
   const contactLine = en
     ? 'For anything else, write to ' + OWNER_EMAIL + '.'
     : 'Pour toute autre question, écrivez à ' + OWNER_EMAIL + '.';
@@ -914,25 +1202,68 @@ function chatReply(rawMessage, lang) {
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
     if (has(...keywords)) {
       const p = PRODUCTS[id];
-      if (id === 'bundle-complet') {
+      if (BUNDLES[id]) {
+        const count = BUNDLES[id].length;
+        const what = id === 'bundle-ebooks'
+          ? (en ? count + ' premium eBooks (EPUB + PDF, FR + EN), value ' + formatCAD(30994) + ' CAD' : count + ' eBooks premium (EPUB + PDF, FR + EN), valeur ' + formatCAD(30994) + ' CAD')
+          : id === 'bundle-cours'
+            ? (en ? count + ' online video courses (narrated lessons FR/EN), value ' + formatCAD(50997) + ' CAD' : count + ' cours vidéo en ligne (leçons narrées FR/EN), valeur ' + formatCAD(50997) + ' CAD')
+            : (en ? 'all 23 guides (FR + EN PDFs)' : 'les 23 guides (PDF FR + EN)');
         return en
-          ? 'The complete bundle includes all 23 guides for ' + formatCAD(p.priceCents) + ' CAD, taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : 'Le bundle complet comprend les 23 guides pour ' + formatCAD(p.priceCents) + ' CAD, taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Includes ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. Comprend ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+      }
+      if (EBOOK_IDS.includes(id)) {
+        return en
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Premium eBook delivered as EPUB + PDF in French AND English. All 6 eBooks together: bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. eBook premium livré en EPUB + PDF en français ET en anglais. Les 6 eBooks ensemble : bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+      }
+      if (COURSE_IDS.includes(id)) {
+        return en
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles, written summary per module, access by signed link for 365 days after release). The eBook is a separate product. All 3 courses: bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. Leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module, accès par lien signé pendant 365 jours après libération). L\'eBook est un produit séparé. Les 3 cours : bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       return en
         ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. (French + English PDFs; all 23 guides together: bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
         : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. (PDF FR + EN; les 23 guides ensemble : bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
     }
   }
+  // Generic eBooks / courses question.
+  if (has('ebook', 'e-book', 'livre numerique', 'livres')) {
+    return en
+      ? 'REMBOURSÉ premium eBooks (EPUB + PDF, French AND English, CAD taxes included):\n' + chatEbookList() +
+        '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included, value ' + formatCAD(30994) + ')\n' +
+        paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+      : 'Les eBooks premium REMBOURSÉ (EPUB + PDF, français ET anglais, CAD taxes incluses) :\n' + chatEbookList() +
+        '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(30994) + ')\n' +
+        paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+  }
+  if (has('cours', 'course', 'video', 'formation en ligne', 'online course')) {
+    return en
+      ? 'REMBOURSÉ online courses — video lessons only (4 narrated lessons in French and 4 in English, slides with burned-in subtitles, written summary per module, CAD taxes included; eBooks are separate products):\n' + chatCourseList() +
+        '\n• Bundle cours — all 3 courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included, value ' + formatCAD(50997) + ')\n' +
+        paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+      : 'Les cours en ligne REMBOURSÉ — leçons vidéo seulement (4 leçons narrées en français et 4 en anglais, diapositives avec sous-titres intégrés, résumé écrit par module, CAD taxes incluses; les eBooks sont des produits séparés) :\n' + chatCourseList() +
+        '\n• Bundle cours — les 3 cours — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(50997) + ')\n' +
+        paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+  }
   // Catalogue / prices.
   if (has('prix', 'price', 'combien', 'cout', 'cost', 'liste', 'list', 'catalogue', 'catalog',
     'guides', 'produits', 'products', 'quels guides', 'what guides', 'offrez', 'offer')) {
     return en
       ? 'Here are the REMBOURSÉ guides (23 Canada guides (French + English PDFs) in CAD taxes included):\n' + chatGuideList() +
-        '\n• Bundle complet — Les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n' +
+        '\n• Bundle complet — all 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)' +
+        '\nPremium eBooks (EPUB + PDF, FR + EN):\n' + chatEbookList() +
+        '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included)' +
+        '\nOnline courses (video lessons only, FR/EN):\n' + chatCourseList() +
+        '\n• Bundle cours — all 3 courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included)\n' +
         paymentLine + '\n' + deliveryLine
       : 'Voici les guides REMBOURSÉ (23 guides Canada en français et en anglais, CAD taxes incluses) :\n' + chatGuideList() +
-        '\n• Bundle complet — Les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n' +
+        '\n• Bundle complet — les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)' +
+        '\neBooks premium (EPUB + PDF, FR + EN) :\n' + chatEbookList() +
+        '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses)' +
+        '\nCours en ligne (leçons vidéo seulement, FR/EN) :\n' + chatCourseList() +
+        '\n• Bundle cours — les 3 cours — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses)\n' +
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.
@@ -946,10 +1277,10 @@ function chatReply(rawMessage, lang) {
     return deliveryLine + '\n' + paymentLine;
   }
   // Format / language.
-  if (has('pdf', 'format', 'langue', 'language', 'anglais', 'english', 'francais', 'french')) {
+  if (has('pdf', 'epub', 'format', 'langue', 'language', 'anglais', 'english', 'francais', 'french')) {
     return en
-      ? 'All guides are PDF files in French AND English (both included), delivered manually by email within 24 hours after payment is received (no automatic delivery).'
-      : 'Tous les guides sont des fichiers PDF en français ET en anglais (les deux inclus), livrés manuellement par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
+      ? 'Guides are PDF files in French AND English (both included). Premium eBooks are EPUB + PDF in French AND English. Online courses are video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles), accessed by signed link; eBooks are separate products. Delivery is by email within 24 hours after payment is received (no automatic delivery).'
+      : 'Les guides sont des fichiers PDF en français ET en anglais (les deux inclus). Les eBooks premium sont en EPUB + PDF en français ET en anglais. Les cours en ligne sont des leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés), accessibles par lien signé; les eBooks sont des produits séparés. Livraison par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
   }
   // How to order.
   if (has('commander', 'acheter', 'order', 'buy', 'comment ca marche', 'how it works', 'how do i')) {
@@ -1062,7 +1393,7 @@ const server = http.createServer((req, res) => {
     if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
     return sendJson(res, 200, {
       ok: true, storage: 'email_only', orders_stored: false,
-      email_configured: emailjsConfigured(), chat: true, release_configured: releaseConfigured(),
+      email_configured: emailjsConfigured(), chat: true, release_configured: releaseConfigured(), videos_configured: videosConfigured(),
     });
   }
   if (pathname === '/api/products') {
@@ -1103,6 +1434,16 @@ const server = http.createServer((req, res) => {
     if (rateLimited(req, res, 'download', 120, 15 * 60 * 1000)) return;
     return handleDownload(req, res, url);
   }
+  if (pathname === '/cours') {
+    if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'cours', 60, 15 * 60 * 1000)) return;
+    return handleCoursePage(req, res, url);
+  }
+  if (pathname === '/video') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'video', 600, 15 * 60 * 1000)) return;
+    return handleVideo(req, res, url);
+  }
   if (pathname.startsWith('/api/')) {
     return sendJson(res, 404, { ok: false, error: 'Route introuvable.' });
   }
@@ -1124,4 +1465,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, PRODUCT_FILES, BUNDLES, GUIDE_IDS, EBOOK_IDS, COURSE_IDS, COURSES, courseVideoFile, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured, videosConfigured };

@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "parts": [
+    "videos.enc.part001",
+    "videos.enc.part002",
+    "videos.enc.part003",
+    "videos.enc.part004",
+    "videos.enc.part005",
+    "videos.enc.part006"
+  ],
+  "files": {
+    "cours-argent-m1-fr.mp4": {
+      "offset": 0,
+      "length": 4082558,
+      "plainLength": 4082558,
+      "iv": "gLvd0J8nBof8IQ3p",
+      "tag": "NOIubS344f+W8zODTTuuvA=="
+    },
+    "cours-argent-m1-en.mp4": {
+      "offset": 4082558,
+      "length": 4713610,
+      "plainLength": 4713610,
+      "iv": "uB1JnOgQOu2IuG6R",
+      "tag": "IDWPRCYMKPdaukeqyBibpw=="
+    },
+    "cours-argent-m2-fr.mp4": {
+      "offset": 8796168,
+      "length": 4091362,
+      "plainLength": 4091362,
+      "iv": "UmzIb0bnneAjiXN/",
+      "tag": "Fd4EIgX2F68UAkI1LGXaiA=="
+    },
+    "cours-argent-m2-en.mp4": {
+      "offset": 12887530,
+      "length": 4636801,
+      "plainLength": 4636801,
+      "iv": "Dr6YBMLs4aMmzr42",
+      "tag": "UkqlE8cMb8V/P6OIUwCLlA=="
+    },
+    "cours-argent-m3-fr.mp4": {
+      "offset": 17524331,
+      "length": 3909530,
+      "plainLength": 3909530,
+      "iv": "iGIVw4dNCe5NI89y",
+      "tag": "sDYemuVfThHoaX9nBkb3mg=="
+    },
+    "cours-argent-m3-en.mp4": {
+      "offset": 21433861,
+      "length": 5023893,
+      "plainLength": 5023893,
+      "iv": "yOrl9VwFCamDDeqo",
+      "tag": "HSLA2DAxrE6kdYuwZpsvEw=="
+    },
+    "cours-argent-m4-fr.mp4": {
+      "offset": 26457754,
+      "length": 4085172,
+      "plainLength": 4085172,
+      "iv": "swGXy2M/xpS5Vfog",
+      "tag": "9nhO1zpmHjnw4oLe8tTPeg=="
+    },
+    "cours-argent-m4-en.mp4": {
+      "offset": 30542926,
+      "length": 4754243,
+      "plainLength": 4754243,
+      "iv": "vjXdISFEpAQhDB7d",
+      "tag": "CWGJh30lk7a9FUU6ML0PqQ=="
+    },
+    "cours-impots-m1-fr.mp4": {
+      "offset": 35297169,
+      "length": 4039343,
+      "plainLength": 4039343,
+      "iv": "I+Ezss2JnvnM3ou2",
+      "tag": "pweGEFByZF9J07sRWsk1Iw=="
+    },
+    "cours-impots-m1-en.mp4": {
+      "offset": 39336512,
+      "length": 4895420,
+      "plainLength": 4895420,
+      "iv": "IBhsInfbvrYi0S/I",
+      "tag": "KcCTIrxl88Ptc/EGY+jBjQ=="
+    },
+    "cours-impots-m2-fr.mp4": {
+      "offset": 44231932,
+      "length": 4124734,
+      "plainLength": 4124734,
+      "iv": "g07Q+1Ci6v8jMDKe",
+      "tag": "gnI1y29LHZxW/4XFppf5lw=="
+    },
+    "cours-impots-m2-en.mp4": {
+      "offset": 48356666,
+      "length": 4854111,
+      "plainLength": 4854111,
+      "iv": "c2OHtKJmi2YHIwpV",
+      "tag": "ej4MJhTfHKJ9HO3BOvhtCg=="
+    },
+    "cours-impots-m3-fr.mp4": {
+      "offset": 53210777,
+      "length": 4326697,
+      "plainLength": 4326697,
+      "iv": "bUmYb7o60QTC2wso",
+      "tag": "upDUOXD5Kvss46GAAu83Hw=="
+    },
+    "cours-impots-m3-en.mp4": {
+      "offset": 57537474,
+      "length": 4963648,
+      "plainLength": 4963648,
+      "iv": "4GoCSk0AY0yhpVcK",
+      "tag": "q+mJAq42XZE90gi47yytKQ=="
+    },
+    "cours-impots-m4-fr.mp4": {
+      "offset": 62501122,
+      "length": 4325011,
+      "plainLength": 4325011,
+      "iv": "wBj2i3B77v+VyK/f",
+      "tag": "g1aV4wCJ8itFiyjUt1tNMA=="
+    },
+    "cours-impots-m4-en.mp4": {
+      "offset": 66826133,
+      "length": 4943274,
+      "plainLength": 4943274,
+      "iv": "yQOuaDdGsBH2uYX0",
+      "tag": "FhOt4M/pmGqQcbXkgSYL9Q=="
+    },
+    "cours-business-m1-fr.mp4": {
+      "offset": 71769407,
+      "length": 4529681,
+      "plainLength": 4529681,
+      "iv": "5cjzhycVZQbTGOMB",
+      "tag": "/pIaeb30IVd9zTJ3+1lszA=="
+    },
+    "cours-business-m1-en.mp4": {
+      "offset": 76299088,
+      "length": 5098006,
+      "plainLength": 5098006,
+      "iv": "nEXVzR0hLrpT2AwG",
+      "tag": "HhRpB6gpMy1NvNKoOX0yRA=="
+    },
+    "cours-business-m2-fr.mp4": {
+      "offset": 81397094,
+      "length": 3727423,
+      "plainLength": 3727423,
+      "iv": "NX1mr4PQdOqui+Yh",
+      "tag": "laL9YKUADPy46WQ5929X1A=="
+    },
+    "cours-business-m2-en.mp4": {
+      "offset": 85124517,
+      "length": 4205837,
+      "plainLength": 4205837,
+      "iv": "w/m5rrgv4QkhXEha",
+      "tag": "NW4WvY3HzahG/woINUjT3Q=="
+    },
+    "cours-business-m3-fr.mp4": {
+      "offset": 89330354,
+      "length": 3964713,
+      "plainLength": 3964713,
+      "iv": "1Y/c/18jNz0Ze6pr",
+      "tag": "tkutXCBmqJbfgxQtmUx4jw=="
+    },
+    "cours-business-m3-en.mp4": {
+      "offset": 93295067,
+      "length": 4414259,
+      "plainLength": 4414259,
+      "iv": "sZ8IKIU3mAV7NKZb",
+      "tag": "+GNLwNEbtMHOR3ZD4AhW8w=="
+    },
+    "cours-business-m4-fr.mp4": {
+      "offset": 97709326,
+      "length": 4081977,
+      "plainLength": 4081977,
+      "iv": "HLfe+v0xHiv0mSxP",
+      "tag": "9GVCCaMVjJ0qo6dji2QaVg=="
+    },
+    "cours-business-m4-en.mp4": {
+      "offset": 101791303,
+      "length": 4697156,
+      "plainLength": 4697156,
+      "iv": "dYBCJcPOb17DKiKT",
+      "tag": "fpzsnScZNHBeHXsVpJgSJA=="
+    }
+  }
+}
