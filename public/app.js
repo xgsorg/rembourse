@@ -25,7 +25,10 @@ const PRODUCTS = {
   'guide-erreurs-redressement': { name: 'Guide — Erreurs et redressement ARC/Revenu Québec', nameEn: 'Guide — Errors and Reassessments (CRA/Revenu Québec)', price: 51.99 },
   'guide-audit-verification': { name: 'Guide — Audit et vérification ARC / Revenu Québec', nameEn: 'Guide — CRA / Revenu Québec Audits and Reviews', price: 103.99 },
   'guide-protection-audit': { name: "Guide — Protection audit lors de la déclaration d'impôt", nameEn: 'Guide — Audit Protection When Filing Your Tax Return', price: 129.99 },
-  'bundle-complet': { name: 'Bundle complet — Les 20 guides', nameEn: 'Complete Bundle — All 20 Guides', price: 519.99 },
+  'guide-flip-immobilier': { name: 'Guide — Flip immobilier : acheter, rénover, revendre', nameEn: 'Guide — Real Estate Flipping: Buy, Renovate, Resell', price: 103.99 },
+  'guide-succession-testament': { name: 'Guide — Succession et testament', nameEn: 'Guide — Estates and Wills', price: 77.99 },
+  'guide-budget-dettes': { name: 'Guide — Budget et dettes', nameEn: 'Guide — Budget and Debt', price: 51.99 },
+  'bundle-complet': { name: 'Bundle complet — Les 23 guides (FR + EN)', nameEn: 'Complete Bundle — All 23 Guides (FR + EN)', price: 599.99 },
 };
 
 /* English translations for every [data-i18n] / [data-i18n-html] element.
@@ -38,8 +41,7 @@ const I18N_EN = {
   heroEyebrow: 'REMBOURSÉ · Digital tax guides · Quebec & federal',
   heroTitle: 'Pay less tax.<br>Keep more of your money.',
   heroSub: 'Practical guides written by a tax preparer to help you understand your deductions, ' +
-    'credits and tax slips — without unnecessary jargon. <strong>Please note: the guides themselves ' +
-    'are written in French.</strong> Prices in Canadian dollars, <strong>taxes included</strong>. ' +
+    'credits and tax slips — without unnecessary jargon. <strong>Every guide includes both the French and English PDF.</strong> Prices in Canadian dollars, <strong>taxes included</strong>. ' +
     'Delivered by email within 24 hours.',
   heroSeeGuides: 'See the guides',
   heroHow: 'How it works',
@@ -47,17 +49,17 @@ const I18N_EN = {
   heroPoint2: '✓ Pay by Interac e-Transfer',
   heroPoint3: '✓ Delivered by email within 24 hours',
   guidesTitle: 'Our guides',
-  guidesSub: 'Choose a guide, or get the complete bundle and save $698.81.',
-  guidesLangNote: 'Canada guides in French (CAD, taxes included).',
+  guidesSub: 'Choose a guide, or get the complete bundle and save $852.78.',
+  guidesLangNote: 'Canada guides in French + English — every guide includes both PDFs (CAD, taxes included).',
   taxesIncluded: 'CAD, taxes included',
-  bundleTag: 'Best value — save $698.81',
-  bundleTitle: 'Complete bundle — all 20 guides',
-  bundleDesc: 'All 20 guides: refund, checklist, self-employed, rental income, student, newcomer, ' +
+  bundleTag: 'Best value — save $852.78',
+  bundleTitle: 'Complete bundle — all 23 guides (FR + EN)',
+  bundleDesc: 'All 23 guides: refund, checklist, self-employed, rental income, student, newcomer, ' +
     'family, retiree, crypto/investments, employees, donations, medical expenses, RRSP/TFSA/FHSA, ' +
     'first home, separation/divorce, disability/DTC, instalments, errors/reassessments, ' +
-    'audits/reviews and audit protection. Total value of $1,218.80 if bought separately. ' +
-    'The guides themselves are written in French.',
-  bundleLi1: 'All 20 complete digital guides (in French)',
+    'audits/reviews, audit protection, real estate flipping, estates/wills and budget/debt. Total value of $1,452.77 if bought separately. ' +
+    'Every guide includes both the French and English PDF.',
+  bundleLi1: 'All 23 complete digital guides, in French and English (46 PDFs)',
   bundleLi2: 'Ideal for the whole family, at every stage of life',
   bundleLi3: 'One payment, one email delivery',
   howTitle: 'How it works',
@@ -87,7 +89,7 @@ const I18N_EN = {
   faq1q: 'How will I receive my guides?',
   faq1a: 'By email, at the address you enter in the form. Guides are sent manually after your ' +
     'Interac e-Transfer is received, within 24 hours. Please check your junk mail folder. ' +
-    'Note that the guides themselves are written in French.',
+    'Every guide includes both the French and English PDF.',
   faq2q: 'How do I pay?',
   faq2a: 'By Interac e-Transfer to <strong>ligne15000@outlook.com</strong>. Autodeposit is enabled: ' +
     'no security question to create. In the transfer message, you must include your order reference ' +
@@ -120,9 +122,9 @@ const I18N_EN = {
     'within 24 hours after payment is received.',
   promoBtnAria: 'See the offer',
   closeAria: 'Close',
-  promoTitle: '📣 Complete bundle — all 20 guides',
-  promoText: 'All <strong>20 guides</strong> for <strong>$519.99</strong> CAD, taxes included — ' +
-    'instead of $1,218.80 if bought separately. You save $698.81. The guides themselves are written in French.',
+  promoTitle: '📣 Complete bundle — all 23 guides (FR + EN)',
+  promoText: 'All <strong>23 guides</strong> in French and English for <strong>$599.99</strong> CAD, taxes included — ' +
+    'instead of $1,452.77 if bought separately. You save $852.78.',
   promoPoint1: '✓ Pay by Interac e-Transfer',
   promoPoint2: '✓ Delivered by email within 24 hours after payment is received',
   promoPoint3: '✓ Taxes included, no hidden fees',
@@ -341,13 +343,47 @@ const CARDS_EN = {
       'Higher-risk situations: self-employed, rental, crypto, family',
       'Final review, record-keeping and pre-filing checklist',
     ],
-  },};
+  },
+  'guide-flip-immobilier': {
+    tag: 'New — Premium', title: 'Real Estate Flipping', subtitle: 'Buy, renovate, resell without a reassessment',
+    desc: 'Business income or capital gain, GST/QST on resale and deductible expenses: the flip that stays profitable after tax.',
+    contents: [
+      'Business income vs. capital gain: the factors examined',
+      'GST/QST: substantial renovation and taxable resale',
+      'The 365-day anti-flipping rule and principal residence',
+      'Profit calculation, financing and structure (personal/corporation)',
+      'French PDF + English PDF included',
+    ],
+  },
+  'guide-succession-testament': {
+    tag: 'New — Premium', title: 'Estates and Wills', subtitle: 'Tax at death, wills and settlement',
+    desc: 'Final return, deemed disposition of the RRSP, spousal rollover and notarial wills: protecting your loved ones.',
+    contents: [
+      'Tax at death: RRSP/RRIF, TFSA, principal residence',
+      'Optional returns and rollover elections',
+      'Notarial will, protection mandate, common-law partners',
+      'Liquidator, inventory and clearance certificate',
+      'French PDF + English PDF included',
+    ],
+  },
+  'guide-budget-dettes': {
+    tag: 'New', title: 'Budget and Debt', subtitle: 'Regain control of your money',
+    desc: 'A realistic budget, an emergency fund and a debt payoff plan, up to a consumer proposal if needed.',
+    contents: [
+      'Three-block budget and irregular expenses',
+      'Avalanche or snowball: paying off debt faster',
+      'Consolidation, negotiation and your credit file',
+      'Consumer proposals, bankruptcy and traps to avoid',
+      'French PDF + English PDF included',
+    ],
+  },
+};
 
 /* Dynamic UI strings (cart, form, order result, chat). */
 const STR = {
   fr: {
     pageTitle: 'REMBOURSÉ — Guides fiscaux Québec & fédéral',
-    metaDesc: 'REMBOURSÉ — guides fiscaux numériques en français : maximiser son remboursement, checklist, autonome, locatif, étudiant, nouvel arrivant, famille, retraité, crypto/investissements, employés. Prix en CAD, taxes incluses. Paiement par virement Interac, livraison par courriel sous 24 h.',
+    metaDesc: 'REMBOURSÉ — guides fiscaux numériques en français et en anglais : maximiser son remboursement, autonome, locatif, famille, retraité, crypto, flip immobilier, succession, budget et dettes. Prix en CAD, taxes incluses. Paiement par virement Interac, livraison par courriel sous 24 h.',
     addToCart: 'Ajouter au panier',
     addBundle: 'Ajouter le bundle au panier',
     added: '✓ Ajouté au panier',
@@ -384,7 +420,7 @@ const STR = {
   },
   en: {
     pageTitle: 'REMBOURSÉ — Quebec & Federal Tax Guides',
-    metaDesc: 'REMBOURSÉ — digital tax guides in French: maximize your refund, checklist, self-employed, rental income, student, newcomer, family, retiree, crypto/investments, employees. Prices in CAD, taxes included. Pay by Interac e-Transfer, delivered by email within 24 hours.',
+    metaDesc: 'REMBOURSÉ — digital tax guides in French and English: maximize your refund, self-employed, rental income, family, retiree, crypto, real estate flipping, estates, budget and debt. Prices in CAD, taxes included. Pay by Interac e-Transfer, delivered by email within 24 hours.',
     addToCart: 'Add to cart',
     addBundle: 'Add the bundle to cart',
     added: '✓ Added to cart',
@@ -416,7 +452,7 @@ const STR = {
     transferMsgLabel: 'Transfer message (required): ',
     deliveryLabel: 'Delivery: ',
     deliveryText: 'Your guides will be sent manually by email within 24 hours after your payment is received. Check your junk mail folder too.',
-    chatGreeting: 'Hello! Ask me about the guides, prices, Interac payment or delivery. Please note the guides themselves are written in French. (Never share your SIN here.)',
+    chatGreeting: 'Hello! Ask me about the guides, prices, Interac payment or delivery. Every guide includes both the French and English PDF. (Never share your SIN here.)',
     chatError: 'Sorry, I could not reply. Write to us at ligne15000@outlook.com and we will answer by email.',
   },
 };
