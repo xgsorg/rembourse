@@ -1,0 +1,1 @@
+{"description":"REMBOURSÉ — guides fiscaux numériques (Québec / fédéral). Node.js sans dépendances, commandes par courriel, paiement Interac.","engines":{"node":">=18"},"main":"server.js","name":"rembourse-boutique","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
