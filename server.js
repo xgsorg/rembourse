@@ -58,10 +58,11 @@ const PRODUCTS = {
   'guide-acomptes-provisionnels': { id: 'guide-acomptes-provisionnels', name: 'Guide — Acomptes provisionnels', priceCents: 2999 },
   'guide-erreurs-redressement': { id: 'guide-erreurs-redressement', name: 'Guide — Erreurs et redressement ARC/Revenu Québec', priceCents: 3999 },
   'guide-audit-verification': { id: 'guide-audit-verification', name: 'Guide — Audit et vérification ARC / Revenu Québec', priceCents: 7999 },
+  'guide-protection-audit': { id: 'guide-protection-audit', name: "Guide — Protection audit lors de la déclaration d'impôt", priceCents: 9999 },
   'bundle-complet': {
     id: 'bundle-complet',
-    name: 'Bundle complet — Les 19 guides',
-    priceCents: 34999,
+    name: 'Bundle complet — Les 20 guides',
+    priceCents: 39999,
   },
 };
 
