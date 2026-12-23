@@ -782,7 +782,7 @@ function serveStatic(req, res, urlPath) {
       ...securityHeaders(),
       'Content-Type': type,
       'Content-Length': stat.size,
-      'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': 'no-cache',
     });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(filePath).pipe(res);
