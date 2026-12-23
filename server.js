@@ -85,12 +85,123 @@ function securityHeaders() {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'no-referrer',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
     'Content-Security-Policy':
       "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
-      "font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; frame-ancestors 'none'",
+      "font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'",
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
     'Cross-Origin-Opener-Policy': 'same-origin',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'X-Permitted-Cross-Domain-Policies': 'none',
   };
+}
+
+
+// --- Security hardening (same model as LIGNE 15000) ----------------------
+// Raw client IPs are NEVER stored, logged or emailed. For rate limiting /
+// intrusion detection only, the address is immediately turned into an HMAC
+// hash with a random per-process salt; only that hash is kept, in memory,
+// for a few minutes, then it expires. Restarting the server wipes it all.
+// No email provider is configured for this boutique, so intrusion alerts
+// are log-only (event type + count, no IP, no client data, max 1/hour).
+const RATE_SALT = crypto.randomBytes(32);
+function clientKey(req) {
+  // Rightmost X-Forwarded-For entry is appended by the hosting proxy
+  // (leftmost can be spoofed). Raw value lives only long enough to hash.
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((v) => v.trim()).filter(Boolean);
+  const raw = xff.length ? xff[xff.length - 1] : (req.socket && req.socket.remoteAddress) || 'unknown';
+  return crypto.createHmac('sha256', RATE_SALT).update(raw).digest('hex');
+}
+const rateBuckets = new Map(), suspiciousByKey = new Map(), blockedUntil = new Map();
+let lastSecurityAlertAt = 0;
+const SECURITY_GENERIC = { ok: false, error: 'Requête refusée pour des raisons de sécurité.' };
+function pruneSecurityMaps() {
+  const now = Date.now();
+  for (const [k, v] of rateBuckets) if (now > v.resetAt) rateBuckets.delete(k);
+  for (const [k, arr] of suspiciousByKey) {
+    const kept = arr.filter((t) => now - t < 10 * 60 * 1000);
+    if (kept.length) suspiciousByKey.set(k, kept); else suspiciousByKey.delete(k);
+  }
+  for (const [k, until] of blockedUntil) if (now > until) blockedUntil.delete(k);
+}
+setInterval(pruneSecurityMaps, 60 * 1000).unref();
+function alertSecurityLogOnly(type, count) {
+  const now = Date.now();
+  if (now - lastSecurityAlertAt < 60 * 60 * 1000) return;
+  lastSecurityAlertAt = now;
+  // Intended recipient ligne15000@outlook.com, but no email provider is
+  // configured here: log only, no IP / no client data / no path / no content.
+  console.warn('REMBOURSE security alert (log-only, no email provider): type=' + type +
+    ' count=' + count + ' at=' + new Date(now).toISOString() + ' block=30min');
+}
+function recordSuspicious(req, type) {
+  const key = clientKey(req), now = Date.now();
+  const arr = (suspiciousByKey.get(key) || []).filter((t) => now - t < 10 * 60 * 1000);
+  arr.push(now); suspiciousByKey.set(key, arr);
+  if (arr.length >= 5) {
+    blockedUntil.set(key, now + 30 * 60 * 1000);
+    alertSecurityLogOnly(type, arr.length);
+  }
+  return arr.length;
+}
+function isBlocked(req) {
+  const until = blockedUntil.get(clientKey(req));
+  return !!(until && Date.now() < until);
+}
+function rateLimited(req, res, bucket, max, windowMs) {
+  const key = bucket + ':' + clientKey(req), now = Date.now();
+  let b = rateBuckets.get(key);
+  if (!b || now > b.resetAt) { b = { count: 0, resetAt: now + windowMs }; rateBuckets.set(key, b); }
+  b.count++;
+  if (b.count > max) {
+    recordSuspicious(req, 'rate_limit');
+    res.setHeader('Retry-After', String(Math.max(1, Math.ceil((b.resetAt - now) / 1000))));
+    sendJson(res, 429, { ok: false, error: 'Trop de requêtes. Attendez un moment puis réessayez.' });
+    return true;
+  }
+  return false;
+}
+const ATTACK_PATTERNS = [
+  /<\s*(script|iframe|object|embed|svg|math|form|base|meta|link)\b/i,
+  /<[^>]+\bon\w+\s*=/i,
+  /\b(javascript|vbscript)\s*:/i,
+  /data\s*:\s*text\/html/i,
+  /\bunion\s+(all\s+)?select\b/i,
+  /\bselect\b[^;]{0,200}\bfrom\b/i,
+  /\b(insert\s+into|drop\s+table|delete\s+from|truncate\s+table|alter\s+table)\b/i,
+  /\bupdate\b[^;]{0,120}\bset\b/i,
+  /('\s*or\s*'?\d+'?\s*=\s*'?\d+|'\s*or\s*'[^']*'\s*=\s*')/i,
+  /;\s*(drop|delete|insert|update|select)\b/i,
+  /\b(xp_cmdshell|information_schema|pg_sleep|benchmark\s*\(|sleep\s*\(\s*\d)/i,
+  /(\.\.[\/\\]|%2e%2e|\/etc\/passwd|boot\.ini)/i,
+  /;\s*(rm|curl|wget|bash|sh|powershell|cmd)\b/i,
+  /\|\s*(bash|sh|powershell)\b/i,
+  /<\?php/i,
+];
+function containsAttack(value, depth) {
+  if (depth > 8) return true;
+  if (typeof value === 'string') {
+    if (value.includes('\0')) return true;
+    let decoded = value; try { decoded = decodeURIComponent(value); } catch {}
+    return ATTACK_PATTERNS.some((re) => re.test(value) || re.test(decoded));
+  }
+  if (Array.isArray(value)) return value.some((v) => containsAttack(v, depth + 1));
+  if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return true;
+      if (containsAttack(k, depth + 1) || containsAttack(v, depth + 1)) return true;
+    }
+  }
+  return false;
+}
+function honeypotTripped(payload) {
+  const v = payload && (payload.website_url || payload.website || payload.company_website);
+  return !!(v && String(v).trim());
+}
+function isProbePath(pathname) {
+  let p = pathname; try { p = decodeURIComponent(p); } catch {}
+  return /(^|\/)(\.env|\.git|\.aws|wp-admin|wp-login|phpmyadmin|xmlrpc\.php|config\.php|etc\/passwd)/i.test(p) ||
+    /\.(php|asp|aspx|jsp|cgi|sh)$/i.test(p) || /(^|\/)\.[^/]+/.test(p);
 }
 
 function sendJson(res, status, obj) {
@@ -147,7 +258,7 @@ function validateOrder(payload) {
   if (!rawItems && typeof payload.productId === 'string') {
     rawItems = [{ id: payload.productId, qty: 1 }];
   }
-  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 11) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 21) {
     return { error: 'Veuillez choisir au moins un produit.' };
   }
 
@@ -155,7 +266,7 @@ function validateOrder(payload) {
   for (const item of rawItems) {
     if (!item || typeof item !== 'object') return { error: 'Produit invalide.' };
     const product = PRODUCTS[item.id];
-    if (!product) return { error: 'Produit inconnu : ' + String(item.id).slice(0, 60) };
+    if (!product) return { error: 'Produit inconnu.' };
     const qty = item.qty === undefined ? 1 : item.qty;
     if (!Number.isInteger(qty) || qty < 1 || qty > 5) {
       return { error: 'Quantité invalide (1 à 5 par produit).' };
@@ -268,6 +379,8 @@ function handleOrder(req, res) {
     } catch {
       return sendJson(res, 400, { ok: false, error: 'JSON invalide.' });
     }
+    if (honeypotTripped(payload)) { recordSuspicious(req, 'honeypot'); return sendJson(res, 400, SECURITY_GENERIC); }
+    if (containsAttack(payload, 0)) { recordSuspicious(req, 'attack_pattern'); return sendJson(res, 400, SECURITY_GENERIC); }
     const result = validateOrder(payload);
     if (result.error) return sendJson(res, 400, { ok: false, error: result.error });
     // Email-only model: nothing is stored or logged here.
@@ -300,7 +413,8 @@ function serveStatic(req, res, urlPath) {
       res.writeHead(404, { ...securityHeaders(), 'Content-Type': 'text/html; charset=utf-8' });
       return res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Page introuvable</title><p>Page introuvable. <a href="/">Retour à REMBOURSÉ</a></p>');
     }
-    const type = MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
+    const type = MIME[path.extname(filePath).toLowerCase()];
+    if (!type) { res.writeHead(404, securityHeaders()); return res.end('Not found'); }
     res.writeHead(200, {
       ...securityHeaders(),
       'Content-Type': type,
@@ -321,6 +435,14 @@ const server = http.createServer((req, res) => {
     return res.end('Bad request');
   }
   const pathname = url.pathname;
+  if (isProbePath(pathname)) {
+    recordSuspicious(req, 'path_probe');
+    return sendJson(res, 404, { ok: false, error: 'Introuvable.' });
+  }
+  if (pathname.startsWith('/api/') && isBlocked(req)) {
+    return sendJson(res, 429, { ok: false, error: 'Trop de requêtes suspectes. Réessayez plus tard.' });
+  }
+  if (pathname.startsWith('/api/') && rateLimited(req, res, 'api', 600, 10 * 60 * 1000)) return;
 
   if (pathname === '/health') {
     if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
@@ -339,6 +461,7 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/api/order') {
     if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'order', 10, 15 * 60 * 1000)) return;
     return handleOrder(req, res);
   }
   if (pathname.startsWith('/api/')) {
@@ -350,6 +473,11 @@ const server = http.createServer((req, res) => {
   }
   return serveStatic(req, res, pathname);
 });
+
+server.headersTimeout = 10000;
+server.requestTimeout = 30000;
+server.keepAliveTimeout = 5000;
+server.maxHeadersCount = 100;
 
 if (require.main === module) {
   server.listen(PORT, HOST, () => {
