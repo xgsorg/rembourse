@@ -195,6 +195,7 @@ $('#order-form').addEventListener('submit', async (event) => {
         name,
         email,
         items: [...cart.entries()].map(([id, qty]) => ({ id, qty })),
+        website_url: ($('#website_url') ? $('#website_url').value : ''),
       }),
     });
     const data = await res.json().catch(() => null);
