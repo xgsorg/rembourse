@@ -14,7 +14,15 @@ const PRODUCTS = {
   'guide-retraite': { name: 'Guide — Retraité : pensions et crédits', price: 29.99 },
   'guide-crypto-investissements': { name: 'Guide — Crypto et investissements', price: 39.99 },
   'guide-deductions-employes': { name: 'Guide — Déductions des employés', price: 24.99 },
-  'bundle-complet': { name: 'Bundle complet — Les 10 guides', price: 149.99 },
+  'guide-dons-charite': { name: 'Guide — Dons et crédits de bienfaisance', price: 19.99 },
+  'guide-frais-medicaux': { name: 'Guide — Frais médicaux', price: 19.99 },
+  'guide-epargne-reer-celi': { name: 'Guide — REER, CELI et CELIAPP', price: 29.99 },
+  'guide-premiere-maison': { name: 'Guide — Achat première maison', price: 29.99 },
+  'guide-separation-divorce': { name: 'Guide — Séparation et divorce', price: 29.99 },
+  'guide-handicap-ciph': { name: 'Guide — Handicap et CIPH', price: 24.99 },
+  'guide-acomptes-provisionnels': { name: 'Guide — Acomptes provisionnels', price: 19.99 },
+  'guide-erreurs-redressement': { name: 'Guide — Erreurs et redressement ARC/Revenu Québec', price: 24.99 },
+  'bundle-complet': { name: 'Bundle complet — Les 18 guides', price: 199.99 },
 };
 
 const cart = new Map(); // id -> qty
