@@ -26,6 +26,13 @@ const PRODUCTS = {
   'guide-audit-verification': { name: 'Guide — Audit et vérification ARC / Revenu Québec', nameEn: 'Guide — CRA / Revenu Québec Audits and Reviews', price: 79.99 },
   'guide-protection-audit': { name: "Guide — Protection audit lors de la déclaration d'impôt", nameEn: 'Guide — Audit Protection When Filing Your Tax Return', price: 99.99 },
   'bundle-complet': { name: 'Bundle complet — Les 20 guides', nameEn: 'Complete Bundle — All 20 Guides', price: 399.99 },
+  'usa-maximize-refund-w2': { name: 'USA — Maximize Your U.S. Refund: W-2 Edition', nameEn: 'USA — Maximize Your U.S. Refund: W-2 Edition', price: 49.99, currency: 'USD' },
+  'usa-1099-self-employed': { name: 'USA — 1099 & Self-Employed Taxes', nameEn: 'USA — 1099 & Self-Employed Taxes', price: 69.99, currency: 'USD' },
+  'usa-deductions-credits': { name: 'USA — Deductions & Credits Premium', nameEn: 'USA — Deductions & Credits Premium', price: 59.99, currency: 'USD' },
+  'usa-small-business-llc': { name: 'USA — Small Business & LLC Taxes', nameEn: 'USA — Small Business & LLC Taxes', price: 79.99, currency: 'USD' },
+  'usa-irs-audit-notices': { name: 'USA — IRS Audit & Notices', nameEn: 'USA — IRS Audit & Notices', price: 99.99, currency: 'USD' },
+  'usa-audit-protection-filing': { name: 'USA — Audit Protection When Filing', nameEn: 'USA — Audit Protection When Filing', price: 129.99, currency: 'USD' },
+  'bundle-usa': { name: 'USA Premium Bundle — All 6 U.S. Guides', nameEn: 'USA Premium Bundle — All 6 U.S. Guides', price: 299.99, currency: 'USD' },
 };
 
 /* English translations for every [data-i18n] / [data-i18n-html] element.
@@ -341,7 +348,12 @@ const CARDS_EN = {
       'Higher-risk situations: self-employed, rental, crypto, family',
       'Final review, record-keeping and pre-filing checklist',
     ],
-  },
+  },  'usa-maximize-refund-w2': { tag: 'USA · Premium', title: 'Maximize Your U.S. Refund', subtitle: 'W-2 edition — federal + state', desc: 'Filing status, W-2 boxes, withholding, standard vs itemized deduction and the credits employees miss. General information only, not tax advice.', contents: ['Filing status and standard deduction','W-2 box by box, W-4 withholding','Credits overview and state return','E-file, direct deposit, common errors'] },
+  'usa-1099-self-employed': { tag: 'USA · Premium', title: '1099 & Self-Employed Taxes', subtitle: 'Gig, freelance, Schedule C', desc: '1099-NEC/MISC/K, self-employment tax, quarterly estimates, home office, mileage and records that hold up. General information only.', contents: ['1099 forms explained','Schedule C and SE tax','Quarterly estimated taxes','Deductions and recordkeeping'] },
+  'usa-deductions-credits': { tag: 'USA · Premium', title: 'Deductions & Credits Premium', subtitle: 'Pay less, legally', desc: 'Above-the-line vs itemized, SALT, mortgage, charity, education, child credits, retirement and HSA — with state differences. Verify current limits at irs.gov.', contents: ['Itemized vs standard deduction','Child, education and saver credits','IRA, HSA and retirement moves','State-by-state differences'] },
+  'usa-small-business-llc': { tag: 'USA · Premium', title: 'Small Business & LLC Taxes', subtitle: 'Entities, payroll, sales tax', desc: 'LLC vs S-corp vs sole proprietor, EIN, payroll basics, sales-tax nexus, bookkeeping and when to hire a pro. General information only.', contents: ['Choosing an entity type','EIN, payroll and contractors','Sales tax and nexus basics','Bookkeeping and estimated taxes'] },
+  'usa-irs-audit-notices': { tag: 'USA · Premium', title: 'IRS Audit & Notices', subtitle: 'Letters, deadlines, appeals', desc: 'Decode IRS notices, respond on time, keep the right records, appeal, set up payment plans and spot scams. No outcome is guaranteed.', contents: ['CP notices decoded','Correspondence vs field audits','Records retention and deadlines','Appeals and payment plans'] },
+  'usa-audit-protection-filing': { tag: 'USA · Premium', title: 'Audit Protection When Filing', subtitle: 'Reduce risk before you file', desc: 'Pre-filing review, income matching, substantiation and red flags — so your return is coherent and documented. No guide can guarantee no audit.', contents: ['W-2/1099 income matching','Substantiation for credits','Red flags to avoid','Amended returns and corrections'] },
 };
 
 /* Dynamic UI strings (cart, form, order result, chat). */
@@ -435,6 +447,9 @@ const productName = (id) => (lang === 'en' ? PRODUCTS[id].nameEn : PRODUCTS[id].
 const fmt = (n) => (lang === 'en'
   ? '$' + n.toFixed(2)
   : n.toFixed(2).replace('.', ',') + ' $');
+const curOf = (id) => PRODUCTS[id].currency || 'CAD';
+const fmtCur = (n, cur) => (cur === 'USD' ? '$' + n.toFixed(2) + ' USD' : fmt(n) + ' CAD');
+const cartCurrency = () => { const first = [...cart.keys()][0]; return first ? curOf(first) : 'CAD'; };
 /* Server formats amounts French-style ("44,99 $"); adapt for English display. */
 const fmtServer = (s) => (lang === 'en'
   ? String(s).replace(/(\d+),(\d{2})\s*\$/, '$$$1.$2')
@@ -519,7 +534,7 @@ function applyLang(next) {
   }
 
   document.querySelectorAll('.add-to-cart').forEach((btn) => {
-    btn.textContent = btn.dataset.id === 'bundle-complet' ? t('addBundle') : t('addToCart');
+    btn.textContent = btn.dataset.id.startsWith('bundle') ? t('addBundle') : t('addToCart');
   });
 
   const toggle = $('#lang-toggle');
@@ -564,7 +579,7 @@ function renderCart() {
     name.textContent = productName(id);
     const price = document.createElement('div');
     price.className = 'cart-item-price';
-    price.textContent = fmt(p.price) + ' × ' + qty + ' = ' + fmt(p.price * qty);
+    price.textContent = fmtCur(p.price, curOf(id)) + ' × ' + qty + ' = ' + fmtCur(p.price * qty, curOf(id));
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'remove-item';
@@ -596,7 +611,8 @@ function renderCart() {
   }
 
   empty.hidden = cart.size > 0;
-  const totalEl = $('#cart-total'); if (totalEl) totalEl.textContent = fmt(cartTotal());
+  const totalEl = $('#cart-total'); if (totalEl) totalEl.textContent = fmtCur(cartTotal(), cartCurrency());
+  const curEl = $('#cart-currency'); if (curEl) curEl.textContent = '';
   const badge = $('#nav-cart-count');
   if (!badge) return;
   badge.hidden = cartCount() === 0;
@@ -607,11 +623,17 @@ document.querySelectorAll('.add-to-cart').forEach((btn) => {
   btn.addEventListener('click', () => {
     const id = btn.dataset.id;
     if (!PRODUCTS[id]) return;
+    if (cart.size && curOf(id) !== cartCurrency()) {
+      alert(lang === 'en'
+        ? 'One currency per order: Canada guides are CAD and USA guides are USD. Please finish this order first, then place a separate order.'
+        : 'Une seule devise par commande : guides Canada en CAD, guides USA en USD. Terminez cette commande, puis passez une commande séparée.');
+      return;
+    }
     cart.set(id, Math.min(5, (cart.get(id) || 0) + 1));
     renderCart();
     btn.textContent = t('added');
     setTimeout(() => {
-      btn.textContent = id === 'bundle-complet' ? t('addBundle') : t('addToCart');
+      btn.textContent = id.startsWith('bundle') ? t('addBundle') : t('addToCart');
     }, 1400);
     document.querySelector('#commande')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -655,7 +677,7 @@ function renderResult(data) {
   const itemsP = document.createElement('p');
   itemsP.textContent =
     data.items.map((i) => (i.id && PRODUCTS[i.id] ? productName(i.id) : i.name) + ' ×' + i.qty).join(' · ') +
-    ' — ' + t('totalLabel') + ' ' + fmtServer(data.totalFormatted) + ' CAD';
+    ' — ' + t('totalLabel') + ' ' + fmtServer(data.totalFormatted) + ' ' + (data.currency || 'CAD');
 
   const mailBtn = document.createElement('a');
   mailBtn.className = emailed ? 'btn btn-outline btn-large' : 'btn btn-gold btn-large';
@@ -672,7 +694,7 @@ function renderResult(data) {
   const ih = document.createElement('h3');
   ih.textContent = emailed ? t('interacTitleNext') : t('interacTitle2');
   const lines = [
-    [t('amountLabel'), fmtServer(data.payment.amountFormatted) + t('amountSuffix')],
+    [t('amountLabel'), fmtServer(data.payment.amountFormatted) + ' ' + (data.currency || 'CAD') + (data.currency === 'USD' ? ' (pay CAD equivalent by Interac)' : t('amountSuffix').replace(' CAD',''))],
     [t('sendToLabel'), data.payment.to],
     [t('autoDepositLabel'), t('autoDepositValue')],
     [t('transferMsgLabel'), data.payment.message],
