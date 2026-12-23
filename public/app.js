@@ -452,7 +452,7 @@ for (const el of i18nEls) {
 const cardEls = [];
 document.querySelectorAll('.add-to-cart').forEach((btn) => {
   const card = btn.closest('article.card');
-  if (!card || !CARDS_EN[btn.dataset.id]) return;
+  if (!card || !CARDS_EN[btn.dataset.id] || !card.querySelector('.card-tag') || !card.querySelector('h3') || !card.querySelector('.card-subtitle') || !card.querySelector('.card-desc')) return;
   const fields = {
     id: btn.dataset.id,
     tag: card.querySelector('.card-tag'),
@@ -523,11 +523,11 @@ function applyLang(next) {
   });
 
   const toggle = $('#lang-toggle');
-  toggle.textContent = lang === 'en' ? 'FR' : 'EN';
-  toggle.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
+  if (toggle) toggle.textContent = lang === 'en' ? 'FR' : 'EN';
+  if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
 
   const submitBtn = $('#submit-btn');
-  if (!submitBtn.disabled) submitBtn.textContent = t('submit');
+  if (submitBtn && !submitBtn.disabled) submitBtn.textContent = t('submit');
 
   if (chatGreetingEl) chatGreetingEl.textContent = t('chatGreeting');
 
@@ -551,6 +551,7 @@ function cartCount() {
 function renderCart() {
   const list = $('#cart-items');
   const empty = $('#cart-empty');
+  if (!list || !empty) return;
   list.textContent = '';
 
   for (const [id, qty] of cart) {
@@ -595,8 +596,9 @@ function renderCart() {
   }
 
   empty.hidden = cart.size > 0;
-  $('#cart-total').textContent = fmt(cartTotal());
+  const totalEl = $('#cart-total'); if (totalEl) totalEl.textContent = fmt(cartTotal());
   const badge = $('#nav-cart-count');
+  if (!badge) return;
   badge.hidden = cartCount() === 0;
   badge.textContent = String(cartCount());
 }
@@ -611,11 +613,11 @@ document.querySelectorAll('.add-to-cart').forEach((btn) => {
     setTimeout(() => {
       btn.textContent = id === 'bundle-complet' ? t('addBundle') : t('addToCart');
     }, 1400);
-    document.querySelector('#commande').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('#commande')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
-$('#lang-toggle').addEventListener('click', () => {
+$('#lang-toggle')?.addEventListener('click', () => {
   applyLang(lang === 'en' ? 'fr' : 'en');
 });
 
@@ -697,7 +699,7 @@ function renderResult(data) {
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-$('#order-form').addEventListener('submit', async (event) => {
+$('#order-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   showError('');
 
@@ -738,12 +740,13 @@ $('#order-form').addEventListener('submit', async (event) => {
 const promoBtn = $('#promo-btn');
 const promoBubble = $('#promo-bubble');
 function setPromo(open) {
+  if (!promoBubble || !promoBtn) return;
   promoBubble.hidden = !open;
   promoBtn.setAttribute('aria-expanded', String(open));
 }
-promoBtn.addEventListener('click', () => setPromo(promoBubble.hidden));
-$('#promo-close').addEventListener('click', () => setPromo(false));
-$('#promo-cta').addEventListener('click', () => setPromo(false));
+promoBtn?.addEventListener('click', () => setPromo(promoBubble.hidden));
+$('#promo-close')?.addEventListener('click', () => setPromo(false));
+$('#promo-cta')?.addEventListener('click', () => setPromo(false));
 
 /* ---- Chat (bottom-right) ---- */
 const chatBtn = $('#chat-btn');
@@ -764,21 +767,22 @@ function addChatMessage(text, who) {
 }
 
 function setChat(open) {
+  if (!chatPanel || !chatBtn) return;
   chatPanel.hidden = !open;
   chatBtn.setAttribute('aria-expanded', String(open));
   if (open) {
     if (!chatGreetingEl) chatGreetingEl = addChatMessage(t('chatGreeting'), 'bot');
-    chatInput.focus();
+    if (chatInput) chatInput.focus();
   }
 }
-chatBtn.addEventListener('click', () => setChat(chatPanel.hidden));
-$('#chat-close').addEventListener('click', () => setChat(false));
+chatBtn?.addEventListener('click', () => setChat(chatPanel.hidden));
+$('#chat-close')?.addEventListener('click', () => setChat(false));
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') { setPromo(false); setChat(false); }
 });
 
-$('#chat-form').addEventListener('submit', async (event) => {
+$('#chat-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const message = chatInput.value.trim();
   if (!message || chatBusy) return;
@@ -803,7 +807,7 @@ $('#chat-form').addEventListener('submit', async (event) => {
     chatBusy = false;
     chatSend.disabled = false;
     chatMessages.scrollTop = chatMessages.scrollHeight;
-    chatInput.focus();
+    if (chatInput) chatInput.focus();
   }
 });
 
