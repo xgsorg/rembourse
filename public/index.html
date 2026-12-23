@@ -15,39 +15,41 @@
     <span class="brand-mark" aria-hidden="true">R</span>
     <span><strong>REMBOURSÉ</strong></span>
   </a>
-  <nav aria-label="Navigation principale">
-    <a href="#guides">Guides</a>
-    <a href="#comment">Comment ça marche</a>
+  <nav aria-label="Navigation principale" data-i18n-aria="navAria">
+    <a href="#guides" data-i18n="navGuides">Guides</a>
+    <a href="#comment" data-i18n="navHow">Comment ça marche</a>
     <a href="#faq">FAQ</a>
-    <a href="#commande" class="nav-cta">Commander <span id="nav-cart-count" class="cart-count" hidden>0</span></a>
+    <a href="#commande" class="nav-cta"><span data-i18n="navOrder">Commander</span> <span id="nav-cart-count" class="cart-count" hidden>0</span></a>
+      <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch to English">EN</button>
   </nav>
 </header>
 
 <main>
   <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow">REMBOURSÉ · Guides fiscaux numériques · Québec &amp; fédéral</p>
-    <h1>Payez moins d’impôt.<br>Gardez plus de votre argent.</h1>
-    <p class="hero-sub">
+    <p class="eyebrow" data-i18n="heroEyebrow">REMBOURSÉ · Guides fiscaux numériques · Québec &amp; fédéral</p>
+    <h1 data-i18n-html="heroTitle">Payez moins d’impôt.<br>Gardez plus de votre argent.</h1>
+    <p class="hero-sub" data-i18n-html="heroSub">
       Des guides pratiques en français, écrits par un préparateur fiscal, pour comprendre
       vos déductions, vos crédits et vos feuillets — sans jargon inutile.
       Prix en dollars canadiens, <strong>taxes incluses</strong>. Livraison par courriel sous 24 h.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="#guides">Voir les guides</a>
-      <a class="btn btn-ghost" href="#comment">Comment ça marche</a>
+      <a class="btn btn-gold" href="#guides" data-i18n="heroSeeGuides">Voir les guides</a>
+      <a class="btn btn-ghost" href="#comment" data-i18n="heroHow">Comment ça marche</a>
     </div>
     <ul class="hero-points">
-      <li>✓ Taxes incluses, aucun frais caché</li>
-      <li>✓ Paiement par virement Interac</li>
-      <li>✓ Livraison par courriel sous 24 h</li>
+      <li data-i18n="heroPoint1">✓ Taxes incluses, aucun frais caché</li>
+      <li data-i18n="heroPoint2">✓ Paiement par virement Interac</li>
+      <li data-i18n="heroPoint3">✓ Livraison par courriel sous 24 h</li>
     </ul>
   </section>
 
   <!-- PRODUCTS -->
   <section id="guides" class="section">
-    <h2>Nos guides</h2>
-    <p class="section-sub">Choisissez un guide, ou prenez le bundle complet et économisez 534,81&nbsp;$.</p>
+    <h2 data-i18n="guidesTitle">Nos guides</h2>
+    <p class="section-sub" data-i18n="guidesSub">Choisissez un guide, ou prenez le bundle complet et économisez 534,81&nbsp;$.</p>
+    <p class="guide-lang-note" data-i18n="guidesLangNote">Tous nos guides sont rédigés en français.</p>
 
     <div class="grid">
       <article class="card">
@@ -62,7 +64,7 @@
           <li>Erreurs qui réduisent ou retardent un remboursement</li>
           <li>Exemple chiffré pas à pas</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-remboursement">Ajouter au panier</button>
       </article>
 
@@ -78,7 +80,7 @@
           <li>Où retrouver un feuillet perdu (ARC / Revenu Québec)</li>
           <li>Format à cocher, prêt à imprimer</li>
         </ul>
-        <p class="price">19,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">19,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="checklist-feuillets">Ajouter au panier</button>
       </article>
 
@@ -94,7 +96,7 @@
           <li>Échéances : acomptes provisionnels, dates limites</li>
           <li>Modèle simple de suivi des revenus et dépenses</li>
         </ul>
-        <p class="price">59,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">59,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-travailleur-autonome">Ajouter au panier</button>
       </article>
 
@@ -110,7 +112,7 @@
           <li>Amortissement (DPA) : avantages et pièges à la revente</li>
           <li>Location court terme (Airbnb) et TPS/TVQ</li>
         </ul>
-        <p class="price">59,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">59,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-revenus-locatifs">Ajouter au panier</button>
       </article>
 
@@ -125,7 +127,7 @@
           <li>Emploi à temps partiel, solidarité et TPS/TVQ</li>
           <li>Déménagement pour les études</li>
         </ul>
-        <p class="price">29,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">29,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-etudiant">Ajouter au panier</button>
       </article>
 
@@ -140,7 +142,7 @@
           <li>Biens à l'étranger et documents à garder</li>
           <li>Erreurs fréquentes la première année</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-nouvel-arrivant">Ajouter au panier</button>
       </article>
 
@@ -155,7 +157,7 @@
           <li>REEE et subventions</li>
           <li>Naissance, séparation, monoparental</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-famille-enfants">Ajouter au panier</button>
       </article>
 
@@ -170,7 +172,7 @@
           <li>Fractionnement du revenu de pension</li>
           <li>Montant en raison de l'âge, médical, acomptes</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-retraite">Ajouter au panier</button>
       </article>
 
@@ -185,7 +187,7 @@
           <li>Pertes en capital et règle de perte apparente</li>
           <li>CELI/REER : pièges à éviter, registres à tenir</li>
         </ul>
-        <p class="price">59,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">59,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-crypto-investissements">Ajouter au panier</button>
       </article>
 
@@ -200,7 +202,7 @@
           <li>Outils, cotisations, formation</li>
           <li>Déménagement pour un emploi</li>
         </ul>
-        <p class="price">39,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">39,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-deductions-employes">Ajouter au panier</button>
       </article>
 
@@ -215,7 +217,7 @@
           <li>Regrouper les dons entre conjoints</li>
           <li>Erreurs et fraudes à éviter</li>
         </ul>
-        <p class="price">29,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">29,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-dons-charite">Ajouter au panier</button>
       </article>
 
@@ -230,7 +232,7 @@
           <li>Aidant naturel au Québec</li>
           <li>Reçus à conserver</li>
         </ul>
-        <p class="price">29,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">29,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-frais-medicaux">Ajouter au panier</button>
       </article>
 
@@ -245,7 +247,7 @@
           <li>CELIAPP, RAP et REEP</li>
           <li>Cotisations excédentaires à éviter</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-epargne-reer-celi">Ajouter au panier</button>
       </article>
 
@@ -260,7 +262,7 @@
           <li>Remboursement TPS/TVQ maison neuve</li>
           <li>Taxe de bienvenue et frais à prévoir</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-premiere-maison">Ajouter au panier</button>
       </article>
 
@@ -275,7 +277,7 @@
           <li>Crédit monoparental, roulement REER</li>
           <li>Aviser l’ARC et Revenu Québec</li>
         </ul>
-        <p class="price">44,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">44,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-separation-divorce">Ajouter au panier</button>
       </article>
 
@@ -290,7 +292,7 @@
           <li>Transfert au conjoint ou parent</li>
           <li>REEI, aidant naturel, frais liés</li>
         </ul>
-        <p class="price">39,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">39,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-handicap-ciph">Ajouter au panier</button>
       </article>
 
@@ -305,7 +307,7 @@
           <li>Réduire ses acomptes : risques</li>
           <li>Autonomes, retraités, locateurs</li>
         </ul>
-        <p class="price">29,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">29,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-acomptes-provisionnels">Ajouter au panier</button>
       </article>
 
@@ -320,7 +322,7 @@
           <li>Vérification : documents à fournir</li>
           <li>Pénalités, intérêts, divulgation volontaire</li>
         </ul>
-        <p class="price">39,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">39,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-erreurs-redressement">Ajouter au panier</button>
       </article>
       <article class="card">
@@ -335,7 +337,7 @@
           <li>Pénalités, intérêts et divulgation volontaire</li>
           <li>Erreurs à éviter pendant un audit</li>
         </ul>
-        <p class="price">79,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">79,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-audit-verification">Ajouter au panier</button>
       </article>
       <article class="card">
@@ -349,7 +351,7 @@
           <li>Situations à risque : autonome, location, crypto, famille</li>
           <li>Révision finale, conservation et checklist avant envoi</li>
         </ul>
-        <p class="price">99,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price">99,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-primary add-to-cart" data-id="guide-protection-audit">Ajouter au panier</button>
       </article>
     </div>
@@ -357,23 +359,23 @@
     <!-- BUNDLE -->
     <article class="bundle">
       <div class="bundle-text">
-        <p class="card-tag card-tag-gold">Meilleure valeur — économisez 534,81&nbsp;$</p>
-        <h3>Bundle complet — les 20 guides</h3>
-        <p>
+        <p class="card-tag card-tag-gold" data-i18n="bundleTag">Meilleure valeur — économisez 534,81&nbsp;$</p>
+        <h3 data-i18n="bundleTitle">Bundle complet — les 20 guides</h3>
+        <p data-i18n="bundleDesc">
           Les 20 guides : remboursement, checklist, autonome, locatif, étudiant, nouvel arrivant,
           famille, retraité, crypto/investissements, employés, dons, frais médicaux, REER/CELI/CELIAPP,
           première maison, séparation/divorce, handicap/CIPH, acomptes, erreurs/redressement, audit/vérification et protection audit.
           Valeur totale de 934,80&nbsp;$ si achetés séparément.
         </p>
         <ul class="card-contents">
-          <li>Les 20 guides numériques complets</li>
-          <li>Idéal pour toute la famille, à chaque étape de vie</li>
-          <li>Un seul paiement, une seule livraison par courriel</li>
+          <li data-i18n="bundleLi1">Les 20 guides numériques complets</li>
+          <li data-i18n="bundleLi2">Idéal pour toute la famille, à chaque étape de vie</li>
+          <li data-i18n="bundleLi3">Un seul paiement, une seule livraison par courriel</li>
         </ul>
       </div>
       <div class="bundle-buy">
         <p class="bundle-was"><s>934,80&nbsp;$</s></p>
-        <p class="price price-big">399,99&nbsp;$ <span>CAD, taxes incluses</span></p>
+        <p class="price price-big">399,99&nbsp;$ <span data-i18n="taxesIncluded">CAD, taxes incluses</span></p>
         <button class="btn btn-gold add-to-cart" data-id="bundle-complet">Ajouter le bundle au panier</button>
       </div>
     </article>
@@ -381,51 +383,51 @@
 
   <!-- HOW IT WORKS -->
   <section id="comment" class="section section-alt">
-    <h2>Comment ça marche</h2>
+    <h2 data-i18n="howTitle">Comment ça marche</h2>
     <ol class="steps">
       <li>
         <span class="step-num">1</span>
-        <h3>Commandez</h3>
-        <p>Choisissez vos guides, indiquez votre nom et votre courriel, puis envoyez votre commande par courriel en un clic. Vous recevez une référence de commande (ex. REMBOURSE-XXXXXX).</p>
+        <h3 data-i18n="step1Title">Commandez</h3>
+        <p data-i18n="step1Text">Choisissez vos guides, indiquez votre nom et votre courriel, puis envoyez votre commande par courriel en un clic. Vous recevez une référence de commande (ex. REMBOURSE-XXXXXX).</p>
       </li>
       <li>
         <span class="step-num">2</span>
-        <h3>Payez par virement Interac</h3>
-        <p>Envoyez le total (taxes incluses) par virement Interac à <strong>ligne15000@outlook.com</strong> — dépôt automatique, aucune question de sécurité. Indiquez votre référence de commande et votre courriel dans le message du virement.</p>
+        <h3 data-i18n="step2Title">Payez par virement Interac</h3>
+        <p data-i18n-html="step2Text">Envoyez le total (taxes incluses) par virement Interac à <strong>ligne15000@outlook.com</strong> — dépôt automatique, aucune question de sécurité. Indiquez votre référence de commande et votre courriel dans le message du virement.</p>
       </li>
       <li>
         <span class="step-num">3</span>
-        <h3>Recevez vos guides</h3>
-        <p>Dès le paiement reçu, vos guides vous sont envoyés <strong>manuellement par courriel</strong> à l’adresse indiquée, dans un délai de <strong>24&nbsp;h</strong>. Vérifiez aussi vos courriels indésirables.</p>
+        <h3 data-i18n="step3Title">Recevez vos guides</h3>
+        <p data-i18n-html="step3Text">Dès le paiement reçu, vos guides vous sont envoyés <strong>manuellement par courriel</strong> à l’adresse indiquée, dans un délai de <strong>24&nbsp;h</strong>. Vérifiez aussi vos courriels indésirables.</p>
       </li>
     </ol>
   </section>
 
   <!-- ORDER -->
   <section id="commande" class="section">
-    <h2>Votre commande</h2>
-    <p class="section-sub">Aucun compte à créer. Aucune donnée conservée sur ce site : votre commande nous parvient par courriel.</p>
+    <h2 data-i18n="orderTitle">Votre commande</h2>
+    <p class="section-sub" data-i18n="orderSub">Aucun compte à créer. Aucune donnée conservée sur ce site : votre commande nous parvient par courriel.</p>
 
     <div class="order-layout">
       <div class="cart-box">
-        <h3>Panier</h3>
-        <p id="cart-empty" class="muted">Votre panier est vide. <a href="#guides">Choisissez un guide ci-dessus.</a></p>
+        <h3 data-i18n="cartTitle">Panier</h3>
+        <p id="cart-empty" class="muted" data-i18n-html="cartEmpty">Votre panier est vide. <a href="#guides">Choisissez un guide ci-dessus.</a></p>
         <ul id="cart-items" class="cart-items"></ul>
-        <p class="cart-total">Total (taxes incluses) : <strong id="cart-total">0,00&nbsp;$</strong> CAD</p>
+        <p class="cart-total"><span data-i18n="cartTotalLabel">Total (taxes incluses) :</span> <strong id="cart-total">0,00&nbsp;$</strong> CAD</p>
       </div>
 
       <form id="order-form" class="order-form" novalidate>
-        <label for="name">Nom complet</label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Ex. Marie Tremblay">
+        <label for="name" data-i18n="nameLabel">Nom complet</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Ex. Marie Tremblay" data-i18n-placeholder="namePlaceholder">
 
-        <label for="email">Courriel de livraison</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="vous@exemple.ca">
-        <p class="field-hint">C’est à cette adresse que vos guides seront envoyés après réception du paiement.</p>
+        <label for="email" data-i18n="emailLabel">Courriel de livraison</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="vous@exemple.ca" data-i18n-placeholder="emailPlaceholder">
+        <p class="field-hint" data-i18n="emailHint">C’est à cette adresse que vos guides seront envoyés après réception du paiement.</p>
 
         <div aria-hidden="true" class="hp-field"><label>Ne pas remplir<input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-gold btn-large" id="submit-btn">Confirmer ma commande</button>
         <p id="form-error" class="form-error" role="alert" hidden></p>
-        <p class="field-hint">
+        <p class="field-hint" data-i18n="formHint">
           En confirmant, vous recevrez votre référence de commande et les instructions
           de paiement Interac. Rien n’est payé sur ce site.
         </p>
@@ -437,49 +439,78 @@
 
   <!-- FAQ -->
   <section id="faq" class="section section-alt">
-    <h2>Questions fréquentes</h2>
+    <h2 data-i18n="faqTitle">Questions fréquentes</h2>
     <details>
-      <summary>Comment vais-je recevoir mes guides ?</summary>
-      <p>Par courriel, à l’adresse que vous indiquez dans le formulaire. L’envoi est fait manuellement après réception de votre virement Interac, dans un délai de 24&nbsp;h. Pensez à vérifier votre dossier de courriels indésirables.</p>
+      <summary data-i18n="faq1q">Comment vais-je recevoir mes guides ?</summary>
+      <p data-i18n="faq1a">Par courriel, à l’adresse que vous indiquez dans le formulaire. L’envoi est fait manuellement après réception de votre virement Interac, dans un délai de 24&nbsp;h. Pensez à vérifier votre dossier de courriels indésirables.</p>
     </details>
     <details>
-      <summary>Comment payer ?</summary>
-      <p>Par virement Interac (e-Transfer) à <strong>ligne15000@outlook.com</strong>. Le dépôt automatique est activé : aucune question de sécurité à créer. Dans le message du virement, indiquez obligatoirement votre référence de commande (ex. REMBOURSE-XXXXXX) et votre courriel, pour que nous puissions associer votre paiement à votre commande.</p>
+      <summary data-i18n="faq2q">Comment payer ?</summary>
+      <p data-i18n-html="faq2a">Par virement Interac (e-Transfer) à <strong>ligne15000@outlook.com</strong>. Le dépôt automatique est activé : aucune question de sécurité à créer. Dans le message du virement, indiquez obligatoirement votre référence de commande (ex. REMBOURSE-XXXXXX) et votre courriel, pour que nous puissions associer votre paiement à votre commande.</p>
     </details>
     <details>
-      <summary>Les prix incluent-ils les taxes ?</summary>
-      <p>Oui. Tous les prix affichés sont en dollars canadiens, taxes incluses. Le total de votre panier est le montant exact à envoyer par virement Interac.</p>
+      <summary data-i18n="faq3q">Les prix incluent-ils les taxes ?</summary>
+      <p data-i18n="faq3a">Oui. Tous les prix affichés sont en dollars canadiens, taxes incluses. Le total de votre panier est le montant exact à envoyer par virement Interac.</p>
     </details>
     <details>
-      <summary>Que se passe-t-il après ma commande ?</summary>
-      <p>Vous recevez une référence de commande et un bouton pour nous envoyer votre commande par courriel (message prérempli). Envoyez ensuite votre virement Interac avec la référence dans le message. Dès le paiement reçu, vos guides partent par courriel, sous 24&nbsp;h.</p>
+      <summary data-i18n="faq4q">Que se passe-t-il après ma commande ?</summary>
+      <p data-i18n="faq4a">Vous recevez une référence de commande et un bouton pour nous envoyer votre commande par courriel (message prérempli). Envoyez ensuite votre virement Interac avec la référence dans le message. Dès le paiement reçu, vos guides partent par courriel, sous 24&nbsp;h.</p>
     </details>
     <details>
-      <summary>Et si je n’ai rien reçu après 24 h ?</summary>
-      <p>Vérifiez d’abord vos courriels indésirables, puis écrivez-nous à <strong>ligne15000@outlook.com</strong> avec votre référence de commande. Nous vérifierons la réception du paiement et renverrons vos guides.</p>
+      <summary data-i18n="faq5q">Et si je n’ai rien reçu après 24 h ?</summary>
+      <p data-i18n-html="faq5a">Vérifiez d’abord vos courriels indésirables, puis écrivez-nous à <strong>ligne15000@outlook.com</strong> avec votre référence de commande. Nous vérifierons la réception du paiement et renverrons vos guides.</p>
     </details>
     <details>
-      <summary>Puis-je obtenir un remboursement ?</summary>
-      <p>Comme il s’agit de produits numériques livrés par courriel, les ventes sont finales une fois les guides envoyés. Si vous avez payé par erreur ou en double, écrivez-nous avec votre référence de commande : nous réglerons ça.</p>
+      <summary data-i18n="faq6q">Puis-je obtenir un remboursement ?</summary>
+      <p data-i18n="faq6a">Comme il s’agit de produits numériques livrés par courriel, les ventes sont finales une fois les guides envoyés. Si vous avez payé par erreur ou en double, écrivez-nous avec votre référence de commande : nous réglerons ça.</p>
     </details>
     <details>
-      <summary>Ces guides remplacent-ils un avis fiscal personnalisé ?</summary>
-      <p>Non. Ce sont des guides d’information générale pour vous aider à comprendre les règles et à préparer vos documents. Ils ne constituent pas un avis fiscal personnalisé. Pour votre situation précise, consultez un professionnel.</p>
+      <summary data-i18n="faq7q">Ces guides remplacent-ils un avis fiscal personnalisé ?</summary>
+      <p data-i18n="faq7a">Non. Ce sont des guides d’information générale pour vous aider à comprendre les règles et à préparer vos documents. Ils ne constituent pas un avis fiscal personnalisé. Pour votre situation précise, consultez un professionnel.</p>
     </details>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p><strong>REMBOURSÉ</strong> — Guides fiscaux numériques, Québec &amp; fédéral.</p>
-  <p>Commandes et soutien : <a href="mailto:ligne15000@outlook.com">ligne15000@outlook.com</a></p>
-  <p class="disclaimer">
+  <p data-i18n-html="footerTagline"><strong>REMBOURSÉ</strong> — Guides fiscaux numériques, Québec &amp; fédéral.</p>
+  <p data-i18n-html="footerContact">Commandes et soutien : <a href="mailto:ligne15000@outlook.com">ligne15000@outlook.com</a></p>
+  <p class="disclaimer" data-i18n="footerDisclaimer">
     Avis important : le contenu de ces guides est fourni à titre d’information générale seulement
     et ne constitue pas un avis fiscal, comptable ou juridique personnalisé. Les règles fiscales
     changent et chaque situation est différente ; vérifiez les règles en vigueur auprès de l’Agence
     du revenu du Canada et de Revenu Québec, ou consultez un professionnel pour votre cas précis.
   </p>
-  <p class="muted">Aucune commande n’est conservée sur ce site. Paiement par virement Interac, livraison manuelle par courriel sous 24 h après réception du paiement.</p>
+  <p class="muted" data-i18n="footerMuted">Aucune commande n’est conservée sur ce site. Paiement par virement Interac, livraison manuelle par courriel sous 24 h après réception du paiement.</p>
 </footer>
+
+<!-- PROMO -->
+<button type="button" id="promo-btn" class="fab fab-promo" aria-expanded="false" aria-controls="promo-bubble" aria-label="Voir la promotion" data-i18n-aria="promoBtnAria">📣</button>
+<div id="promo-bubble" class="promo-bubble" role="dialog" aria-labelledby="promo-title" hidden>
+  <button type="button" id="promo-close" class="panel-close" aria-label="Fermer" data-i18n-aria="closeAria">×</button>
+  <h3 id="promo-title" data-i18n="promoTitle">📣 Bundle complet — les 20 guides</h3>
+  <p data-i18n-html="promoText">Les <strong>20 guides</strong> pour <strong>399,99&nbsp;$</strong> CAD, taxes incluses — au lieu de 934,80&nbsp;$ si achetés séparément. Vous économisez 534,81&nbsp;$.</p>
+  <ul class="promo-points">
+    <li data-i18n="promoPoint1">✓ Paiement par virement Interac</li>
+    <li data-i18n="promoPoint2">✓ Livraison par courriel sous 24 h après réception du paiement</li>
+    <li data-i18n="promoPoint3">✓ Taxes incluses, aucun frais caché</li>
+  </ul>
+  <a href="#guides" id="promo-cta" class="btn btn-gold" data-i18n="promoCta">Voir le bundle</a>
+</div>
+
+<!-- CHAT -->
+<button type="button" id="chat-btn" class="fab fab-chat" aria-expanded="false" aria-controls="chat-panel" aria-label="Ouvrir le clavardage" data-i18n-aria="chatBtnAria">💬</button>
+<div id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+  <div class="chat-header">
+    <h3 id="chat-title" data-i18n="chatTitle">💬 Une question ?</h3>
+    <button type="button" id="chat-close" class="panel-close panel-close-light" aria-label="Fermer" data-i18n-aria="closeAria">×</button>
+  </div>
+  <p class="chat-warning" data-i18n="chatWarning">⚠ Ne transmettez jamais votre NAS (numéro d’assurance sociale) ni vos informations bancaires dans le clavardage.</p>
+  <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+  <form id="chat-form" class="chat-form">
+    <input id="chat-input" type="text" maxlength="1000" autocomplete="off" placeholder="Écrivez votre question…" data-i18n-placeholder="chatPlaceholder" aria-label="Votre message" data-i18n-aria="chatInputAria">
+    <button type="submit" id="chat-send" class="btn btn-gold" data-i18n="chatSend">Envoyer</button>
+  </form>
+</div>
 
 <script src="/app.js" defer></script>
 </body>
