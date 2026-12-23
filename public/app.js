@@ -8,7 +8,13 @@ const PRODUCTS = {
   'checklist-feuillets': { name: "Checklist — Feuillets d'impôts", price: 9.99 },
   'guide-travailleur-autonome': { name: 'Guide — Travailleur autonome : déductions', price: 39.99 },
   'guide-revenus-locatifs': { name: 'Guide — Revenus locatifs', price: 39.99 },
-  'bundle-complet': { name: 'Bundle complet — Les 4 guides', price: 79.99 },
+  'guide-etudiant': { name: 'Guide — Étudiant : crédits et remboursement', price: 19.99 },
+  'guide-nouvel-arrivant': { name: 'Guide — Nouvel arrivant au Canada', price: 29.99 },
+  'guide-famille-enfants': { name: 'Guide — Famille et enfants', price: 29.99 },
+  'guide-retraite': { name: 'Guide — Retraité : pensions et crédits', price: 29.99 },
+  'guide-crypto-investissements': { name: 'Guide — Crypto et investissements', price: 39.99 },
+  'guide-deductions-employes': { name: 'Guide — Déductions des employés', price: 24.99 },
+  'bundle-complet': { name: 'Bundle complet — Les 10 guides', price: 149.99 },
 };
 
 const cart = new Map(); // id -> qty
