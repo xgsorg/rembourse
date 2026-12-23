@@ -16,6 +16,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -23,6 +24,8 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const INTERAC_EMAIL = process.env.INTERAC_EMAIL || 'ligne15000@outlook.com';
 const OWNER_EMAIL = 'ligne15000@outlook.com'; // order + security-alert recipient
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
+const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://rembourse-production.up.railway.app').replace(/\/+$/, '');
+const GUIDES_ENC_PATH = path.join(__dirname, 'guides.enc');
 
 // Authoritative catalogue. Prices in CAD, taxes included.
 // The client never sets prices — totals are always computed here.
@@ -69,6 +72,24 @@ const PRODUCTS = {
     priceCents: 39999,
   },
 };
+
+// Product -> PDF filename inside the encrypted guides archive.
+const PRODUCT_PDF = {
+  'guide-remboursement': 'guide-maximiser-remboursement.pdf',
+  'checklist-feuillets': 'checklist-feuillets-impots.pdf',
+  'guide-protection-audit': 'guide-protection-audit-declaration.pdf',
+};
+for (const id of Object.keys(PRODUCTS)) {
+  if (id !== 'bundle-complet' && !PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
+}
+function expandProductIds(ids) {
+  const out = [];
+  for (const id of ids || []) {
+    if (id === 'bundle-complet') out.push(...Object.keys(PRODUCTS).filter((x) => x !== 'bundle-complet'));
+    else if (PRODUCTS[id]) out.push(id);
+  }
+  return [...new Set(out)];
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -130,9 +151,9 @@ function buildHtmlEmail(subject, sections) {
     return '<tr><td style="padding:9px 14px;background:' + bg + ';border-bottom:1px solid #dde5ee;width:38%;vertical-align:top;font-size:13px;font-weight:bold;color:#14365e;">' + escapeHtml(label) + '</td>' +
       '<td style="padding:9px 14px;background:' + bg + ';border-bottom:1px solid #dde5ee;vertical-align:top;font-size:14px;line-height:1.5;word-break:break-word;' + valueStyle + '">' + safeValue + '</td></tr>';
   }).join('');
-  const body = (sections || []).filter((s) => s.rows && s.rows.length).map((s) =>
+  const body = (sections || []).filter((s) => (s.rows && s.rows.length) || s.raw).map((s) =>
     '<h2 style="margin:22px 0 0;padding:9px 14px;background:#0a2342;color:#e8c766;font-size:14px;letter-spacing:.4px;text-transform:uppercase;border-radius:8px 8px 0 0;">' + escapeHtml(s.title) + '</h2>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #dde5ee;border-top:none;">' + renderRows(s.rows) + '</table>'
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #dde5ee;border-top:none;">' + renderRows(s.rows || []) + '</table>' + (s.raw || '')
   ).join('');
   const when = new Date().toLocaleString('fr-CA', { timeZone: 'America/Toronto', dateStyle: 'full', timeStyle: 'short' });
   return '<div style="margin:0;padding:24px 12px;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;">' +
@@ -146,13 +167,13 @@ function buildHtmlEmail(subject, sections) {
     'Commande transmise par courriel seulement — rien n\'est conservé sur le site. Répondez à ce courriel pour écrire directement au client.' +
     '</div></div></div>';
 }
-async function sendEmailJS({ name, email, replyTo, subject, message, htmlMessage }) {
+async function sendEmailJS({ name, email, replyTo, subject, message, htmlMessage, toEmail }) {
   const validReply = replyTo && EMAIL_RE.test(replyTo) ? replyTo : OWNER_EMAIL;
   const params = {
     name: name || 'REMBOURSÉ',
     email: email && EMAIL_RE.test(email) ? email : validReply,
     reply_to: validReply,
-    to_email: OWNER_EMAIL,
+    to_email: toEmail && EMAIL_RE.test(toEmail) ? toEmail : OWNER_EMAIL,
     time: new Date().toISOString(),
     subject,
     message,
@@ -503,6 +524,22 @@ async function sendOrderEmail(response) {
   const itemLines = response.items.map(
     (l) => '- ' + l.name + ' x' + l.qty + ' — ' + formatCAD(Math.round(l.lineTotal * 100))
   );
+  let releaseSection = null, releaseLines = [];
+  if (releaseConfigured()) {
+    const token = signToken({
+      t: 'release', r: response.reference, e: response.email, n: response.name,
+      i: expandProductIds(response.items.map((l) => l.id)),
+      tot: Math.round(response.total * 100), exp: Date.now() + 30 * 24 * 3600 * 1000,
+    });
+    const url = PUBLIC_BASE_URL + '/release?token=' + encodeURIComponent(token);
+    releaseLines = ['', 'RELEASE DOCS (après réception du paiement Interac seulement) :', url];
+    releaseSection = {
+      title: '🚀 Release docs',
+      rows: [['', 'Quand le virement Interac est reçu, cliquez le bouton : le client recevra ses PDF par courriel automatiquement. Lien valide 30 jours, ne le partagez pas.']],
+      raw: '<div style="padding:16px 14px;"><a href="' + escapeHtml(url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
+        'padding:15px 22px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;">✅ Paiement reçu — Release docs</a></div>',
+    };
+  }
   const message = [
     'Nouvelle commande REMBOURSÉ',
     '',
@@ -517,7 +554,8 @@ async function sendOrderEmail(response) {
     'Paiement : virement Interac de ' + response.totalFormatted + ' à ' + INTERAC_EMAIL + ' (dépôt automatique)',
     'Message du virement : ' + response.payment.message,
     '',
-    'Livraison manuelle par courriel après réception du paiement, délai 24 h.',
+    'Après réception du paiement : cliquez Release docs, le client reçoit ses liens PDF par courriel.',
+    ...releaseLines,
     'Répondez à ce courriel pour écrire directement au client.',
   ].join('\n');
   const htmlMessage = buildHtmlEmail(subject, [
@@ -546,8 +584,9 @@ async function sendOrderEmail(response) {
     },
     {
       title: '📧 Livraison',
-      rows: [['Délai', 'Manuelle par courriel après réception du paiement, délai 24 h.']],
+      rows: [['Délai', 'Après réception du paiement : cliquez Release docs ci-dessous, le client reçoit ses liens PDF par courriel.']],
     },
+    ...(releaseSection ? [releaseSection] : []),
   ]);
   await sendEmailJS({
     name: response.name,
@@ -557,6 +596,175 @@ async function sendOrderEmail(response) {
     message,
     htmlMessage,
   });
+}
+
+
+// --- Release docs (King confirms payment, client gets download links) ----
+// PDFs live ONLY as guides.enc: AES-256-GCM encrypted archive committed to
+// the (public) repo — unreadable without REMBOURSE_SECRET, which exists
+// only as a Railway env var. Order email to the owner carries a signed
+// release link (HMAC, 30 days, no password). King clicks it ONLY after
+// seeing the Interac payment, confirms on the page, and the server emails
+// the client signed download links (14 days). Downloads decrypt in memory
+// and serve the PDF only with a valid token naming that product.
+// Nothing is stored: released refs are remembered in memory only to stop
+// an accidental double-click (reset on redeploy; re-release just re-emails).
+function masterSecret() {
+  const v = String(process.env.REMBOURSE_SECRET || '').trim();
+  return v.length >= 32 ? v : null;
+}
+function deriveKey(label) {
+  return Buffer.from(crypto.hkdfSync('sha256', masterSecret(), 'rembourse', label, 32));
+}
+function releaseConfigured() {
+  return !!masterSecret() && fs.existsSync(GUIDES_ENC_PATH);
+}
+function b64url(buf) { return Buffer.from(buf).toString('base64url'); }
+function signToken(payload) {
+  const body = b64url(JSON.stringify(payload));
+  const sig = crypto.createHmac('sha256', deriveKey('token')).update(body).digest();
+  return body + '.' + b64url(sig);
+}
+function verifyToken(token, type) {
+  if (!masterSecret() || typeof token !== 'string' || token.length > 4000) return null;
+  const [body, sig, extra] = token.split('.');
+  if (!body || !sig || extra) return null;
+  const expected = crypto.createHmac('sha256', deriveKey('token')).update(body).digest();
+  let given; try { given = Buffer.from(sig, 'base64url'); } catch { return null; }
+  if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) return null;
+  let payload; try { payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); } catch { return null; }
+  if (!payload || payload.t !== type) return null;
+  if (!Number.isFinite(payload.exp) || Date.now() > payload.exp) return null;
+  if (!EMAIL_RE.test(String(payload.e || ''))) return null;
+  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 20) return null;
+  if (!payload.i.every((id) => PRODUCTS[id] && id !== 'bundle-complet')) return null;
+  if (typeof payload.r !== 'string' || !/^REMBOURSE-[A-Z0-9]{6}$/.test(payload.r)) return null;
+  return payload;
+}
+let guidesCache = null;
+function loadGuides() {
+  if (guidesCache) return guidesCache;
+  const raw = fs.readFileSync(GUIDES_ENC_PATH);
+  if (raw.subarray(0, 4).toString() !== 'RMB1') throw new Error('archive invalide');
+  const iv = raw.subarray(4, 16), tag = raw.subarray(16, 32), data = raw.subarray(32);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', deriveKey('guides'), iv);
+  decipher.setAuthTag(tag);
+  const plain = zlib.gunzipSync(Buffer.concat([decipher.update(data), decipher.final()]));
+  guidesCache = JSON.parse(plain.toString('utf8')).files;
+  return guidesCache;
+}
+const releasedRefs = new Set();
+function releasePage(title, inner, status) {
+  return {
+    status: status || 200,
+    html: '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + escapeHtml(title) + ' — REMBOURSÉ</title>' +
+      '<style>body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:24px 12px;color:#1a2733}' +
+      '.card{max-width:620px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;border:1px solid #d7e1ec}' +
+      'h1{color:#0a2342;font-size:24px}.warn{background:#fdf3d7;border:1px solid #c9a227;padding:14px;border-radius:8px;line-height:1.5}' +
+      '.ok{background:#e6f6ec;border:1px solid #2e9e5b;padding:14px;border-radius:8px;line-height:1.5}' +
+      'button{background:#0a2342;color:#e8c766;border:0;padding:16px 22px;font-size:18px;font-weight:bold;border-radius:10px;cursor:pointer;width:100%}' +
+      'li{margin:6px 0;line-height:1.5}</style><div class="card">' + inner + '</div></html>',
+  };
+}
+function sendReleasePage(res, page) {
+  const headers = { ...securityHeaders(), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
+  headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+  res.writeHead(page.status, headers);
+  res.end(page.html);
+}
+function handleReleaseGet(req, res, url) {
+  const payload = verifyToken(url.searchParams.get('token') || '', 'release');
+  if (!payload) return sendReleasePage(res, releasePage('Lien invalide',
+    '<h1>Lien invalide ou expiré</h1><p>Ce lien de libération n\'est plus valide (30 jours). Vérifiez le courriel de commande le plus récent.</p>', 403));
+  const items = payload.i.map((id) => '<li>' + escapeHtml(PRODUCTS[id].name) + '</li>').join('');
+  const already = releasedRefs.has(payload.r);
+  return sendReleasePage(res, releasePage('Release docs',
+    '<h1>Release docs — ' + escapeHtml(payload.r) + '</h1>' +
+    '<p><strong>Client :</strong> ' + escapeHtml(payload.n || '') + ' (' + escapeHtml(payload.e) + ')<br>' +
+    '<strong>Total commandé :</strong> ' + formatCAD(payload.tot || 0) + ' CAD taxes incluses</p><ul>' + items + '</ul>' +
+    (already
+      ? '<p class="ok">✅ Déjà libéré : le client a reçu ses liens de téléchargement par courriel.</p>'
+      : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le virement Interac</strong> de ' + formatCAD(payload.tot || 0) +
+        ' avec la référence ' + escapeHtml(payload.r) + '. Le client recevra immédiatement ses liens de téléchargement par courriel.</p>' +
+        '<form method="POST" action="/release/confirm"><input type="hidden" name="token" value="' +
+        escapeHtml(url.searchParams.get('token')) + '"><button type="submit">✅ Paiement reçu — Release docs</button></form>')));
+}
+function handleReleaseConfirm(req, res) {
+  let size = 0; const chunks = [];
+  req.on('data', (c) => { size += c.length; if (size <= MAX_BODY_BYTES) chunks.push(c); });
+  req.on('end', async () => {
+    const token = new URLSearchParams(Buffer.concat(chunks).toString('utf8')).get('token') || '';
+    const payload = verifyToken(token, 'release');
+    if (!payload) return sendReleasePage(res, releasePage('Lien invalide', '<h1>Lien invalide ou expiré</h1>', 403));
+    if (releasedRefs.has(payload.r)) {
+      return sendReleasePage(res, releasePage('Déjà libéré', '<h1>✅ Déjà libéré</h1><p>Le client a déjà reçu ses liens.</p>'));
+    }
+    if (!emailjsConfigured() || !releaseConfigured()) {
+      return sendReleasePage(res, releasePage('Non configuré',
+        '<h1>Envoi non configuré</h1><p>Le courriel automatique n\'est pas configuré sur le serveur. Envoyez les PDF manuellement à ' + escapeHtml(payload.e) + '.</p>', 503));
+    }
+    const downloadToken = signToken({
+      t: 'download', r: payload.r, e: payload.e, n: payload.n, i: payload.i,
+      exp: Date.now() + 14 * 24 * 3600 * 1000,
+    });
+    const links = payload.i.map((id) => ({
+      name: PRODUCTS[id].name,
+      url: PUBLIC_BASE_URL + '/download?token=' + encodeURIComponent(downloadToken) + '&p=' + encodeURIComponent(id),
+    }));
+    const subject = 'Vos guides REMBOURSÉ — ' + payload.r;
+    const message = [
+      'Bonjour ' + (payload.n || '') + ',',
+      '',
+      'Merci pour votre commande ' + payload.r + '. Voici vos guides (liens valides 14 jours, téléchargez-les et gardez-les) :',
+      '',
+      ...links.map((l) => '- ' + l.name + '\n  ' + l.url),
+      '',
+      'Les guides sont de l\'information générale seulement, pas un avis fiscal personnalisé.',
+      'Une question? Répondez à ce courriel ou écrivez à ' + OWNER_EMAIL + '.',
+    ].join('\n');
+    const raw = '<div style="padding:16px 14px;">' + links.map((l) =>
+      '<p style="margin:0 0 12px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
+      'padding:13px 18px;border-radius:9px;text-decoration:none;font-weight:bold;">⬇ Télécharger : ' + escapeHtml(l.name) + '</a></p>').join('') +
+      '<p style="color:#5b7186;font-size:13px;line-height:1.6;">Liens valides 14 jours. Téléchargez vos PDF et gardez-les. ' +
+      'Information générale seulement, pas un avis fiscal personnalisé.</p></div>';
+    try {
+      await sendEmailJS({
+        name: 'REMBOURSÉ', email: OWNER_EMAIL, replyTo: OWNER_EMAIL, toEmail: payload.e,
+        subject, message,
+        htmlMessage: buildHtmlEmail(subject, [{ title: '📚 Vos guides', rows: [['Commande', payload.r]], raw }]),
+      });
+    } catch {
+      return sendReleasePage(res, releasePage('Échec d\'envoi',
+        '<h1>Échec d\'envoi</h1><p>Le courriel n\'a pas pu être envoyé. Réessayez, ou envoyez les PDF manuellement à ' + escapeHtml(payload.e) + '.</p>', 502));
+    }
+    releasedRefs.add(payload.r);
+    return sendReleasePage(res, releasePage('Docs libérés',
+      '<h1>✅ Docs libérés</h1><p class="ok">Les liens de téléchargement ont été envoyés à <strong>' + escapeHtml(payload.e) +
+      '</strong> pour la commande ' + escapeHtml(payload.r) + '. Rien d\'autre à faire.</p>'));
+  });
+}
+function handleDownload(req, res, url) {
+  const payload = verifyToken(url.searchParams.get('token') || '', 'download');
+  const id = url.searchParams.get('p') || '';
+  if (!payload || !payload.i.includes(id)) {
+    return sendReleasePage(res, releasePage('Lien invalide',
+      '<h1>Lien invalide ou expiré</h1><p>Ce lien de téléchargement n\'est plus valide (14 jours). Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
+  }
+  let pdf;
+  try {
+    const b64 = loadGuides()[PRODUCT_PDF[id]];
+    if (!b64) throw new Error('absent');
+    pdf = Buffer.from(b64, 'base64');
+  } catch {
+    return sendReleasePage(res, releasePage('Indisponible',
+      '<h1>Guide indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
+  }
+  res.writeHead(200, {
+    ...securityHeaders(), 'Content-Type': 'application/pdf', 'Content-Length': pdf.length,
+    'Content-Disposition': 'attachment; filename="' + PRODUCT_PDF[id] + '"', 'Cache-Control': 'no-store',
+  });
+  return res.end(req.method === 'HEAD' ? undefined : pdf);
 }
 
 function handleOrder(req, res) {
@@ -811,7 +1019,7 @@ const server = http.createServer((req, res) => {
     if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
     return sendJson(res, 200, {
       ok: true, storage: 'email_only', orders_stored: false,
-      email_configured: emailjsConfigured(), chat: true,
+      email_configured: emailjsConfigured(), chat: true, release_configured: releaseConfigured(),
     });
   }
   if (pathname === '/api/products') {
@@ -835,6 +1043,21 @@ const server = http.createServer((req, res) => {
     if (rateLimited(req, res, 'chat', 20, 60 * 1000)) return;
     return handleChat(req, res);
   }
+  if (pathname === '/release') {
+    if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'release', 30, 15 * 60 * 1000)) return;
+    return handleReleaseGet(req, res, url);
+  }
+  if (pathname === '/release/confirm') {
+    if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'release', 30, 15 * 60 * 1000)) return;
+    return handleReleaseConfirm(req, res);
+  }
+  if (pathname === '/download') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'download', 120, 15 * 60 * 1000)) return;
+    return handleDownload(req, res, url);
+  }
   if (pathname.startsWith('/api/')) {
     return sendJson(res, 404, { ok: false, error: 'Route introuvable.' });
   }
@@ -856,4 +1079,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, validateOrder, buildOrderResponse, formatCAD, chatReply, emailjsConfigured };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, expandProductIds, validateOrder, buildOrderResponse, formatCAD, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };
