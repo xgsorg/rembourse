@@ -33,54 +33,46 @@ const PRODUCTS = {
   'guide-remboursement': {
     id: 'guide-remboursement',
     name: 'Guide — Maximiser son remboursement (Québec / fédéral)',
-    priceCents: 4499,
+    priceCents: 5899,
   },
   'checklist-feuillets': {
     id: 'checklist-feuillets',
     name: "Checklist — Feuillets d'impôts",
-    priceCents: 1999,
+    priceCents: 2599,
   },
   'guide-travailleur-autonome': {
     id: 'guide-travailleur-autonome',
     name: 'Guide — Travailleur autonome : déductions',
-    priceCents: 5999,
+    priceCents: 7799,
   },
   'guide-revenus-locatifs': {
     id: 'guide-revenus-locatifs',
     name: 'Guide — Revenus locatifs',
-    priceCents: 5999,
+    priceCents: 7799,
   },
-  'guide-etudiant': { id: 'guide-etudiant', name: 'Guide — Étudiant : crédits et remboursement', priceCents: 2999 },
-  'guide-nouvel-arrivant': { id: 'guide-nouvel-arrivant', name: 'Guide — Nouvel arrivant au Canada', priceCents: 4499 },
-  'guide-famille-enfants': { id: 'guide-famille-enfants', name: 'Guide — Famille et enfants', priceCents: 4499 },
-  'guide-retraite': { id: 'guide-retraite', name: 'Guide — Retraité : pensions et crédits', priceCents: 4499 },
-  'guide-crypto-investissements': { id: 'guide-crypto-investissements', name: 'Guide — Crypto et investissements', priceCents: 5999 },
-  'guide-deductions-employes': { id: 'guide-deductions-employes', name: 'Guide — Déductions des employés', priceCents: 3999 },
-  'guide-dons-charite': { id: 'guide-dons-charite', name: 'Guide — Dons et crédits de bienfaisance', priceCents: 2999 },
-  'guide-frais-medicaux': { id: 'guide-frais-medicaux', name: 'Guide — Frais médicaux', priceCents: 2999 },
-  'guide-epargne-reer-celi': { id: 'guide-epargne-reer-celi', name: 'Guide — REER, CELI et CELIAPP', priceCents: 4499 },
-  'guide-premiere-maison': { id: 'guide-premiere-maison', name: 'Guide — Achat première maison', priceCents: 4499 },
-  'guide-separation-divorce': { id: 'guide-separation-divorce', name: 'Guide — Séparation et divorce', priceCents: 4499 },
-  'guide-handicap-ciph': { id: 'guide-handicap-ciph', name: 'Guide — Handicap et CIPH', priceCents: 3999 },
-  'guide-acomptes-provisionnels': { id: 'guide-acomptes-provisionnels', name: 'Guide — Acomptes provisionnels', priceCents: 2999 },
-  'guide-erreurs-redressement': { id: 'guide-erreurs-redressement', name: 'Guide — Erreurs et redressement ARC/Revenu Québec', priceCents: 3999 },
-  'guide-audit-verification': { id: 'guide-audit-verification', name: 'Guide — Audit et vérification ARC / Revenu Québec', priceCents: 7999 },
-  'guide-protection-audit': { id: 'guide-protection-audit', name: "Guide — Protection audit lors de la déclaration d'impôt", priceCents: 9999 },
+  'guide-etudiant': { id: 'guide-etudiant', name: 'Guide — Étudiant : crédits et remboursement', priceCents: 3899 },
+  'guide-nouvel-arrivant': { id: 'guide-nouvel-arrivant', name: 'Guide — Nouvel arrivant au Canada', priceCents: 5899 },
+  'guide-famille-enfants': { id: 'guide-famille-enfants', name: 'Guide — Famille et enfants', priceCents: 5899 },
+  'guide-retraite': { id: 'guide-retraite', name: 'Guide — Retraité : pensions et crédits', priceCents: 5899 },
+  'guide-crypto-investissements': { id: 'guide-crypto-investissements', name: 'Guide — Crypto et investissements', priceCents: 7799 },
+  'guide-deductions-employes': { id: 'guide-deductions-employes', name: 'Guide — Déductions des employés', priceCents: 5199 },
+  'guide-dons-charite': { id: 'guide-dons-charite', name: 'Guide — Dons et crédits de bienfaisance', priceCents: 3899 },
+  'guide-frais-medicaux': { id: 'guide-frais-medicaux', name: 'Guide — Frais médicaux', priceCents: 3899 },
+  'guide-epargne-reer-celi': { id: 'guide-epargne-reer-celi', name: 'Guide — REER, CELI et CELIAPP', priceCents: 5899 },
+  'guide-premiere-maison': { id: 'guide-premiere-maison', name: 'Guide — Achat première maison', priceCents: 5899 },
+  'guide-separation-divorce': { id: 'guide-separation-divorce', name: 'Guide — Séparation et divorce', priceCents: 5899 },
+  'guide-handicap-ciph': { id: 'guide-handicap-ciph', name: 'Guide — Handicap et CIPH', priceCents: 5199 },
+  'guide-acomptes-provisionnels': { id: 'guide-acomptes-provisionnels', name: 'Guide — Acomptes provisionnels', priceCents: 3899 },
+  'guide-erreurs-redressement': { id: 'guide-erreurs-redressement', name: 'Guide — Erreurs et redressement ARC/Revenu Québec', priceCents: 5199 },
+  'guide-audit-verification': { id: 'guide-audit-verification', name: 'Guide — Audit et vérification ARC / Revenu Québec', priceCents: 10399 },
+  'guide-protection-audit': { id: 'guide-protection-audit', name: "Guide — Protection audit lors de la déclaration d'impôt", priceCents: 12999 },
   'bundle-complet': {
     id: 'bundle-complet',
     name: 'Bundle complet — Les 20 guides',
-    priceCents: 39999,
+    priceCents: 51999,
   },
-  // --- USA premium guides (English PDFs, prices in USD) ---
-  'usa-maximize-refund-w2': { id: 'usa-maximize-refund-w2', name: 'USA Guide — Maximize Your U.S. Refund: W-2 Edition', priceCents: 4999, currency: 'USD' },
-  'usa-1099-self-employed': { id: 'usa-1099-self-employed', name: 'USA Guide — 1099 & Self-Employed Taxes', priceCents: 6999, currency: 'USD' },
-  'usa-deductions-credits': { id: 'usa-deductions-credits', name: 'USA Guide — Deductions & Credits Premium', priceCents: 5999, currency: 'USD' },
-  'usa-small-business-llc': { id: 'usa-small-business-llc', name: 'USA Guide — Small Business & LLC Taxes', priceCents: 7999, currency: 'USD' },
-  'usa-irs-audit-notices': { id: 'usa-irs-audit-notices', name: 'USA Guide — IRS Audit & Notices', priceCents: 9999, currency: 'USD' },
-  'usa-audit-protection-filing': { id: 'usa-audit-protection-filing', name: 'USA Guide — Audit Protection When Filing (no guarantee)', priceCents: 12999, currency: 'USD' },
-  'bundle-usa': { id: 'bundle-usa', name: 'USA Premium Bundle — All 6 U.S. Guides', priceCents: 29999, currency: 'USD' },
 };
-const BUNDLES = { 'bundle-complet': 'CAD', 'bundle-usa': 'USD' };
+const BUNDLES = { 'bundle-complet': 'CAD' };
 const productCurrency = (prod) => (prod && prod.currency) || 'CAD';
 
 // Product -> PDF filename inside the encrypted guides archive.
@@ -422,7 +414,7 @@ function validateOrder(payload) {
 
   const currencies = new Set([...merged.keys()].map((id) => productCurrency(PRODUCTS[id])));
   if (currencies.size > 1) {
-    return { error: 'Commande en une seule devise : séparez les guides CAD et les guides USA (USD) en deux commandes. / One currency per order: please place CAD and USA (USD) guides in separate orders.' };
+    return { error: 'Commande en CAD seulement. / Orders are in CAD only.' };
   }
   const currency = [...currencies][0] || 'CAD';
   const lines = [...merged.entries()].map(([id, qty]) => {
@@ -836,13 +828,6 @@ function handleOrder(req, res) {
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
-  ['bundle-usa', ['usa bundle', 'us bundle', 'bundle usa', 'all usa', '6 usa', 'american guides']],
-  ['usa-audit-protection-filing', ['usa audit protection', 'us audit protection', 'irs protection']],
-  ['usa-irs-audit-notices', ['irs audit', 'irs notice', 'cp2000', 'irs letter']],
-  ['usa-small-business-llc', ['llc', 'small business usa', 'us business']],
-  ['usa-1099-self-employed', ['1099', 'gig', 'doordash', 'uber tax']],
-  ['usa-deductions-credits', ['us deductions', 'usa deductions', 'american deductions']],
-  ['usa-maximize-refund-w2', ['w-2', 'w2', 'usa refund', 'us refund', 'irs refund']],
   ['bundle-complet', ['bundle', 'complet', 'tous les guides', 'all guides', '20 guides', 'ensemble complet']],
   ['guide-protection-audit', ['protection audit', 'protection contre', 'audit protection']],
   ['checklist-feuillets', ['checklist', 'feuillet', 'slip']],
@@ -915,15 +900,6 @@ function chatReply(rawMessage, lang) {
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
     if (has(...keywords)) {
       const p = PRODUCTS[id];
-      if (id === 'bundle-usa') {
-        return 'The USA Premium Bundle includes all 6 English U.S. guides (W-2 refund, 1099/self-employed, deductions & credits, small business/LLC, IRS audit & notices, audit protection) for ' +
-          formatMoney(p.priceCents, 'USD') + ' USD.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
-      }
-      if (productCurrency(p) === 'USD') {
-        return p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD. English PDF, general information only, not tax advice. ' +
-          'All 6 USA guides together: USA Premium Bundle ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD.\n' +
-          paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
-      }
       if (id === 'bundle-complet') {
         return en
           ? 'The complete bundle includes all 20 guides for ' + formatCAD(p.priceCents) + ' CAD, taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
@@ -938,11 +914,11 @@ function chatReply(rawMessage, lang) {
   if (has('prix', 'price', 'combien', 'cout', 'cost', 'liste', 'list', 'catalogue', 'catalog',
     'guides', 'produits', 'products', 'quels guides', 'what guides', 'offrez', 'offer')) {
     return en
-      ? 'Here are the REMBOURSÉ guides (20 French Canada guides in CAD taxes included + 6 English USA guides in USD):\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n• USA Premium Bundle — All 6 U.S. Guides — ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD\n' +
+      ? 'Here are the REMBOURSÉ guides (20 French Canada guides in CAD taxes included):\n' + chatGuideList() +
+        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n' +
         paymentLine + '\n' + deliveryLine
-      : 'Voici les guides REMBOURSÉ (20 guides Canada en français, CAD taxes incluses + 6 guides USA en anglais, USD) :\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n• USA Premium Bundle — All 6 U.S. Guides — ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD\n' +
+      : 'Voici les guides REMBOURSÉ (20 guides Canada en français, CAD taxes incluses) :\n' + chatGuideList() +
+        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n' +
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.

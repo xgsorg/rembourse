@@ -7,27 +7,27 @@ Node.js pur, **aucune dépendance npm**, aucune base de données.
 
 | Produit | Prix |
 |---|---|
-| Guide — Maximiser son remboursement (Québec / fédéral) | 44,99 $ |
-| Checklist — Feuillets d'impôts | 19,99 $ |
-| Guide — Travailleur autonome : déductions | 59,99 $ |
-| Guide — Revenus locatifs | 59,99 $ |
-| Guide — Étudiant | 29,99 $ |
-| Guide — Nouvel arrivant au Canada | 44,99 $ |
-| Guide — Famille et enfants | 44,99 $ |
-| Guide — Retraité | 44,99 $ |
-| Guide — Crypto et investissements | 59,99 $ |
-| Guide — Déductions des employés | 39,99 $ |
-| Guide — Dons et crédits de bienfaisance | 29,99 $ |
-| Guide — Frais médicaux | 29,99 $ |
-| Guide — REER, CELI et CELIAPP | 44,99 $ |
-| Guide — Achat première maison | 44,99 $ |
-| Guide — Séparation et divorce | 44,99 $ |
-| Guide — Handicap et CIPH | 39,99 $ |
-| Guide — Acomptes provisionnels | 29,99 $ |
-| Guide — Erreurs et redressement ARC/Revenu Québec | 39,99 $ |
-| Guide — Audit et vérification ARC / Revenu Québec | 79,99 $ |
-| Guide — Protection audit lors de la déclaration d'impôt | 99,99 $ |
-| Bundle complet — les 20 guides | 399,99 $ (au lieu de 934,80 $) |
+| Guide — Maximiser son remboursement (Québec / fédéral) | 58,99 $ |
+| Checklist — Feuillets d'impôts | 25,99 $ |
+| Guide — Travailleur autonome : déductions | 77,99 $ |
+| Guide — Revenus locatifs | 77,99 $ |
+| Guide — Étudiant | 38,99 $ |
+| Guide — Nouvel arrivant au Canada | 58,99 $ |
+| Guide — Famille et enfants | 58,99 $ |
+| Guide — Retraité | 58,99 $ |
+| Guide — Crypto et investissements | 77,99 $ |
+| Guide — Déductions des employés | 51,99 $ |
+| Guide — Dons et crédits de bienfaisance | 38,99 $ |
+| Guide — Frais médicaux | 38,99 $ |
+| Guide — REER, CELI et CELIAPP | 58,99 $ |
+| Guide — Achat première maison | 58,99 $ |
+| Guide — Séparation et divorce | 58,99 $ |
+| Guide — Handicap et CIPH | 51,99 $ |
+| Guide — Acomptes provisionnels | 38,99 $ |
+| Guide — Erreurs et redressement ARC/Revenu Québec | 51,99 $ |
+| Guide — Audit et vérification ARC / Revenu Québec | 103,99 $ |
+| Guide — Protection audit lors de la déclaration d'impôt | 129,99 $ |
+| Bundle complet — les 20 guides | 519,99 $ (au lieu de 1 218,80 $) |
 
 ## Comment ça marche (modèle email-only)
 
@@ -169,23 +169,7 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - Sans `REMBOURSE_SECRET`: pas de bouton, livraison manuelle comme avant. `GET /health` → `release_configured`.
 - Double-clic protégé en mémoire (reset au redéploiement; re-libérer renvoie juste les liens).
 
-## USA Premium Guides (English PDFs, USD)
 
-General educational information only — not tax/legal advice, no guarantee.
-One currency per order (CAD Canada / USD USA). Payment by Interac
-e-Transfer: USA orders pay the CAD equivalent of the USD total.
-
-| Product | Price |
-|---|---|
-| Maximize Your U.S. Refund: W-2 Edition | $49.99 USD |
-| 1099 & Self-Employed Taxes | $69.99 USD |
-| Deductions & Credits Premium | $59.99 USD |
-| Small Business & LLC Taxes | $79.99 USD |
-| IRS Audit & Notices | $99.99 USD |
-| Audit Protection When Filing (no guarantee) | $129.99 USD |
-| **USA Premium Bundle — all 6** | **$299.99 USD** (value $489.94) |
-
-All 26 PDFs (20 Canada premium edition + 6 USA premium) are in
-`guides.enc` (AES-256-GCM). Rebuild: `node scripts/build-guides.js`
-with `REMBOURSE_SECRET` set — the Railway value MUST match the secret
-used to build the archive, otherwise Release docs downloads fail.
+## Prix (2026-12-23)
+- Guides USA retirés de REMBOURSÉ (ils restent dans TEMPRO). Prix Canada haussés d'environ 30 %, taxes incluses. Bundle 20 guides : 519,99 $ (valeur 1 218,80 $, économie 698,81 $).
+- `guides.enc` reconstruit : 20 PDF Canada seulement, nouveau `REMBOURSE_SECRET` à mettre dans Railway dans le même déploiement.
