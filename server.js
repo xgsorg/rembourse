@@ -66,10 +66,13 @@ const PRODUCTS = {
   'guide-erreurs-redressement': { id: 'guide-erreurs-redressement', name: 'Guide — Erreurs et redressement ARC/Revenu Québec', priceCents: 5199 },
   'guide-audit-verification': { id: 'guide-audit-verification', name: 'Guide — Audit et vérification ARC / Revenu Québec', priceCents: 10399 },
   'guide-protection-audit': { id: 'guide-protection-audit', name: "Guide — Protection audit lors de la déclaration d'impôt", priceCents: 12999 },
+  'guide-flip-immobilier': { id: 'guide-flip-immobilier', name: 'Guide — Flip immobilier : acheter, rénover, revendre', priceCents: 10399 },
+  'guide-succession-testament': { id: 'guide-succession-testament', name: 'Guide — Succession et testament', priceCents: 7799 },
+  'guide-budget-dettes': { id: 'guide-budget-dettes', name: 'Guide — Budget et dettes', priceCents: 5199 },
   'bundle-complet': {
     id: 'bundle-complet',
-    name: 'Bundle complet — Les 20 guides',
-    priceCents: 51999,
+    name: 'Bundle complet — Les 23 guides (FR + EN)',
+    priceCents: 59999,
   },
 };
 const BUNDLES = { 'bundle-complet': 'CAD' };
@@ -83,6 +86,12 @@ const PRODUCT_PDF = {
 };
 for (const id of Object.keys(PRODUCTS)) {
   if (!BUNDLES[id] && !PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
+}
+// Every guide is delivered in BOTH languages: French PDF + English PDF.
+// English file = French base name + '-en.pdf' (stored flat in guides.enc).
+const PRODUCT_PDFS = {};
+for (const id of Object.keys(PRODUCT_PDF)) {
+  PRODUCT_PDFS[id] = [PRODUCT_PDF[id], PRODUCT_PDF[id].replace(/\.pdf$/, '-en.pdf')];
 }
 function expandProductIds(ids) {
   const out = [];
@@ -395,7 +404,7 @@ function validateOrder(payload) {
   if (!rawItems && typeof payload.productId === 'string') {
     rawItems = [{ id: payload.productId, qty: 1 }];
   }
-  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 28) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 30) {
     return { error: 'Veuillez choisir au moins un produit.' };
   }
 
@@ -665,7 +674,7 @@ function verifyToken(token, type) {
   if (!payload || payload.t !== type) return null;
   if (!Number.isFinite(payload.exp) || Date.now() > payload.exp) return null;
   if (!EMAIL_RE.test(String(payload.e || ''))) return null;
-  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 26) return null;
+  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 30) return null;
   if (!payload.i.every((id) => PRODUCTS[id] && !BUNDLES[id])) return null;
   if (typeof payload.r !== 'string' || !/^REMBOURSE-[A-Z0-9]{6}$/.test(payload.r)) return null;
   return payload;
@@ -737,15 +746,16 @@ function handleReleaseConfirm(req, res) {
       t: 'download', r: payload.r, e: payload.e, n: payload.n, i: payload.i,
       exp: Date.now() + 14 * 24 * 3600 * 1000,
     });
-    const links = payload.i.map((id) => ({
-      name: PRODUCTS[id].name,
-      url: PUBLIC_BASE_URL + '/download?token=' + encodeURIComponent(downloadToken) + '&p=' + encodeURIComponent(id),
-    }));
+    const links = payload.i.flatMap((id) => PRODUCT_PDFS[id].map((file, k) => ({
+      name: PRODUCTS[id].name + (k === 0 ? ' (FR)' : ' (EN)'),
+      url: PUBLIC_BASE_URL + '/download?token=' + encodeURIComponent(downloadToken) +
+        '&p=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(file),
+    })));
     const subject = 'Vos guides REMBOURSÉ — ' + payload.r;
     const message = [
       'Bonjour ' + (payload.n || '') + ',',
       '',
-      'Merci pour votre commande ' + payload.r + '. Voici vos guides (liens valides 14 jours, téléchargez-les et gardez-les) :',
+      'Merci pour votre commande ' + payload.r + '. Voici vos guides en français (FR) et en anglais (EN) — liens valides 14 jours, téléchargez-les et gardez-les :',
       '',
       ...links.map((l) => '- ' + l.name + '\n  ' + l.url),
       '',
@@ -776,13 +786,14 @@ function handleReleaseConfirm(req, res) {
 function handleDownload(req, res, url) {
   const payload = verifyToken(url.searchParams.get('token') || '', 'download');
   const id = url.searchParams.get('p') || '';
-  if (!payload || !payload.i.includes(id)) {
+  const file = url.searchParams.get('f') || (PRODUCT_PDFS[id] && PRODUCT_PDFS[id][0]) || '';
+  if (!payload || !payload.i.includes(id) || !PRODUCT_PDFS[id] || !PRODUCT_PDFS[id].includes(file)) {
     return sendReleasePage(res, releasePage('Lien invalide',
       '<h1>Lien invalide ou expiré</h1><p>Ce lien de téléchargement n\'est plus valide (14 jours). Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
   }
   let pdf;
   try {
-    const b64 = loadGuides()[PRODUCT_PDF[id]];
+    const b64 = loadGuides()[file];
     if (!b64) throw new Error('absent');
     pdf = Buffer.from(b64, 'base64');
   } catch {
@@ -791,7 +802,7 @@ function handleDownload(req, res, url) {
   }
   res.writeHead(200, {
     ...securityHeaders(), 'Content-Type': 'application/pdf', 'Content-Length': pdf.length,
-    'Content-Disposition': 'attachment; filename="' + PRODUCT_PDF[id] + '"', 'Cache-Control': 'no-store',
+    'Content-Disposition': 'attachment; filename="' + file + '"', 'Cache-Control': 'no-store',
   });
   return res.end(req.method === 'HEAD' ? undefined : pdf);
 }
@@ -828,7 +839,10 @@ function handleOrder(req, res) {
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
-  ['bundle-complet', ['bundle', 'complet', 'tous les guides', 'all guides', '20 guides', 'ensemble complet']],
+  ['bundle-complet', ['bundle', 'complet', 'tous les guides', 'all guides', '23 guides', '20 guides', 'ensemble complet']],
+  ['guide-flip-immobilier', ['flip', 'flipping', 'renover revendre', 'house flipping']],
+  ['guide-succession-testament', ['succession', 'testament', 'heritage', 'estate', 'my will', 'a will', 'wills', 'deces', 'liquidateur']],
+  ['guide-budget-dettes', ['budget', 'dette', 'debt', 'faillite', 'bankruptcy', 'proposition de consommateur', 'consumer proposal', 'credit card debt']],
   ['guide-protection-audit', ['protection audit', 'protection contre', 'audit protection']],
   ['checklist-feuillets', ['checklist', 'feuillet', 'slip']],
   ['guide-travailleur-autonome', ['autonome', 'self employed', 'self-employed', 'freelance', 'entrepreneur']],
@@ -870,8 +884,8 @@ function chatReply(rawMessage, lang) {
     ? 'Payment: Interac e-Transfer to ' + INTERAC_EMAIL + ' (autodeposit, no security question). In the transfer message, always write your order reference + your email (e.g. REMBOURSE-XXXXXX — you@example.com).'
     : 'Paiement : virement Interac à ' + INTERAC_EMAIL + ' (dépôt automatique, aucune question de sécurité). Dans le message du virement, indiquez toujours votre référence de commande + votre courriel (ex. REMBOURSE-XXXXXX — vous@exemple.com).';
   const deliveryLine = en
-    ? 'Delivery is manual by email within 24 hours after payment is received — there is no automatic/instant delivery. The guides are French PDFs.'
-    : 'La livraison est manuelle par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Les guides sont des PDF en français.';
+    ? 'Delivery is manual by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF.'
+    : 'La livraison est manuelle par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais.';
   const contactLine = en
     ? 'For anything else, write to ' + OWNER_EMAIL + '.'
     : 'Pour toute autre question, écrivez à ' + OWNER_EMAIL + '.';
@@ -902,23 +916,23 @@ function chatReply(rawMessage, lang) {
       const p = PRODUCTS[id];
       if (id === 'bundle-complet') {
         return en
-          ? 'The complete bundle includes all 20 guides for ' + formatCAD(p.priceCents) + ' CAD, taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : 'Le bundle complet comprend les 20 guides pour ' + formatCAD(p.priceCents) + ' CAD, taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? 'The complete bundle includes all 23 guides for ' + formatCAD(p.priceCents) + ' CAD, taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : 'Le bundle complet comprend les 23 guides pour ' + formatCAD(p.priceCents) + ' CAD, taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       return en
-        ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. (French PDF; all 20 guides together: bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-        : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. (PDF en français; les 20 guides ensemble : bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+        ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. (French + English PDFs; all 23 guides together: bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+        : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. (PDF FR + EN; les 23 guides ensemble : bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
     }
   }
   // Catalogue / prices.
   if (has('prix', 'price', 'combien', 'cout', 'cost', 'liste', 'list', 'catalogue', 'catalog',
     'guides', 'produits', 'products', 'quels guides', 'what guides', 'offrez', 'offer')) {
     return en
-      ? 'Here are the REMBOURSÉ guides (20 French Canada guides in CAD taxes included):\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n' +
+      ? 'Here are the REMBOURSÉ guides (23 Canada guides (French + English PDFs) in CAD taxes included):\n' + chatGuideList() +
+        '\n• Bundle complet — Les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n' +
         paymentLine + '\n' + deliveryLine
-      : 'Voici les guides REMBOURSÉ (20 guides Canada en français, CAD taxes incluses) :\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n' +
+      : 'Voici les guides REMBOURSÉ (23 guides Canada en français et en anglais, CAD taxes incluses) :\n' + chatGuideList() +
+        '\n• Bundle complet — Les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n' +
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.
@@ -934,20 +948,20 @@ function chatReply(rawMessage, lang) {
   // Format / language.
   if (has('pdf', 'format', 'langue', 'language', 'anglais', 'english', 'francais', 'french')) {
     return en
-      ? 'All guides are PDF files in French, delivered manually by email within 24 hours after payment is received (no automatic delivery).'
-      : 'Tous les guides sont des fichiers PDF en français, livrés manuellement par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
+      ? 'All guides are PDF files in French AND English (both included), delivered manually by email within 24 hours after payment is received (no automatic delivery).'
+      : 'Tous les guides sont des fichiers PDF en français ET en anglais (les deux inclus), livrés manuellement par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
   }
   // How to order.
   if (has('commander', 'acheter', 'order', 'buy', 'comment ca marche', 'how it works', 'how do i')) {
     return en
-      ? 'To order: 1) choose your guide(s) or the 20-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included) on this site and submit the order form to get your reference; 2) send the Interac e-Transfer for the exact total to ' + INTERAC_EMAIL + ' (autodeposit) with your reference + email in the transfer message; 3) ' + deliveryLine
-      : 'Pour commander : 1) choisissez votre ou vos guides, ou le bundle des 20 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses), sur ce site et envoyez le formulaire pour obtenir votre référence; 2) envoyez le virement Interac du total exact à ' + INTERAC_EMAIL + ' (dépôt automatique) avec votre référence + votre courriel dans le message du virement; 3) ' + deliveryLine;
+      ? 'To order: 1) choose your guide(s) or the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included) on this site and submit the order form to get your reference; 2) send the Interac e-Transfer for the exact total to ' + INTERAC_EMAIL + ' (autodeposit) with your reference + email in the transfer message; 3) ' + deliveryLine
+      : 'Pour commander : 1) choisissez votre ou vos guides, ou le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses), sur ce site et envoyez le formulaire pour obtenir votre référence; 2) envoyez le virement Interac du total exact à ' + INTERAC_EMAIL + ' (dépôt automatique) avec votre référence + votre courriel dans le message du virement; 3) ' + deliveryLine;
   }
   // Taxes included.
   if (has('taxe', 'tax', 'tps', 'tvq', 'gst', 'qst', 'incluse', 'included')) {
     return en
-      ? 'Yes — every price shown on REMBOURSÉ is in CAD with taxes included. The 20-guide bundle is ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.'
-      : 'Oui — tous les prix affichés sur REMBOURSÉ sont en CAD, taxes incluses. Le bundle des 20 guides est ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.';
+      ? 'Yes — every price shown on REMBOURSÉ is in CAD with taxes included. The 23-guide bundle is ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.'
+      : 'Oui — tous les prix affichés sur REMBOURSÉ sont en CAD, taxes incluses. Le bundle des 23 guides est ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.';
   }
   // Contact.
   if (has('contact', 'courriel', 'email', 'telephone', 'phone', 'joindre', 'reach')) {
@@ -958,19 +972,19 @@ function chatReply(rawMessage, lang) {
   // Greeting / thanks.
   if (/^\s*(bonjour|salut|bonsoir|hello|hi|hey)\b/.test(t) || has('merci', 'thank')) {
     return en
-      ? 'Hello! I can help with the REMBOURSÉ guides and prices (taxes included), the 20-guide bundle, Interac payment and delivery. What would you like to know?'
-      : 'Bonjour! Je peux vous aider avec les guides REMBOURSÉ et leurs prix (taxes incluses), le bundle des 20 guides, le paiement Interac et la livraison. Que voulez-vous savoir?';
+      ? 'Hello! I can help with the REMBOURSÉ guides and prices (taxes included), the 23-guide bundle, Interac payment and delivery. What would you like to know?'
+      : 'Bonjour! Je peux vous aider avec les guides REMBOURSÉ et leurs prix (taxes incluses), le bundle des 23 guides, le paiement Interac et la livraison. Que voulez-vous savoir?';
   }
   // Generic tax topic: point to the guides, no personalized advice.
   if (has('impot', 'tax return', 'declaration', 'deduction', 'credit', 'revenu', 'income', 'arc', 'cra', 'revenu quebec')) {
     return (en
-      ? 'REMBOURSÉ sells French PDF guides on topics like refunds, self-employment, rental income, students, families, retirement, crypto, RRSP/TFSA, audits and more — each priced with taxes included, or all 20 in the bundle for ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '. Tell me a topic and I will give you the matching guide and price. '
-      : 'REMBOURSÉ vend des guides PDF en français sur des sujets comme le remboursement, le travail autonome, les revenus locatifs, les étudiants, la famille, la retraite, la crypto, le REER/CELI, les audits et plus — chaque prix taxes incluses, ou les 20 guides en bundle pour ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '. Dites-moi un sujet et je vous donnerai le guide et le prix correspondants. ') + disclaimer;
+      ? 'REMBOURSÉ sells French + English PDF guides on topics like refunds, self-employment, rental income, students, families, retirement, crypto, RRSP/TFSA, audits and more — each priced with taxes included, or all 23 in the bundle for ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '. Tell me a topic and I will give you the matching guide and price. '
+      : 'REMBOURSÉ vend des guides PDF en français et en anglais sur des sujets comme le remboursement, le travail autonome, les revenus locatifs, les étudiants, la famille, la retraite, la crypto, le REER/CELI, les audits et plus — chaque prix taxes incluses, ou les 23 guides en bundle pour ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '. Dites-moi un sujet et je vous donnerai le guide et le prix correspondants. ') + disclaimer;
   }
   // Off-topic: polite refusal + redirect, never echo the message.
   return en
-    ? 'Sorry, I can only answer questions about REMBOURSÉ: the guides and prices (taxes included), the 20-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), Interac payment to ' + INTERAC_EMAIL + ', and manual delivery within 24 hours after payment. ' + contactLine
-    : 'Désolé, je peux seulement répondre aux questions sur REMBOURSÉ : les guides et les prix (taxes incluses), le bundle des 20 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), le paiement Interac à ' + INTERAC_EMAIL + ' et la livraison manuelle dans les 24 h suivant le paiement. ' + contactLine;
+    ? 'Sorry, I can only answer questions about REMBOURSÉ: the guides and prices (taxes included), the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), Interac payment to ' + INTERAC_EMAIL + ', and manual delivery within 24 hours after payment. ' + contactLine
+    : 'Désolé, je peux seulement répondre aux questions sur REMBOURSÉ : les guides et les prix (taxes incluses), le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), le paiement Interac à ' + INTERAC_EMAIL + ' et la livraison manuelle dans les 24 h suivant le paiement. ' + contactLine;
 }
 
 function handleChat(req, res) {
@@ -1110,4 +1124,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, PRODUCT_PDF, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };

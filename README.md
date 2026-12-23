@@ -27,7 +27,12 @@ Node.js pur, **aucune dépendance npm**, aucune base de données.
 | Guide — Erreurs et redressement ARC/Revenu Québec | 51,99 $ |
 | Guide — Audit et vérification ARC / Revenu Québec | 103,99 $ |
 | Guide — Protection audit lors de la déclaration d'impôt | 129,99 $ |
-| Bundle complet — les 20 guides | 519,99 $ (au lieu de 1 218,80 $) |
+| Guide — Flip immobilier : acheter, rénover, revendre | 103,99 $ |
+| Guide — Succession et testament | 77,99 $ |
+| Guide — Budget et dettes | 51,99 $ |
+| Bundle complet — les 23 guides (FR + EN) | 599,99 $ (au lieu de 1 452,77 $) |
+
+Chaque guide est livré en **français ET en anglais** (2 PDF par guide, 46 PDF dans le bundle), taxes incluses.
 
 ## Comment ça marche (modèle email-only)
 
@@ -94,7 +99,8 @@ Identifiants produits : `guide-remboursement`, `checklist-feuillets`,
 `guide-deductions-employes`, `guide-dons-charite`, `guide-frais-medicaux`,
 `guide-epargne-reer-celi`, `guide-premiere-maison`, `guide-separation-divorce`,
 `guide-handicap-ciph`, `guide-acomptes-provisionnels`, `guide-erreurs-redressement`,
-`guide-audit-verification`, `guide-protection-audit`, `bundle-complet`.
+`guide-audit-verification`, `guide-protection-audit`, `guide-flip-immobilier`,
+`guide-succession-testament`, `guide-budget-dettes`, `bundle-complet`.
 Quantité : 1 à 5 par produit.
 
 ## Déployer sur Railway
@@ -173,3 +179,9 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 ## Prix (2026-12-23)
 - Guides USA retirés de REMBOURSÉ (ils restent dans TEMPRO). Prix Canada haussés d'environ 30 %, taxes incluses. Bundle 20 guides : 519,99 $ (valeur 1 218,80 $, économie 698,81 $).
 - `guides.enc` reconstruit : 20 PDF Canada seulement, nouveau `REMBOURSE_SECRET` à mettre dans Railway dans le même déploiement.
+
+## 23 guides FR + EN (2026-12-23)
+- 3 nouveaux guides premium : flip immobilier 103,99 $, succession/testament 77,99 $, budget/dettes 51,99 $ (taxes incluses, prix équilibrés alignés sur les paliers existants).
+- **Versions anglaises complètes des 23 guides** : chaque produit livre le PDF FR + le PDF EN (liens « (FR) » et « (EN) » dans le courriel de livraison après Release docs; `/download?...&f=<fichier>` validé contre les fichiers du produit). Les 3 nouveaux guides ont une version EN rédigée; les 20 guides existants ont été traduits intégralement (Argos Translate hors-ligne, glossaire fiscal protégé REER→RRSP, CELI→TFSA, ARC→CRA…; scripts dans `~/workspace/produits-digitaux/scripts/`).
+- Bundle haussé : 519,99 $ → **599,99 $** pour les 23 guides FR+EN (valeur 1 452,77 $, économie 852,78 $).
+- `guides.enc` reconstruit : 46 PDF, **nouveau `REMBOURSE_SECRET`** dans `.release-secret.local` (gitignoré, jamais commité) — à mettre dans Railway dans le même déploiement que ce code + ce `guides.enc`, sinon Release docs/téléchargements échouent.
