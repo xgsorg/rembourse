@@ -71,7 +71,17 @@ const PRODUCTS = {
     name: 'Bundle complet — Les 20 guides',
     priceCents: 39999,
   },
+  // --- USA premium guides (English PDFs, prices in USD) ---
+  'usa-maximize-refund-w2': { id: 'usa-maximize-refund-w2', name: 'USA Guide — Maximize Your U.S. Refund: W-2 Edition', priceCents: 4999, currency: 'USD' },
+  'usa-1099-self-employed': { id: 'usa-1099-self-employed', name: 'USA Guide — 1099 & Self-Employed Taxes', priceCents: 6999, currency: 'USD' },
+  'usa-deductions-credits': { id: 'usa-deductions-credits', name: 'USA Guide — Deductions & Credits Premium', priceCents: 5999, currency: 'USD' },
+  'usa-small-business-llc': { id: 'usa-small-business-llc', name: 'USA Guide — Small Business & LLC Taxes', priceCents: 7999, currency: 'USD' },
+  'usa-irs-audit-notices': { id: 'usa-irs-audit-notices', name: 'USA Guide — IRS Audit & Notices', priceCents: 9999, currency: 'USD' },
+  'usa-audit-protection-filing': { id: 'usa-audit-protection-filing', name: 'USA Guide — Audit Protection When Filing (no guarantee)', priceCents: 12999, currency: 'USD' },
+  'bundle-usa': { id: 'bundle-usa', name: 'USA Premium Bundle — All 6 U.S. Guides', priceCents: 29999, currency: 'USD' },
 };
+const BUNDLES = { 'bundle-complet': 'CAD', 'bundle-usa': 'USD' };
+const productCurrency = (prod) => (prod && prod.currency) || 'CAD';
 
 // Product -> PDF filename inside the encrypted guides archive.
 const PRODUCT_PDF = {
@@ -80,12 +90,12 @@ const PRODUCT_PDF = {
   'guide-protection-audit': 'guide-protection-audit-declaration.pdf',
 };
 for (const id of Object.keys(PRODUCTS)) {
-  if (id !== 'bundle-complet' && !PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
+  if (!BUNDLES[id] && !PRODUCT_PDF[id]) PRODUCT_PDF[id] = id + '.pdf';
 }
 function expandProductIds(ids) {
   const out = [];
   for (const id of ids || []) {
-    if (id === 'bundle-complet') out.push(...Object.keys(PRODUCTS).filter((x) => x !== 'bundle-complet'));
+    if (BUNDLES[id]) out.push(...Object.values(PRODUCTS).filter((x) => !BUNDLES[x.id] && productCurrency(x) === BUNDLES[id]).map((x) => x.id));
     else if (PRODUCTS[id]) out.push(id);
   }
   return [...new Set(out)];
@@ -350,6 +360,9 @@ function sendJson(res, status, obj) {
 function formatCAD(cents) {
   return (cents / 100).toFixed(2).replace('.', ',') + ' $';
 }
+function formatMoney(cents, currency) {
+  return currency === 'USD' ? '$' + (cents / 100).toFixed(2) : formatCAD(cents);
+}
 
 function makeReference() {
   // Unambiguous alphabet (no 0/O, 1/I/L) — e.g. REMBOURSE-K7M3PX
@@ -390,7 +403,7 @@ function validateOrder(payload) {
   if (!rawItems && typeof payload.productId === 'string') {
     rawItems = [{ id: payload.productId, qty: 1 }];
   }
-  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 21) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 28) {
     return { error: 'Veuillez choisir au moins un produit.' };
   }
 
@@ -407,45 +420,60 @@ function validateOrder(payload) {
     if (merged.get(product.id) > 5) return { error: 'Quantité invalide (1 à 5 par produit).' };
   }
 
+  const currencies = new Set([...merged.keys()].map((id) => productCurrency(PRODUCTS[id])));
+  if (currencies.size > 1) {
+    return { error: 'Commande en une seule devise : séparez les guides CAD et les guides USA (USD) en deux commandes. / One currency per order: please place CAD and USA (USD) guides in separate orders.' };
+  }
+  const currency = [...currencies][0] || 'CAD';
   const lines = [...merged.entries()].map(([id, qty]) => {
     const p = PRODUCTS[id];
     return {
       id,
       name: p.name,
       qty,
+      currency,
       unitPrice: p.priceCents / 100,
       lineTotal: (p.priceCents * qty) / 100,
     };
   });
   const totalCents = lines.reduce((sum, l) => sum + PRODUCTS[l.id].priceCents * l.qty, 0);
-  return { name, email, lines, totalCents };
+  return { name, email, lines, totalCents, currency };
 }
 
 function buildOrderResponse(order) {
   const reference = makeReference();
   const total = order.totalCents / 100;
+  const currency = order.currency || 'CAD';
+  const usd = currency === 'USD';
+  const fmt = (c) => formatMoney(c, currency);
   const interacMessage = reference + ' — ' + order.email;
+  const payNote = usd
+    ? 'Prices are in USD. Payment is by Interac e-Transfer (Canada) to ' + INTERAC_EMAIL +
+      ': send the CAD equivalent of ' + fmt(order.totalCents) + ' USD and write the reference in the transfer message. ' +
+      'If you cannot send an Interac e-Transfer, email ' + INTERAC_EMAIL + ' with your reference before paying.'
+    : 'Paiement : virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL;
 
   const mailLines = [
-    'Bonjour,',
+    usd ? 'Hello,' : 'Bonjour,',
     '',
-    'Je passe une commande sur REMBOURSÉ.',
+    usd ? 'I am placing an order on REMBOURSÉ (USA guides).' : 'Je passe une commande sur REMBOURSÉ.',
     '',
-    'Référence de commande : ' + reference,
-    'Nom : ' + order.name,
-    'Courriel de livraison : ' + order.email,
+    (usd ? 'Order reference: ' : 'Référence de commande : ') + reference,
+    (usd ? 'Name: ' : 'Nom : ') + order.name,
+    (usd ? 'Delivery email: ' : 'Courriel de livraison : ') + order.email,
     '',
-    'Produits commandés :',
+    usd ? 'Products ordered:' : 'Produits commandés :',
     ...order.lines.map(
-      (l) => '- ' + l.name + ' x' + l.qty + ' — ' + formatCAD(Math.round(l.lineTotal * 100))
+      (l) => '- ' + l.name + ' x' + l.qty + ' — ' + fmt(Math.round(l.lineTotal * 100)) + ' ' + currency
     ),
     '',
-    'Total (taxes incluses) : ' + formatCAD(order.totalCents) + ' CAD',
+    (usd ? 'Total: ' : 'Total (taxes incluses) : ') + fmt(order.totalCents) + ' ' + currency,
     '',
-    'Paiement : virement Interac de ' + formatCAD(order.totalCents) + ' à ' + INTERAC_EMAIL,
-    'Message du virement : ' + interacMessage,
+    payNote,
+    (usd ? 'Transfer message: ' : 'Message du virement : ') + interacMessage,
     '',
-    'Merci de m’envoyer mes guides par courriel après réception du paiement (délai 24 h).',
+    usd ? 'Please email my guides after payment is received (within 24 hours).'
+        : 'Merci de m’envoyer mes guides par courriel après réception du paiement (délai 24 h).',
   ];
   const mailto =
     'mailto:' + INTERAC_EMAIL +
@@ -454,34 +482,41 @@ function buildOrderResponse(order) {
 
   return {
     ok: true,
-    emailed: false, // set true in handleOrder when EmailJS send succeeds
+    emailed: false,
     reference,
     name: order.name,
     email: order.email,
     items: order.lines,
     total,
-    totalFormatted: formatCAD(order.totalCents),
-    currency: 'CAD',
-    taxesIncluded: true,
+    totalFormatted: fmt(order.totalCents),
+    currency,
+    taxesIncluded: !usd,
     payment: {
       method: 'Interac e-Transfer',
       to: INTERAC_EMAIL,
       amount: total,
-      amountFormatted: formatCAD(order.totalCents),
+      amountFormatted: fmt(order.totalCents),
+      currency,
       autodeposit: true,
       message: interacMessage,
-      instructions:
-        'Envoyez un virement Interac de ' + formatCAD(order.totalCents) + ' CAD à ' + INTERAC_EMAIL +
-        ' (dépôt automatique activé, aucune question de sécurité). Dans le message du virement, ' +
-        'indiquez obligatoirement : ' + interacMessage,
+      instructions: usd
+        ? payNote + ' Transfer message: ' + interacMessage
+        : 'Envoyez un virement Interac de ' + fmt(order.totalCents) + ' CAD à ' + INTERAC_EMAIL +
+          ' (dépôt automatique activé, aucune question de sécurité). Dans le message du virement, ' +
+          'indiquez obligatoirement : ' + interacMessage,
     },
-    delivery:
-      'Livraison manuelle par courriel à ' + order.email +
-      ' après réception du paiement, dans un délai de 24 h.',
+    delivery: usd
+      ? 'Delivery by email to ' + order.email + ' after payment is received, within 24 hours.'
+      : 'Livraison manuelle par courriel à ' + order.email +
+        ' après réception du paiement, dans un délai de 24 h.',
     mailto,
-    nextSteps: [
+    nextSteps: usd ? [
+      '1. Send your order by email (button below) or write to ' + INTERAC_EMAIL + ' with reference ' + reference + '.',
+      '2. ' + payNote + ' Transfer message: ' + interacMessage,
+      '3. You will receive your guides by email within 24 hours after payment is received.',
+    ] : [
       '1. Cliquez sur le bouton pour envoyer votre commande par courriel (ou écrivez à ' + INTERAC_EMAIL + ' avec la référence ' + reference + ').',
-      '2. Envoyez le virement Interac de ' + formatCAD(order.totalCents) + ' à ' + INTERAC_EMAIL + ' avec le message : ' + interacMessage,
+      '2. Envoyez le virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL + ' avec le message : ' + interacMessage,
       '3. Vous recevrez vos guides par courriel dans les 24 h suivant la réception du paiement.',
     ],
   };
@@ -521,15 +556,17 @@ function readJsonBody(req, res, onPayload) {
 
 async function sendOrderEmail(response) {
   const subject = 'Commande ' + response.reference + ' — REMBOURSÉ';
+  const cur = response.currency || 'CAD';
+  const fmt = (c) => formatMoney(c, cur);
   const itemLines = response.items.map(
-    (l) => '- ' + l.name + ' x' + l.qty + ' — ' + formatCAD(Math.round(l.lineTotal * 100))
+    (l) => '- ' + l.name + ' x' + l.qty + ' — ' + fmt(Math.round(l.lineTotal * 100)) + ' ' + cur
   );
   let releaseSection = null, releaseLines = [];
   if (releaseConfigured()) {
     const token = signToken({
       t: 'release', r: response.reference, e: response.email, n: response.name,
       i: expandProductIds(response.items.map((l) => l.id)),
-      tot: Math.round(response.total * 100), exp: Date.now() + 30 * 24 * 3600 * 1000,
+      tot: Math.round(response.total * 100), cur, exp: Date.now() + 30 * 24 * 3600 * 1000,
     });
     const url = PUBLIC_BASE_URL + '/release?token=' + encodeURIComponent(token);
     releaseLines = ['', 'RELEASE DOCS (après réception du paiement Interac seulement) :', url];
@@ -550,8 +587,8 @@ async function sendOrderEmail(response) {
     'Produits commandés :',
     ...itemLines,
     '',
-    'Total (taxes incluses) : ' + response.totalFormatted + ' CAD',
-    'Paiement : virement Interac de ' + response.totalFormatted + ' à ' + INTERAC_EMAIL + ' (dépôt automatique)',
+    'Total : ' + response.totalFormatted + ' ' + cur + (cur === 'USD' ? ' (USD — recevoir l\'équivalent CAD par Interac)' : ' (taxes incluses)'),
+    'Paiement : virement Interac de ' + response.totalFormatted + ' ' + cur + ' à ' + INTERAC_EMAIL + ' (dépôt automatique)',
     'Message du virement : ' + response.payment.message,
     '',
     'Après réception du paiement : cliquez Release docs, le client reçoit ses liens PDF par courriel.',
@@ -570,14 +607,14 @@ async function sendOrderEmail(response) {
     {
       title: '📚 Commande',
       rows: [
-        ...response.items.map((l) => [l.name + ' x' + l.qty, formatCAD(Math.round(l.lineTotal * 100))]),
-        ['Total (taxes incluses)', response.totalFormatted + ' CAD', true],
+        ...response.items.map((l) => [l.name + ' x' + l.qty, fmt(Math.round(l.lineTotal * 100)) + ' ' + cur]),
+        ['Total', response.totalFormatted + ' ' + cur, true],
       ],
     },
     {
       title: '💳 Paiement Interac',
       rows: [
-        ['Montant à recevoir', response.totalFormatted + ' CAD', true],
+        ['Montant à recevoir', response.totalFormatted + ' ' + cur, true],
         ['Envoyé à', INTERAC_EMAIL + ' (dépôt automatique)'],
         ['Message du virement', response.payment.message],
       ],
@@ -636,8 +673,8 @@ function verifyToken(token, type) {
   if (!payload || payload.t !== type) return null;
   if (!Number.isFinite(payload.exp) || Date.now() > payload.exp) return null;
   if (!EMAIL_RE.test(String(payload.e || ''))) return null;
-  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 20) return null;
-  if (!payload.i.every((id) => PRODUCTS[id] && id !== 'bundle-complet')) return null;
+  if (!Array.isArray(payload.i) || !payload.i.length || payload.i.length > 26) return null;
+  if (!payload.i.every((id) => PRODUCTS[id] && !BUNDLES[id])) return null;
   if (typeof payload.r !== 'string' || !/^REMBOURSE-[A-Z0-9]{6}$/.test(payload.r)) return null;
   return payload;
 }
@@ -682,10 +719,10 @@ function handleReleaseGet(req, res, url) {
   return sendReleasePage(res, releasePage('Release docs',
     '<h1>Release docs — ' + escapeHtml(payload.r) + '</h1>' +
     '<p><strong>Client :</strong> ' + escapeHtml(payload.n || '') + ' (' + escapeHtml(payload.e) + ')<br>' +
-    '<strong>Total commandé :</strong> ' + formatCAD(payload.tot || 0) + ' CAD taxes incluses</p><ul>' + items + '</ul>' +
+    '<strong>Total commandé :</strong> ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') + '</p><ul>' + items + '</ul>' +
     (already
       ? '<p class="ok">✅ Déjà libéré : le client a reçu ses liens de téléchargement par courriel.</p>'
-      : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le virement Interac</strong> de ' + formatCAD(payload.tot || 0) +
+      : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le virement Interac</strong> de ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') +
         ' avec la référence ' + escapeHtml(payload.r) + '. Le client recevra immédiatement ses liens de téléchargement par courriel.</p>' +
         '<form method="POST" action="/release/confirm"><input type="hidden" name="token" value="' +
         escapeHtml(url.searchParams.get('token')) + '"><button type="submit">✅ Paiement reçu — Release docs</button></form>')));
@@ -799,6 +836,13 @@ function handleOrder(req, res) {
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
+  ['bundle-usa', ['usa bundle', 'us bundle', 'bundle usa', 'all usa', '6 usa', 'american guides']],
+  ['usa-audit-protection-filing', ['usa audit protection', 'us audit protection', 'irs protection']],
+  ['usa-irs-audit-notices', ['irs audit', 'irs notice', 'cp2000', 'irs letter']],
+  ['usa-small-business-llc', ['llc', 'small business usa', 'us business']],
+  ['usa-1099-self-employed', ['1099', 'gig', 'doordash', 'uber tax']],
+  ['usa-deductions-credits', ['us deductions', 'usa deductions', 'american deductions']],
+  ['usa-maximize-refund-w2', ['w-2', 'w2', 'usa refund', 'us refund', 'irs refund']],
   ['bundle-complet', ['bundle', 'complet', 'tous les guides', 'all guides', '20 guides', 'ensemble complet']],
   ['guide-protection-audit', ['protection audit', 'protection contre', 'audit protection']],
   ['checklist-feuillets', ['checklist', 'feuillet', 'slip']],
@@ -826,8 +870,8 @@ function normalizeChatText(s) {
 }
 function chatGuideList() {
   return Object.values(PRODUCTS)
-    .filter((p) => p.id !== 'bundle-complet')
-    .map((p) => '• ' + p.name + ' — ' + formatCAD(p.priceCents))
+    .filter((p) => !BUNDLES[p.id])
+    .map((p) => '• ' + p.name + ' — ' + formatMoney(p.priceCents, productCurrency(p)) + ' ' + productCurrency(p))
     .join('\n');
 }
 function chatReply(rawMessage, lang) {
@@ -871,6 +915,15 @@ function chatReply(rawMessage, lang) {
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
     if (has(...keywords)) {
       const p = PRODUCTS[id];
+      if (id === 'bundle-usa') {
+        return 'The USA Premium Bundle includes all 6 English U.S. guides (W-2 refund, 1099/self-employed, deductions & credits, small business/LLC, IRS audit & notices, audit protection) for ' +
+          formatMoney(p.priceCents, 'USD') + ' USD.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+      }
+      if (productCurrency(p) === 'USD') {
+        return p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD. English PDF, general information only, not tax advice. ' +
+          'All 6 USA guides together: USA Premium Bundle ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD.\n' +
+          paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+      }
       if (id === 'bundle-complet') {
         return en
           ? 'The complete bundle includes all 20 guides for ' + formatCAD(p.priceCents) + ' CAD, taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
@@ -885,11 +938,11 @@ function chatReply(rawMessage, lang) {
   if (has('prix', 'price', 'combien', 'cout', 'cost', 'liste', 'list', 'catalogue', 'catalog',
     'guides', 'produits', 'products', 'quels guides', 'what guides', 'offrez', 'offer')) {
     return en
-      ? 'Here are the 20 REMBOURSÉ guides (French PDFs, prices in CAD, taxes included):\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' (taxes included)\n' +
+      ? 'Here are the REMBOURSÉ guides (20 French Canada guides in CAD taxes included + 6 English USA guides in USD):\n' + chatGuideList() +
+        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)\n• USA Premium Bundle — All 6 U.S. Guides — ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD\n' +
         paymentLine + '\n' + deliveryLine
-      : 'Voici les 20 guides REMBOURSÉ (PDF en français, prix en CAD, taxes incluses) :\n' + chatGuideList() +
-        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' (taxes incluses)\n' +
+      : 'Voici les guides REMBOURSÉ (20 guides Canada en français, CAD taxes incluses + 6 guides USA en anglais, USD) :\n' + chatGuideList() +
+        '\n• Bundle complet — Les 20 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)\n• USA Premium Bundle — All 6 U.S. Guides — ' + formatMoney(PRODUCTS['bundle-usa'].priceCents, 'USD') + ' USD\n' +
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.
@@ -1029,7 +1082,9 @@ const server = http.createServer((req, res) => {
       currency: 'CAD',
       taxesIncluded: true,
       products: Object.values(PRODUCTS).map((p) => ({
-        id: p.id, name: p.name, price: p.priceCents / 100, priceFormatted: formatCAD(p.priceCents),
+        id: p.id, name: p.name, price: p.priceCents / 100,
+        currency: productCurrency(p),
+        priceFormatted: formatMoney(p.priceCents, productCurrency(p)),
       })),
     });
   }
@@ -1079,4 +1134,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, PRODUCT_PDF, expandProductIds, validateOrder, buildOrderResponse, formatCAD, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured };

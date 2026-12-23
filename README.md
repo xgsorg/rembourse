@@ -168,3 +168,24 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - Email de commande à King: bouton « Paiement reçu — Release docs » (lien signé HMAC, 30 jours, aucun mot de passe). King clique après avoir vu le virement Interac, confirme, le serveur envoie au client ses liens de téléchargement PDF signés (14 jours). `/download` sert le PDF seulement avec token valide nommant ce produit.
 - Sans `REMBOURSE_SECRET`: pas de bouton, livraison manuelle comme avant. `GET /health` → `release_configured`.
 - Double-clic protégé en mémoire (reset au redéploiement; re-libérer renvoie juste les liens).
+
+## USA Premium Guides (English PDFs, USD)
+
+General educational information only — not tax/legal advice, no guarantee.
+One currency per order (CAD Canada / USD USA). Payment by Interac
+e-Transfer: USA orders pay the CAD equivalent of the USD total.
+
+| Product | Price |
+|---|---|
+| Maximize Your U.S. Refund: W-2 Edition | $49.99 USD |
+| 1099 & Self-Employed Taxes | $69.99 USD |
+| Deductions & Credits Premium | $59.99 USD |
+| Small Business & LLC Taxes | $79.99 USD |
+| IRS Audit & Notices | $99.99 USD |
+| Audit Protection When Filing (no guarantee) | $129.99 USD |
+| **USA Premium Bundle — all 6** | **$299.99 USD** (value $489.94) |
+
+All 26 PDFs (20 Canada premium edition + 6 USA premium) are in
+`guides.enc` (AES-256-GCM). Rebuild: `node scripts/build-guides.js`
+with `REMBOURSE_SECRET` set — the Railway value MUST match the secret
+used to build the archive, otherwise Release docs downloads fail.
