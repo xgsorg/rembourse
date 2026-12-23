@@ -5,34 +5,27 @@
 // Mirror of the server catalogue for display only.
 // The server always recomputes the authoritative total.
 const PRODUCTS = {
-  'guide-remboursement': { name: 'Guide — Maximiser son remboursement (Québec / fédéral)', nameEn: 'Guide — Maximize Your Refund (Quebec / federal)', price: 44.99 },
-  'checklist-feuillets': { name: "Checklist — Feuillets d'impôts", nameEn: 'Checklist — Tax Slips', price: 19.99 },
-  'guide-travailleur-autonome': { name: 'Guide — Travailleur autonome : déductions', nameEn: 'Guide — Self-Employed: Deductions', price: 59.99 },
-  'guide-revenus-locatifs': { name: 'Guide — Revenus locatifs', nameEn: 'Guide — Rental Income', price: 59.99 },
-  'guide-etudiant': { name: 'Guide — Étudiant : crédits et remboursement', nameEn: 'Guide — Student: Credits and Refunds', price: 29.99 },
-  'guide-nouvel-arrivant': { name: 'Guide — Nouvel arrivant au Canada', nameEn: 'Guide — Newcomer to Canada', price: 44.99 },
-  'guide-famille-enfants': { name: 'Guide — Famille et enfants', nameEn: 'Guide — Family and Children', price: 44.99 },
-  'guide-retraite': { name: 'Guide — Retraité : pensions et crédits', nameEn: 'Guide — Retiree: Pensions and Credits', price: 44.99 },
-  'guide-crypto-investissements': { name: 'Guide — Crypto et investissements', nameEn: 'Guide — Crypto and Investments', price: 59.99 },
-  'guide-deductions-employes': { name: 'Guide — Déductions des employés', nameEn: 'Guide — Employee Deductions', price: 39.99 },
-  'guide-dons-charite': { name: 'Guide — Dons et crédits de bienfaisance', nameEn: 'Guide — Donations and Charitable Credits', price: 29.99 },
-  'guide-frais-medicaux': { name: 'Guide — Frais médicaux', nameEn: 'Guide — Medical Expenses', price: 29.99 },
-  'guide-epargne-reer-celi': { name: 'Guide — REER, CELI et CELIAPP', nameEn: 'Guide — RRSP, TFSA and FHSA', price: 44.99 },
-  'guide-premiere-maison': { name: 'Guide — Achat première maison', nameEn: 'Guide — Buying Your First Home', price: 44.99 },
-  'guide-separation-divorce': { name: 'Guide — Séparation et divorce', nameEn: 'Guide — Separation and Divorce', price: 44.99 },
-  'guide-handicap-ciph': { name: 'Guide — Handicap et CIPH', nameEn: 'Guide — Disability and the DTC', price: 39.99 },
-  'guide-acomptes-provisionnels': { name: 'Guide — Acomptes provisionnels', nameEn: 'Guide — Instalment Payments', price: 29.99 },
-  'guide-erreurs-redressement': { name: 'Guide — Erreurs et redressement ARC/Revenu Québec', nameEn: 'Guide — Errors and Reassessments (CRA/Revenu Québec)', price: 39.99 },
-  'guide-audit-verification': { name: 'Guide — Audit et vérification ARC / Revenu Québec', nameEn: 'Guide — CRA / Revenu Québec Audits and Reviews', price: 79.99 },
-  'guide-protection-audit': { name: "Guide — Protection audit lors de la déclaration d'impôt", nameEn: 'Guide — Audit Protection When Filing Your Tax Return', price: 99.99 },
-  'bundle-complet': { name: 'Bundle complet — Les 20 guides', nameEn: 'Complete Bundle — All 20 Guides', price: 399.99 },
-  'usa-maximize-refund-w2': { name: 'USA — Maximize Your U.S. Refund: W-2 Edition', nameEn: 'USA — Maximize Your U.S. Refund: W-2 Edition', price: 49.99, currency: 'USD' },
-  'usa-1099-self-employed': { name: 'USA — 1099 & Self-Employed Taxes', nameEn: 'USA — 1099 & Self-Employed Taxes', price: 69.99, currency: 'USD' },
-  'usa-deductions-credits': { name: 'USA — Deductions & Credits Premium', nameEn: 'USA — Deductions & Credits Premium', price: 59.99, currency: 'USD' },
-  'usa-small-business-llc': { name: 'USA — Small Business & LLC Taxes', nameEn: 'USA — Small Business & LLC Taxes', price: 79.99, currency: 'USD' },
-  'usa-irs-audit-notices': { name: 'USA — IRS Audit & Notices', nameEn: 'USA — IRS Audit & Notices', price: 99.99, currency: 'USD' },
-  'usa-audit-protection-filing': { name: 'USA — Audit Protection When Filing', nameEn: 'USA — Audit Protection When Filing', price: 129.99, currency: 'USD' },
-  'bundle-usa': { name: 'USA Premium Bundle — All 6 U.S. Guides', nameEn: 'USA Premium Bundle — All 6 U.S. Guides', price: 299.99, currency: 'USD' },
+  'guide-remboursement': { name: 'Guide — Maximiser son remboursement (Québec / fédéral)', nameEn: 'Guide — Maximize Your Refund (Quebec / federal)', price: 58.99 },
+  'checklist-feuillets': { name: "Checklist — Feuillets d'impôts", nameEn: 'Checklist — Tax Slips', price: 25.99 },
+  'guide-travailleur-autonome': { name: 'Guide — Travailleur autonome : déductions', nameEn: 'Guide — Self-Employed: Deductions', price: 77.99 },
+  'guide-revenus-locatifs': { name: 'Guide — Revenus locatifs', nameEn: 'Guide — Rental Income', price: 77.99 },
+  'guide-etudiant': { name: 'Guide — Étudiant : crédits et remboursement', nameEn: 'Guide — Student: Credits and Refunds', price: 38.99 },
+  'guide-nouvel-arrivant': { name: 'Guide — Nouvel arrivant au Canada', nameEn: 'Guide — Newcomer to Canada', price: 58.99 },
+  'guide-famille-enfants': { name: 'Guide — Famille et enfants', nameEn: 'Guide — Family and Children', price: 58.99 },
+  'guide-retraite': { name: 'Guide — Retraité : pensions et crédits', nameEn: 'Guide — Retiree: Pensions and Credits', price: 58.99 },
+  'guide-crypto-investissements': { name: 'Guide — Crypto et investissements', nameEn: 'Guide — Crypto and Investments', price: 77.99 },
+  'guide-deductions-employes': { name: 'Guide — Déductions des employés', nameEn: 'Guide — Employee Deductions', price: 51.99 },
+  'guide-dons-charite': { name: 'Guide — Dons et crédits de bienfaisance', nameEn: 'Guide — Donations and Charitable Credits', price: 38.99 },
+  'guide-frais-medicaux': { name: 'Guide — Frais médicaux', nameEn: 'Guide — Medical Expenses', price: 38.99 },
+  'guide-epargne-reer-celi': { name: 'Guide — REER, CELI et CELIAPP', nameEn: 'Guide — RRSP, TFSA and FHSA', price: 58.99 },
+  'guide-premiere-maison': { name: 'Guide — Achat première maison', nameEn: 'Guide — Buying Your First Home', price: 58.99 },
+  'guide-separation-divorce': { name: 'Guide — Séparation et divorce', nameEn: 'Guide — Separation and Divorce', price: 58.99 },
+  'guide-handicap-ciph': { name: 'Guide — Handicap et CIPH', nameEn: 'Guide — Disability and the DTC', price: 51.99 },
+  'guide-acomptes-provisionnels': { name: 'Guide — Acomptes provisionnels', nameEn: 'Guide — Instalment Payments', price: 38.99 },
+  'guide-erreurs-redressement': { name: 'Guide — Erreurs et redressement ARC/Revenu Québec', nameEn: 'Guide — Errors and Reassessments (CRA/Revenu Québec)', price: 51.99 },
+  'guide-audit-verification': { name: 'Guide — Audit et vérification ARC / Revenu Québec', nameEn: 'Guide — CRA / Revenu Québec Audits and Reviews', price: 103.99 },
+  'guide-protection-audit': { name: "Guide — Protection audit lors de la déclaration d'impôt", nameEn: 'Guide — Audit Protection When Filing Your Tax Return', price: 129.99 },
+  'bundle-complet': { name: 'Bundle complet — Les 20 guides', nameEn: 'Complete Bundle — All 20 Guides', price: 519.99 },
 };
 
 /* English translations for every [data-i18n] / [data-i18n-html] element.
@@ -54,15 +47,15 @@ const I18N_EN = {
   heroPoint2: '✓ Pay by Interac e-Transfer',
   heroPoint3: '✓ Delivered by email within 24 hours',
   guidesTitle: 'Our guides',
-  guidesSub: 'Choose a guide, or get the complete bundle and save $534.81.',
-  guidesLangNote: 'Please note: all of our guides are written in French.',
+  guidesSub: 'Choose a guide, or get the complete bundle and save $698.81.',
+  guidesLangNote: 'Canada guides in French (CAD, taxes included).',
   taxesIncluded: 'CAD, taxes included',
-  bundleTag: 'Best value — save $534.81',
+  bundleTag: 'Best value — save $698.81',
   bundleTitle: 'Complete bundle — all 20 guides',
   bundleDesc: 'All 20 guides: refund, checklist, self-employed, rental income, student, newcomer, ' +
     'family, retiree, crypto/investments, employees, donations, medical expenses, RRSP/TFSA/FHSA, ' +
     'first home, separation/divorce, disability/DTC, instalments, errors/reassessments, ' +
-    'audits/reviews and audit protection. Total value of $934.80 if bought separately. ' +
+    'audits/reviews and audit protection. Total value of $1,218.80 if bought separately. ' +
     'The guides themselves are written in French.',
   bundleLi1: 'All 20 complete digital guides (in French)',
   bundleLi2: 'Ideal for the whole family, at every stage of life',
@@ -128,8 +121,8 @@ const I18N_EN = {
   promoBtnAria: 'See the offer',
   closeAria: 'Close',
   promoTitle: '📣 Complete bundle — all 20 guides',
-  promoText: 'All <strong>20 guides</strong> for <strong>$399.99</strong> CAD, taxes included — ' +
-    'instead of $934.80 if bought separately. You save $534.81. The guides themselves are written in French.',
+  promoText: 'All <strong>20 guides</strong> for <strong>$519.99</strong> CAD, taxes included — ' +
+    'instead of $1,218.80 if bought separately. You save $698.81. The guides themselves are written in French.',
   promoPoint1: '✓ Pay by Interac e-Transfer',
   promoPoint2: '✓ Delivered by email within 24 hours after payment is received',
   promoPoint3: '✓ Taxes included, no hidden fees',
@@ -348,13 +341,7 @@ const CARDS_EN = {
       'Higher-risk situations: self-employed, rental, crypto, family',
       'Final review, record-keeping and pre-filing checklist',
     ],
-  },  'usa-maximize-refund-w2': { tag: 'USA · Premium', title: 'Maximize Your U.S. Refund', subtitle: 'W-2 edition — federal + state', desc: 'Filing status, W-2 boxes, withholding, standard vs itemized deduction and the credits employees miss. General information only, not tax advice.', contents: ['Filing status and standard deduction','W-2 box by box, W-4 withholding','Credits overview and state return','E-file, direct deposit, common errors'] },
-  'usa-1099-self-employed': { tag: 'USA · Premium', title: '1099 & Self-Employed Taxes', subtitle: 'Gig, freelance, Schedule C', desc: '1099-NEC/MISC/K, self-employment tax, quarterly estimates, home office, mileage and records that hold up. General information only.', contents: ['1099 forms explained','Schedule C and SE tax','Quarterly estimated taxes','Deductions and recordkeeping'] },
-  'usa-deductions-credits': { tag: 'USA · Premium', title: 'Deductions & Credits Premium', subtitle: 'Pay less, legally', desc: 'Above-the-line vs itemized, SALT, mortgage, charity, education, child credits, retirement and HSA — with state differences. Verify current limits at irs.gov.', contents: ['Itemized vs standard deduction','Child, education and saver credits','IRA, HSA and retirement moves','State-by-state differences'] },
-  'usa-small-business-llc': { tag: 'USA · Premium', title: 'Small Business & LLC Taxes', subtitle: 'Entities, payroll, sales tax', desc: 'LLC vs S-corp vs sole proprietor, EIN, payroll basics, sales-tax nexus, bookkeeping and when to hire a pro. General information only.', contents: ['Choosing an entity type','EIN, payroll and contractors','Sales tax and nexus basics','Bookkeeping and estimated taxes'] },
-  'usa-irs-audit-notices': { tag: 'USA · Premium', title: 'IRS Audit & Notices', subtitle: 'Letters, deadlines, appeals', desc: 'Decode IRS notices, respond on time, keep the right records, appeal, set up payment plans and spot scams. No outcome is guaranteed.', contents: ['CP notices decoded','Correspondence vs field audits','Records retention and deadlines','Appeals and payment plans'] },
-  'usa-audit-protection-filing': { tag: 'USA · Premium', title: 'Audit Protection When Filing', subtitle: 'Reduce risk before you file', desc: 'Pre-filing review, income matching, substantiation and red flags — so your return is coherent and documented. No guide can guarantee no audit.', contents: ['W-2/1099 income matching','Substantiation for credits','Red flags to avoid','Amended returns and corrections'] },
-};
+  },};
 
 /* Dynamic UI strings (cart, form, order result, chat). */
 const STR = {
@@ -625,8 +612,8 @@ document.querySelectorAll('.add-to-cart').forEach((btn) => {
     if (!PRODUCTS[id]) return;
     if (cart.size && curOf(id) !== cartCurrency()) {
       alert(lang === 'en'
-        ? 'One currency per order: Canada guides are CAD and USA guides are USD. Please finish this order first, then place a separate order.'
-        : 'Une seule devise par commande : guides Canada en CAD, guides USA en USD. Terminez cette commande, puis passez une commande séparée.');
+        ? 'Orders are in CAD only.'
+        : 'Commandes en CAD seulement.');
       return;
     }
     cart.set(id, Math.min(5, (cart.get(id) || 0) + 1));
@@ -694,7 +681,7 @@ function renderResult(data) {
   const ih = document.createElement('h3');
   ih.textContent = emailed ? t('interacTitleNext') : t('interacTitle2');
   const lines = [
-    [t('amountLabel'), fmtServer(data.payment.amountFormatted) + ' ' + (data.currency || 'CAD') + (data.currency === 'USD' ? ' (pay CAD equivalent by Interac)' : t('amountSuffix').replace(' CAD',''))],
+    [t('amountLabel'), fmtServer(data.payment.amountFormatted) + ' ' + (data.currency || 'CAD') + (data.currency === 'USD' ? '' : t('amountSuffix').replace(' CAD',''))],
     [t('sendToLabel'), data.payment.to],
     [t('autoDepositLabel'), t('autoDepositValue')],
     [t('transferMsgLabel'), data.payment.message],
