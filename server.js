@@ -17,7 +17,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const INTERAC_EMAIL = process.env.INTERAC_EMAIL || 'xgsorg2009@gmail.com';
+const INTERAC_EMAIL = process.env.INTERAC_EMAIL || 'ligne15000@outlook.com';
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 
 // Authoritative catalogue. Prices in CAD, taxes included.
