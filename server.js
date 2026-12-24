@@ -298,7 +298,7 @@ function buildHtmlEmail(subject, sections) {
 async function sendEmailJS({ name, email, replyTo, subject, message, htmlMessage, toEmail }) {
   const validReply = replyTo && EMAIL_RE.test(replyTo) ? replyTo : OWNER_EMAIL;
   const params = {
-    name: name || 'REMBOURSÉ',
+    name: name || 'REMBOURSÉ', from_name: 'REMBOURSÉ', brand: 'REMBOURSÉ',
     email: email && EMAIL_RE.test(email) ? email : validReply,
     reply_to: validReply,
     to_email: toEmail && EMAIL_RE.test(toEmail) ? toEmail : OWNER_EMAIL,
