@@ -488,6 +488,8 @@ const STR = {
     mailHintOptional: 'Votre commande est déjà envoyée automatiquement : ce bouton est seulement une copie de secours, au cas où. Sans application courriel, vous pouvez aussi écrire à {to} en indiquant la référence {ref}.',
     interacTitle2: '2. Payez par virement Interac',
     interacTitleNext: 'Étape suivante : payez par virement Interac',
+    gumroadTitle: 'Ou payez par carte via Gumroad',
+    gumroadBtn: '💳 Payer sur Gumroad',
     amountLabel: 'Montant exact : ',
     amountSuffix: ' CAD (taxes incluses)',
     sendToLabel: 'À envoyer à : ',
@@ -525,6 +527,8 @@ const STR = {
     mailHintOptional: 'Your order has already been sent automatically: this button is only a backup copy, just in case. If you have no email app, you can also write to {to} and include reference {ref}.',
     interacTitle2: '2. Pay by Interac e-Transfer',
     interacTitleNext: 'Next step: pay by Interac e-Transfer',
+    gumroadTitle: 'Or pay by card via Gumroad',
+    gumroadBtn: '💳 Pay on Gumroad',
     amountLabel: 'Exact amount: ',
     amountSuffix: ' CAD (taxes included)',
     sendToLabel: 'Send to: ',
@@ -814,13 +818,39 @@ function renderResult(data) {
     interac.appendChild(p);
   }
 
+  const gumroadBox = document.createElement('div');
+  const gumroad = data.payment && data.payment.gumroad;
+  if (gumroad && gumroad.enabled) {
+    gumroadBox.className = 'interac-box gumroad-box';
+    const gh = document.createElement('h3');
+    gh.textContent = t('gumroadTitle');
+    gumroadBox.appendChild(gh);
+    const gp = document.createElement('p');
+    gp.textContent = lang === 'en' ? (gumroad.instructionsEn || gumroad.instructions) : gumroad.instructions;
+    gumroadBox.appendChild(gp);
+    const links = (gumroad.items && gumroad.items.length)
+      ? gumroad.items.map((i) => ({ label: t('gumroadBtn') + ' — ' + (PRODUCTS[i.id] ? productName(i.id) : i.name), url: i.url }))
+      : (gumroad.url ? [{ label: t('gumroadBtn'), url: gumroad.url }] : []);
+    for (const link of links) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-gold btn-large';
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = link.label;
+      const wrap = document.createElement('p');
+      wrap.appendChild(a);
+      gumroadBox.appendChild(wrap);
+    }
+  }
+
   const delivery = document.createElement('p');
   const dStrong = document.createElement('strong');
   dStrong.textContent = t('deliveryLabel');
   delivery.append(dStrong, document.createTextNode(
     lang === 'en' ? t('deliveryText') : (data.delivery || t('deliveryText'))));
 
-  parts.push(refLabel, ref, itemsP, mailBtn, mailHint, interac, delivery);
+  parts.push(refLabel, ref, itemsP, mailBtn, mailHint, interac, ...(gumroadBox.childNodes.length ? [gumroadBox] : []), delivery);
   box.append(...parts);
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -938,3 +968,10 @@ $('#chat-form')?.addEventListener('submit', async (event) => {
 });
 
 applyLang(lang);
+
+/* Gumroad note: shown only when the server says Gumroad is configured. */
+fetch('/health').then((r) => r.json()).then((h) => {
+  if (!h || !h.gumroad_configured) return;
+  const el = document.querySelector('#gumroad-note');
+  if (el) el.hidden = false;
+}).catch(() => {});
