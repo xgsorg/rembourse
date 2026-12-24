@@ -201,3 +201,11 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - **📖 Lire en ligne, sans téléchargement** : après Release docs, le courriel de livraison met en premier, pour chaque eBook acheté, un lien principal « 📖 Lire en ligne » vers `GET /lire?token=<token de téléchargement>&p=<ebook-id>&lang=fr|en` (même token signé que les téléchargements/cours; les bundles sont déjà expansés en membres dans `payload.i`). Les téléchargements PDF/EPUB de l'eBook deviennent secondaires (boutons plus bas dans le courriel et au bas de la page de lecture); guides et cours inchangés.
 - La page de lecture déchiffre l'EPUB depuis le même `guides.enc` en mémoire, le dézippe avec un parseur minimal intégré (stored + deflate via `zlib.inflateRawSync`, zéro dépendance), suit l'ordre du spine OPF et assainit les chapitres XHTML (scripts/styles/liens/images/formulaires et tous les attributs retirés; titres, paragraphes, listes et tableaux préservés). Table des matières, bascule FR/EN, boutons de téléchargement PDF/EPUB optionnels sous le texte. Cache mémoire seulement (12 rendus max), aucun stockage, CSP stricte sans script.
 - Accès strict : `payload.i` doit nommer cet eBook précis — token de libération non payé, token falsifié, autre eBook ou token de cours seul → 403. Validité inchangée (14 jours, 365 jours si un cours est dans la commande). **Aucun changement d'archive ni de secret** : déployer seulement `server.js` + `public/index.html` + `public/app.js` (+ ce README).
+
+## Paiement Gumroad (optionnel, Interac toujours disponible)
+- Boutons « Payer sur Gumroad » dans le résultat de commande, seulement si configuré dans Railway (aucun changement de code) :
+  - `GUMROAD_URL=https://<boutique>.gumroad.com` (lien boutique/générique), et/ou
+  - `GUMROAD_PRODUCT_LINKS={"<product-id>":"https://<boutique>.gumroad.com/l/xxx"}` (un lien par produit; prioritaire, un bouton par produit commandé).
+- Seuls les liens `https://*.gumroad.com` sont acceptés. Le client garde sa référence et utilise le même courriel sur Gumroad.
+- Livraison inchangée : King confirme le paiement (Interac OU Gumroad) puis clique Release docs dans l'email de commande. `GET /health` → `gumroad_configured`.
+- ⚠️ Sans ces variables, aucun bouton Gumroad ne s'affiche (Interac seulement). Il faut d'abord créer les produits sur Gumroad (compte + moyen de versement) pour obtenir les liens.
