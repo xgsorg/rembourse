@@ -3,7 +3,8 @@
  * REMBOURSÉ — guides fiscaux numériques (Québec / fédéral)
  * Plain Node.js http server, zero external dependencies.
  *
- * Order model: email-only. NO database, NO order storage, NO IP logging.
+ * Order model: email-only. NO IP logging. Admin-only database (King): anonymous visit counter +
+ * payment/subscription records (reference, email, items, amount, status).
  * POST /api/order validates, computes the total server-side, generates an
  * order reference, emails the order to the owner via EmailJS when configured
  * (failure never fails the order) and always returns Interac e-Transfer
@@ -17,6 +18,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const adminDb = require('./admin-db').createAdminDb({ site: 'REMBOURSÉ', dbUrl: process.env.ADMIN_DATABASE_URL || process.env.DATABASE_URL || '' });
+adminDb.init();
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -1025,6 +1028,7 @@ function handleReleaseConfirm(req, res) {
         '<h1>Échec d\'envoi</h1><p>Le courriel n\'a pas pu être envoyé. Réessayez, ou envoyez les PDF manuellement à ' + escapeHtml(payload.e) + '.</p>', 502));
     }
     releasedRefs.add(payload.r);
+    await adminDb.recordPayment({ reference: payload.r, email: payload.e, name: payload.n, items: (payload.i || []).join(', '), totalCents: payload.tot || 0, currency: payload.cur || 'CAD', status: 'released' });
     return sendReleasePage(res, releasePage('Docs libérés',
       '<h1>✅ Docs libérés</h1><p class="ok">Les liens (📖 lecture en ligne des eBooks, téléchargements et accès aux cours) ont été envoyés à <strong>' + escapeHtml(payload.e) +
       '</strong> pour la commande ' + escapeHtml(payload.r) + '. Rien d\'autre à faire.</p>'));
@@ -1557,6 +1561,7 @@ function handleOrder(req, res) {
     // a send failure NEVER fails the order — emailed:false and the mailto
     // fallback link is always returned either way.
     const response = buildOrderResponse(result);
+    await adminDb.recordPayment({ reference: response.reference, email: response.email, name: response.name, items: response.items.map((l) => l.name + ' x' + l.qty), totalCents: Math.round(response.total * 100), currency: response.currency || 'CAD', status: 'pending' });
     try { await createStripeCheckoutSession(response); }
     catch { if (response.payment && response.payment.stripe) { response.payment.stripe.enabled = false; response.payment.stripe.url = null; } }
     if (emailjsConfigured()) {
@@ -1863,10 +1868,23 @@ const server = http.createServer((req, res) => {
   }
   if (pathname.startsWith('/api/') && rateLimited(req, res, 'api', 600, 10 * 60 * 1000)) return;
 
+  if (req.method === 'GET' && pathname === '/') adminDb.incVisit(); // anonymous, no IP
+  if (pathname === '/admin' || pathname === '/admin-stats') {
+    req.url = '/admin-stats.html'; return serveStatic(req, res, '/admin-stats.html');
+  }
+  if (pathname === '/api/admin/stats') {
+    if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'admin', 20, 15 * 60 * 1000)) return;
+    return readJsonBody(req, res, async (payload) => {
+      if (!process.env.ADMIN_PASSWORD) return sendJson(res, 503, { ok: false, error: 'ADMIN_PASSWORD non configuré' });
+      if (!adminDb.checkPassword(payload && payload.password)) return sendJson(res, 401, { ok: false, error: 'Mot de passe admin invalide' });
+      return sendJson(res, 200, await adminDb.stats());
+    });
+  }
   if (pathname === '/health') {
     if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
     return sendJson(res, 200, {
-      ok: true, storage: 'email_only', orders_stored: false,
+      ok: true, storage: 'email_only', orders_stored: false, admin_db: adminDb.mode, visits_counter: true,
       email_configured: emailjsConfigured(), chat: true, release_configured: releaseConfigured(), stripe_configured: stripeConfigured(), stripe_business_name: stripeBusinessName(), videos_configured: videosConfigured(),
     });
   }
