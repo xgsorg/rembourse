@@ -690,7 +690,7 @@ async function sendOrderEmail(response) {
     releaseLines = ['', 'RELEASE DOCS (après réception du paiement Interac seulement) :', url];
     releaseSection = {
       title: '🚀 Release docs',
-      rows: [['', 'Quand le virement Interac est reçu, cliquez le bouton : le client recevra ses documents (PDF/EPUB et accès aux cours vidéo) par courriel automatiquement. Lien valide 30 jours, ne le partagez pas.']],
+      rows: [['', 'Quand le virement Interac est reçu, cliquez le bouton : le client recevra ses documents par courriel automatiquement (📖 lecture en ligne des eBooks sans téléchargement, PDF/EPUB optionnels, et accès aux cours vidéo). Lien valide 30 jours, ne le partagez pas.']],
       raw: '<div style="padding:16px 14px;"><a href="' + escapeHtml(url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
         'padding:15px 22px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;">✅ Paiement reçu — Release docs</a></div>',
     };
@@ -839,7 +839,7 @@ function handleReleaseGet(req, res, url) {
     '<p><strong>Client :</strong> ' + escapeHtml(payload.n || '') + ' (' + escapeHtml(payload.e) + ')<br>' +
     '<strong>Total commandé :</strong> ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') + '</p><ul>' + items + '</ul>' +
     (already
-      ? '<p class="ok">✅ Déjà libéré : le client a reçu ses liens de téléchargement par courriel.</p>'
+      ? '<p class="ok">✅ Déjà libéré : le client a reçu ses liens (lecture en ligne, téléchargement, cours) par courriel.</p>'
       : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le virement Interac</strong> de ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') +
         ' avec la référence ' + escapeHtml(payload.r) + '. Le client recevra immédiatement ses liens de téléchargement par courriel.</p>' +
         '<form method="POST" action="/release/confirm"><input type="hidden" name="token" value="' +
@@ -860,39 +860,68 @@ function handleReleaseConfirm(req, res) {
         '<h1>Envoi non configuré</h1><p>Le courriel automatique n\'est pas configuré sur le serveur. Envoyez les documents manuellement à ' + escapeHtml(payload.e) + '.</p>', 503));
     }
     const hasCourse = payload.i.some((id) => COURSES[id]);
+    const hasEbook = payload.i.some((id) => EBOOK_IDS.includes(id));
     const validDays = hasCourse ? 365 : 14;
     const downloadToken = signToken({
       t: 'download', r: payload.r, e: payload.e, n: payload.n, i: payload.i,
       exp: Date.now() + validDays * 24 * 3600 * 1000,
     });
+    // eBooks: the online reader is the PRIMARY link (no download needed,
+    // FR/EN toggle on the page); PDF/EPUB downloads stay secondary below.
+    // Guides and courses keep their exact existing links and labels.
+    const readerLinks = payload.i.filter((id) => EBOOK_IDS.includes(id)).map((id) => ({
+      kind: 'reader',
+      name: '📖 Lire en ligne : ' + PRODUCTS[id].name + ' (FR/EN — aucun téléchargement nécessaire)',
+      url: PUBLIC_BASE_URL + '/lire?token=' + encodeURIComponent(downloadToken) +
+        '&p=' + encodeURIComponent(id) + '&lang=fr',
+    }));
     const links = payload.i.flatMap((id) => PRODUCT_FILES[id].map((f) => ({
+      kind: EBOOK_IDS.includes(id) ? 'download-ebook' : 'download',
       name: PRODUCTS[id].name + ' (' + f.label + ')',
       url: PUBLIC_BASE_URL + '/download?token=' + encodeURIComponent(downloadToken) +
         '&p=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(f.file),
     })));
     const courseLinks = payload.i.filter((id) => COURSES[id]).map((id) => ({
+      kind: 'course',
       name: PRODUCTS[id].name + ' — accès aux vidéos / video access',
       url: PUBLIC_BASE_URL + '/cours?token=' + encodeURIComponent(downloadToken) +
         '&c=' + encodeURIComponent(id),
     }));
-    const allLinks = [...courseLinks, ...links];
+    const allLinks = [...readerLinks, ...courseLinks, ...links];
     const subject = 'Vos documents REMBOURSÉ — ' + payload.r;
     const message = [
       'Bonjour ' + (payload.n || '') + ',',
       '',
       'Merci pour votre commande ' + payload.r + '. Voici vos documents en français (FR) et en anglais (EN)' +
         (hasCourse ? ', avec accès à vos cours vidéo (leçons narrées avec diapositives et sous-titres, FR + EN)' : '') +
-        ' — liens valides ' + validDays + ' jours, téléchargez vos fichiers et gardez-les :',
+        ' — liens valides ' + validDays + ' jours' +
+        (hasEbook ? ' :' : ', téléchargez vos fichiers et gardez-les :'),
+      ...(hasEbook ? [
+        '',
+        '📖 Vos eBooks se lisent en ligne (FR/EN) avec le lien « Lire en ligne » ci-dessous — aucun téléchargement nécessaire. Les fichiers PDF/EPUB restent disponibles en téléchargement optionnel, plus bas.',
+      ] : []),
       '',
       ...allLinks.map((l) => '- ' + l.name + '\n  ' + l.url),
       '',
       'Le contenu est de l\'information générale seulement, pas un avis fiscal personnalisé.',
       'Une question? Répondez à ce courriel ou écrivez à ' + OWNER_EMAIL + '.',
     ].join('\n');
-    const raw = '<div style="padding:16px 14px;">' + allLinks.map((l) =>
-      '<p style="margin:0 0 12px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
-      'padding:13px 18px;border-radius:9px;text-decoration:none;font-weight:bold;">⬇ Télécharger : ' + escapeHtml(l.name) + '</a></p>').join('') +
-      '<p style="color:#5b7186;font-size:13px;line-height:1.6;">Liens valides ' + validDays + ' jours. Téléchargez vos fichiers (PDF/EPUB) et gardez-les. ' +
+    const raw = '<div style="padding:16px 14px;">' + allLinks.map((l) => {
+      if (l.kind === 'reader') {
+        return '<p style="margin:0 0 14px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#c9a227;color:#0a2342;' +
+          'padding:16px 22px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:17px;">' + escapeHtml(l.name) + '</a></p>';
+      }
+      if (l.kind === 'download-ebook') {
+        return '<p style="margin:0 0 10px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#ffffff;color:#14365e;' +
+          'border:2px solid #14365e;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:14px;">⬇ Télécharger : ' + escapeHtml(l.name) + '</a></p>';
+      }
+      return '<p style="margin:0 0 12px;"><a href="' + escapeHtml(l.url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
+        'padding:13px 18px;border-radius:9px;text-decoration:none;font-weight:bold;">⬇ Télécharger : ' + escapeHtml(l.name) + '</a></p>';
+    }).join('') +
+      '<p style="color:#5b7186;font-size:13px;line-height:1.6;">Liens valides ' + validDays + ' jours. ' +
+      (hasEbook
+        ? 'Lisez vos eBooks en ligne sans rien télécharger; téléchargez les PDF/EPUB seulement si vous voulez garder les fichiers. '
+        : 'Téléchargez vos fichiers (PDF/EPUB) et gardez-les. ') +
       'Information générale seulement, pas un avis fiscal personnalisé.</p></div>';
     try {
       await sendEmailJS({
@@ -906,7 +935,7 @@ function handleReleaseConfirm(req, res) {
     }
     releasedRefs.add(payload.r);
     return sendReleasePage(res, releasePage('Docs libérés',
-      '<h1>✅ Docs libérés</h1><p class="ok">Les liens de téléchargement ont été envoyés à <strong>' + escapeHtml(payload.e) +
+      '<h1>✅ Docs libérés</h1><p class="ok">Les liens (📖 lecture en ligne des eBooks, téléchargements et accès aux cours) ont été envoyés à <strong>' + escapeHtml(payload.e) +
       '</strong> pour la commande ' + escapeHtml(payload.r) + '. Rien d\'autre à faire.</p>'));
   });
 }
@@ -934,6 +963,350 @@ function handleDownload(req, res, url) {
     'Content-Disposition': 'attachment; filename="' + file + '"', 'Cache-Control': 'no-store',
   });
   return res.end(req.method === 'HEAD' ? undefined : data);
+}
+
+// --- Online eBook reader (/lire, same signed download token) -------------
+// Like the course page, an eBook can be read online with no download:
+// GET /lire?token=<download token>&p=<ebook-id>&lang=fr|en
+// The token's payload.i must name that exact eBook (bundles are already
+// expanded at order time, so a bundle token names each member eBook; a
+// course-only token names no eBook and gets 403, as do unpaid release
+// tokens, tampered tokens and other eBooks). The EPUB is decrypted from
+// the same guides.enc archive in memory, unzipped with the minimal parser
+// below (stored + deflate via zlib.inflateRawSync, zero dependencies),
+// and its spine XHTML chapters are sanitized to a clean readable page:
+// scripts/styles/links/images/forms and every attribute are stripped,
+// headings/paragraphs/lists/tables are preserved. PDF/EPUB downloads stay
+// available as optional buttons below the text. Nothing new is stored:
+// rendered chapters are cached in memory only (max 12 = 6 eBooks x FR/EN),
+// and the token check runs on every request before anything is served.
+function unzipEntries(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 22 || buf[0] !== 0x50 || buf[1] !== 0x4b) {
+    throw new Error('epub invalide');
+  }
+  // Find the End Of Central Directory record (scan the tail, honouring the
+  // optional archive comment length so a signature inside a comment or in
+  // file data is not mistaken for the real record).
+  let eocd = -1;
+  const scanFrom = Math.max(0, buf.length - 22 - 0xffff);
+  for (let i = buf.length - 22; i >= scanFrom; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50 && i + 22 + buf.readUInt16LE(i + 20) === buf.length) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('epub invalide');
+  const count = buf.readUInt16LE(eocd + 10);
+  const cdSize = buf.readUInt32LE(eocd + 12);
+  const cdOffset = buf.readUInt32LE(eocd + 16);
+  if (count > 200 || cdOffset + cdSize > eocd) throw new Error('epub invalide');
+  const entries = new Map();
+  let pos = cdOffset;
+  for (let n = 0; n < count; n++) {
+    if (pos + 46 > buf.length || buf.readUInt32LE(pos) !== 0x02014b50) throw new Error('epub invalide');
+    const flags = buf.readUInt16LE(pos + 8);
+    const method = buf.readUInt16LE(pos + 10);
+    const compSize = buf.readUInt32LE(pos + 20);
+    const plainSize = buf.readUInt32LE(pos + 24);
+    const nameLen = buf.readUInt16LE(pos + 28);
+    const extraLen = buf.readUInt16LE(pos + 30);
+    const commentLen = buf.readUInt16LE(pos + 32);
+    const localOffset = buf.readUInt32LE(pos + 42);
+    const nameStart = pos + 46;
+    if (nameStart + nameLen + extraLen + commentLen > buf.length) throw new Error('epub invalide');
+    const name = buf.subarray(nameStart, nameStart + nameLen).toString('utf8').replace(/\\/g, '/');
+    pos = nameStart + nameLen + extraLen + commentLen;
+    // No zip64, no encryption, no absolute/traversal names, sane sizes.
+    if ((flags & 1) || compSize === 0xffffffff || plainSize === 0xffffffff ||
+        plainSize > 4 * 1024 * 1024 || !name || name.startsWith('/') ||
+        name.split('/').includes('..')) throw new Error('epub invalide');
+    if (!entries.has(name)) entries.set(name, { method, compSize, plainSize, localOffset });
+  }
+  return {
+    has: (name) => entries.has(name),
+    names: () => [...entries.keys()],
+    read(name) {
+      const entry = entries.get(name);
+      if (!entry) throw new Error('epub: fichier absent');
+      const at = entry.localOffset;
+      if (at + 30 > buf.length || buf.readUInt32LE(at) !== 0x04034b50) throw new Error('epub invalide');
+      const dataStart = at + 30 + buf.readUInt16LE(at + 26) + buf.readUInt16LE(at + 28);
+      const dataEnd = dataStart + entry.compSize;
+      if (dataEnd > buf.length) throw new Error('epub invalide');
+      const data = buf.subarray(dataStart, dataEnd);
+      let plain;
+      if (entry.method === 0) plain = Buffer.from(data);
+      else if (entry.method === 8) {
+        plain = zlib.inflateRawSync(data, { maxOutputLength: Math.max(entry.plainSize, 1) });
+      } else throw new Error('epub: compression non prise en charge');
+      if (plain.length !== entry.plainSize) throw new Error('epub invalide');
+      return plain;
+    },
+  };
+}
+const XML_ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0',
+  ndash: '–', mdash: '—', hellip: '…', laquo: '«', raquo: '»',
+  copy: '©', reg: '®', trade: '™', deg: '°', middot: '·', bull: '•',
+  eacute: 'é', egrave: 'è', ecirc: 'ê', agrave: 'à', acirc: 'â',
+  ccedil: 'ç', icirc: 'î', ocirc: 'ô', ucirc: 'û', ugrave: 'ù',
+  Eacute: 'É', Egrave: 'È', Agrave: 'À', Ccedil: 'Ç',
+};
+function decodeXmlEntities(text) {
+  return String(text).replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (whole, body) => {
+    if (body[0] === '#') {
+      const code = body[1] === 'x' || body[1] === 'X'
+        ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+      return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    }
+    return Object.prototype.hasOwnProperty.call(XML_ENTITIES, body) ? XML_ENTITIES[body] : whole;
+  });
+}
+function xmlAttr(tag, name) {
+  const m = new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i').exec(tag);
+  return m ? decodeXmlEntities(m[1] !== undefined ? m[1] : m[2]) : '';
+}
+function resolveEpubPath(baseDir, href) {
+  let clean = String(href || '').split('#')[0].split('?')[0];
+  try { clean = decodeURIComponent(clean); } catch { /* keep raw */ }
+  clean = clean.replace(/\\/g, '/').replace(/^\/+/, '');
+  const joined = path.posix.normalize(path.posix.join(baseDir || '.', clean));
+  return joined.startsWith('../') || joined === '..' ? '' : joined;
+}
+// Sanitize one XHTML chapter body to clean reader HTML. Allowlisted
+// structural tags only, no attributes (except numeric table spans), links
+// unwrapped to their text, script/style/form/media dropped with content.
+const READER_ALLOWED_TAGS = new Set([
+  'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
+  'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption',
+  'div', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside',
+  'blockquote', 'strong', 'b', 'em', 'i', 'u', 's', 'small', 'sup', 'sub',
+  'span', 'pre', 'code', 'figure', 'figcaption', 'br', 'hr',
+]);
+const READER_DROP_CONTENT_TAGS = new Set([
+  'script', 'style', 'iframe', 'object', 'embed', 'form', 'button', 'select',
+  'textarea', 'svg', 'math', 'template', 'noscript', 'head', 'title',
+  'video', 'audio', 'canvas', 'map', 'frameset', 'frame',
+]);
+function sanitizeEpubChapter(xhtml) {
+  const bodyMatch = /<body\b[^>]*>([\s\S]*?)<\/body\s*>/i.exec(xhtml);
+  const source = bodyMatch ? bodyMatch[1] : xhtml.replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, '');
+  const out = [];
+  const stack = [];
+  let heading = '';
+  let capturingHeading = null;
+  const pushText = (raw) => {
+    const text = decodeXmlEntities(raw);
+    if (capturingHeading !== null) capturingHeading += text;
+    out.push(escapeHtml(text));
+  };
+  let i = 0;
+  while (i < source.length) {
+    const lt = source.indexOf('<', i);
+    if (lt === -1) { pushText(source.slice(i)); break; }
+    if (lt > i) pushText(source.slice(i, lt));
+    if (source.startsWith('<!--', lt)) {
+      const end = source.indexOf('-->', lt + 4);
+      i = end === -1 ? source.length : end + 3;
+      continue;
+    }
+    if (source.startsWith('<![CDATA[', lt)) {
+      const end = source.indexOf(']]>', lt + 9);
+      pushText(end === -1 ? source.slice(lt + 9) : source.slice(lt + 9, end));
+      i = end === -1 ? source.length : end + 3;
+      continue;
+    }
+    const tagMatch = /^<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/.exec(source.slice(lt));
+    if (!tagMatch) { pushText('<'); i = lt + 1; continue; }
+    const [whole, closingSlash, rawName, attrs, selfSlash] = tagMatch;
+    const name = rawName.toLowerCase().split(':').pop();
+    i = lt + whole.length;
+    if (READER_DROP_CONTENT_TAGS.has(name)) {
+      if (!closingSlash && !selfSlash) {
+        // Skip to the matching close tag, honouring same-tag nesting.
+        const re = new RegExp('<(/?)' + name + '\\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*?(/?)>', 'gi');
+        re.lastIndex = i;
+        let depth = 1, m;
+        while ((m = re.exec(source))) {
+          if (m[1]) { depth--; if (!depth) break; }
+          else if (!m[2]) depth++;
+        }
+        i = m ? re.lastIndex : source.length;
+      }
+      continue;
+    }
+    if (!READER_ALLOWED_TAGS.has(name)) continue; // unwrap: keep inner text
+    if (name === 'br' || name === 'hr') {
+      if (!closingSlash) out.push('<' + name + '>');
+      continue;
+    }
+    if (closingSlash) {
+      const at = stack.lastIndexOf(name);
+      if (at === -1) continue; // stray close tag
+      while (stack.length > at) {
+        const open = stack.pop();
+        out.push('</' + open + '>');
+        if ((open === 'h1' || open === 'h2') && capturingHeading !== null) {
+          if (!heading) heading = capturingHeading.replace(/\s+/g, ' ').trim();
+          capturingHeading = null;
+        }
+      }
+      continue;
+    }
+    let safeAttrs = '';
+    if (name === 'td' || name === 'th') {
+      for (const spanName of ['colspan', 'rowspan']) {
+        const span = xmlAttr(attrs, spanName);
+        if (/^[1-9]\d?$/.test(span)) safeAttrs += ' ' + spanName + '="' + span + '"';
+      }
+    }
+    out.push('<' + name + safeAttrs + '>');
+    if (selfSlash) {
+      out.push('</' + name + '>');
+    } else {
+      stack.push(name);
+      if ((name === 'h1' || name === 'h2') && !heading && capturingHeading === null) capturingHeading = '';
+    }
+  }
+  while (stack.length) out.push('</' + stack.pop() + '>');
+  return { html: out.join(''), heading };
+}
+function renderEpubHtml(epubBuffer, fallbackTitle) {
+  const zip = unzipEntries(epubBuffer);
+  let opfPath = '';
+  if (zip.has('META-INF/container.xml')) {
+    const container = zip.read('META-INF/container.xml').toString('utf8');
+    const rootfile = /<rootfile\b[^>]*>/i.exec(container);
+    if (rootfile) opfPath = resolveEpubPath('', xmlAttr(rootfile[0], 'full-path'));
+  }
+  if (!opfPath || !zip.has(opfPath)) opfPath = zip.names().find((n) => n.toLowerCase().endsWith('.opf')) || '';
+  if (!opfPath) throw new Error('epub: OPF absent');
+  const opf = zip.read(opfPath).toString('utf8');
+  const opfDir = path.posix.dirname(opfPath) === '.' ? '' : path.posix.dirname(opfPath);
+  const titleMatch = /<dc:title\b[^>]*>([\s\S]*?)<\/dc:title\s*>/i.exec(opf);
+  const title = titleMatch
+    ? decodeXmlEntities(titleMatch[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
+    : '';
+  const manifest = new Map();
+  for (const m of opf.matchAll(/<item\b[^>]*>/gi)) {
+    const id = xmlAttr(m[0], 'id');
+    if (id) manifest.set(id, { href: xmlAttr(m[0], 'href'), type: xmlAttr(m[0], 'media-type') });
+  }
+  let docPaths = [];
+  for (const m of opf.matchAll(/<itemref\b[^>]*>/gi)) {
+    if (xmlAttr(m[0], 'linear').toLowerCase() === 'no') continue;
+    const item = manifest.get(xmlAttr(m[0], 'idref'));
+    if (!item) continue;
+    if (item.type && !/xhtml|html/.test(item.type)) continue;
+    const resolved = resolveEpubPath(opfDir, item.href);
+    if (resolved && zip.has(resolved)) docPaths.push(resolved);
+  }
+  if (!docPaths.length) {
+    docPaths = zip.names()
+      .filter((n) => /\.(xhtml|html)$/i.test(n) && !/(^|\/)nav\.(xhtml|html)$/i.test(n))
+      .sort();
+  }
+  if (!docPaths.length || docPaths.length > 100) throw new Error('epub: chapitres absents');
+  let totalBytes = 0;
+  const chapters = docPaths.map((docPath) => {
+    const raw = zip.read(docPath);
+    totalBytes += raw.length;
+    if (totalBytes > 8 * 1024 * 1024) throw new Error('epub trop volumineux');
+    return sanitizeEpubChapter(raw.toString('utf8'));
+  }).filter((c) => c.html.replace(/<[^>]+>/g, '').trim());
+  if (!chapters.length) throw new Error('epub: chapitres vides');
+  return { title: title || fallbackTitle || '', chapters };
+}
+const readerCache = new Map(); // epub filename -> rendered { title, chapters }
+function loadEbookReader(id, lang) {
+  const file = id + (lang === 'en' ? '-en' : '') + '.epub';
+  if (!PRODUCT_FILES[id] || !PRODUCT_FILES[id].some((f) => f.file === file)) throw new Error('ebook absent');
+  if (readerCache.has(file)) return readerCache.get(file);
+  const b64 = loadGuides()[file];
+  if (!b64) throw new Error('ebook absent');
+  const rendered = renderEpubHtml(Buffer.from(b64, 'base64'), PRODUCTS[id].name);
+  readerCache.set(file, rendered);
+  while (readerCache.size > 12) readerCache.delete(readerCache.keys().next().value);
+  return rendered;
+}
+function handleEbookReader(req, res, url) {
+  const token = url.searchParams.get('token') || '';
+  const payload = verifyToken(token, 'download');
+  const id = url.searchParams.get('p') || '';
+  const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'fr';
+  const en = lang === 'en';
+  if (!payload || !EBOOK_IDS.includes(id) || !payload.i.includes(id)) {
+    return sendReleasePage(res, releasePage('Lien invalide',
+      '<h1>Lien invalide ou expiré</h1><p>Ce lien de lecture n\'est plus valide. Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.</p>', 403));
+  }
+  let book;
+  try {
+    book = loadEbookReader(id, lang);
+  } catch {
+    return sendReleasePage(res, releasePage('Indisponible',
+      '<h1>Livre indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
+  }
+  const readerUrl = (l) => '/lire?token=' + encodeURIComponent(token) +
+    '&p=' + encodeURIComponent(id) + '&lang=' + l;
+  const downloadUrl = (file) => '/download?token=' + encodeURIComponent(token) +
+    '&p=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(file);
+  const suffix = en ? '-en' : '';
+  const until = new Date(payload.exp).toLocaleDateString(en ? 'en-CA' : 'fr-CA',
+    { timeZone: 'America/Toronto', dateStyle: 'long' });
+  const toc = book.chapters.map((c, idx) =>
+    '<li><a href="#chapitre-' + (idx + 1) + '">' +
+    escapeHtml(c.heading || ((en ? 'Chapter ' : 'Chapitre ') + (idx + 1))) + '</a></li>').join('');
+  const chaptersHtml = book.chapters.map((c, idx) =>
+    '<section class="chapter" id="chapitre-' + (idx + 1) + '">' + c.html + '</section>').join('');
+  const html = '<!doctype html><html lang="' + (en ? 'en' : 'fr') + '"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex,nofollow">' +
+    '<title>📖 ' + escapeHtml(book.title) + ' — REMBOURSÉ</title>' +
+    '<style>body{font-family:Georgia,serif;background:#f7f3ea;margin:0;color:#222;line-height:1.75;font-size:18px}' +
+    '.top{background:#0a2342;color:#fff;padding:18px 16px;border-bottom:5px solid #c9a227}' +
+    '.top .wrap{max-width:760px;margin:0 auto}.brand{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px}' +
+    '.brand span{color:#e8c766}.top h1{font-size:28px;line-height:1.3;margin:12px 0 6px}' +
+    '.top p{font-family:Arial,sans-serif;font-size:14px;color:#cfe2f2;margin:4px 0;line-height:1.5}' +
+    '.langs{font-family:Arial,sans-serif;margin-top:12px}.langs a{display:inline-block;padding:8px 16px;border-radius:999px;' +
+    'border:1px solid #e8c766;color:#e8c766;text-decoration:none;font-weight:bold;margin-right:8px}' +
+    '.langs a.on{background:#e8c766;color:#0a2342}' +
+    'main{max-width:760px;margin:0 auto;padding:8px 20px 40px}' +
+    '.toc{font-family:Arial,sans-serif;font-size:15px;background:#fff;border:1px solid #e2d9c4;border-radius:12px;padding:16px 22px;margin:24px 0}' +
+    '.toc h2{font-size:16px;color:#0a2342;margin:0 0 8px}.toc ol{margin:0;padding-left:22px}.toc li{margin:4px 0}' +
+    '.toc a{color:#14365e}' +
+    '.chapter{border-top:2px solid #e2d9c4;padding:18px 0 8px}' +
+    'h1{font-size:30px;line-height:1.3;color:#0a2342}h2{font-size:24px;line-height:1.35;color:#0a2342;margin:26px 0 10px}' +
+    'h3{font-size:20px;color:#14365e}p{margin:12px 0}ul,ol{margin:12px 0;padding-left:26px}li{margin:6px 0}' +
+    'table{border-collapse:collapse;width:100%;margin:16px 0;font-family:Arial,sans-serif;font-size:15px}' +
+    'th,td{border:1px solid #cfc4a6;padding:8px 10px;text-align:left;vertical-align:top}th{background:#fdf3d7}' +
+    'blockquote{background:#fff;border-left:4px solid #c9a227;margin:16px 0;padding:10px 16px}' +
+    '.downloads{font-family:Arial,sans-serif;background:#fff;border:1px solid #e2d9c4;border-radius:12px;padding:20px 22px;margin:28px 0}' +
+    '.downloads h2{margin-top:0}.downloads p{font-size:14px;color:#5b7186}' +
+    '.dl{display:inline-block;border:2px solid #0a2342;color:#0a2342;padding:11px 18px;border-radius:9px;' +
+    'text-decoration:none;font-weight:bold;margin:0 8px 10px 0}' +
+    '.fine{font-family:Arial,sans-serif;font-size:13px;color:#5b7186;line-height:1.6}</style></head><body>' +
+    '<div class="top"><div class="wrap"><div class="brand">REMBOURS<span>É</span></div>' +
+    '<h1>📖 ' + escapeHtml(book.title) + '</h1>' +
+    '<p>' + (en
+      ? 'Online reading — no download needed. Access with this link until ' + escapeHtml(until) + '.'
+      : 'Lecture en ligne — aucun téléchargement nécessaire. Accès avec ce lien jusqu\'au ' + escapeHtml(until) + '.') + '</p>' +
+    '<div class="langs"><a href="' + escapeHtml(readerUrl('fr')) + '"' + (en ? '' : ' class="on"') + '>🇫🇷 Français</a>' +
+    '<a href="' + escapeHtml(readerUrl('en')) + '"' + (en ? ' class="on"' : '') + '>🇬🇧 English</a></div>' +
+    '</div></div><main>' +
+    '<nav class="toc"><h2>' + (en ? 'Table of contents' : 'Table des matières') + '</h2><ol>' + toc + '</ol></nav>' +
+    chaptersHtml +
+    '<div class="downloads"><h2>' + (en ? 'Optional downloads' : 'Téléchargements optionnels') + '</h2>' +
+    '<p>' + (en
+      ? 'You can read the whole book above. If you also want the files for your e-reader, tablet or phone:'
+      : 'Vous pouvez lire tout le livre ci-dessus. Si vous voulez aussi les fichiers pour votre liseuse, tablette ou téléphone :') + '</p>' +
+    '<a class="dl" href="' + escapeHtml(downloadUrl(id + suffix + '.pdf')) + '">⬇ PDF (' + (en ? 'EN' : 'FR') + ')</a>' +
+    '<a class="dl" href="' + escapeHtml(downloadUrl(id + suffix + '.epub')) + '">⬇ EPUB (' + (en ? 'EN' : 'FR') + ')</a></div>' +
+    '<p class="fine">' + (en
+      ? 'General information only, not personalized advice. A question? Write to ' + OWNER_EMAIL + ' with your order reference ' + escapeHtml(payload.r) + '.'
+      : 'Information générale seulement, pas un avis personnalisé. Une question? Écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande ' + escapeHtml(payload.r) + '.') +
+    '</p></main></body></html>';
+  const headers = { ...securityHeaders(), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
+  headers['Content-Security-Policy'] =
+    "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'";
+  res.writeHead(200, headers);
+  return res.end(html);
 }
 
 // --- Encrypted course videos (videos.enc part files, AES-256-GCM) --------
@@ -1172,8 +1545,8 @@ function chatReply(rawMessage, lang) {
     ? 'Payment: Interac e-Transfer to ' + INTERAC_EMAIL + ' (autodeposit, no security question). In the transfer message, always write your order reference + your email (e.g. REMBOURSE-XXXXXX — you@example.com).'
     : 'Paiement : virement Interac à ' + INTERAC_EMAIL + ' (dépôt automatique, aucune question de sécurité). Dans le message du virement, indiquez toujours votre référence de commande + votre courriel (ex. REMBOURSE-XXXXXX — vous@exemple.com).';
   const deliveryLine = en
-    ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each eBook includes EPUB + PDF in French and English; each online course is 4 narrated video lessons in French and 4 in English (slides with burned-in subtitles, written summary per module); eBooks are separate products.'
-    : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook inclut EPUB + PDF en français et en anglais; chaque cours en ligne comprend 4 leçons vidéo narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés.';
+    ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each eBook can be read online in French and English with no download needed (EPUB + PDF files also included as optional downloads); each online course is 4 narrated video lessons in French and 4 in English (slides with burned-in subtitles, written summary per module); eBooks are separate products.'
+    : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook se lit en ligne en français et en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel); chaque cours en ligne comprend 4 leçons vidéo narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés.';
   const contactLine = en
     ? 'For anything else, write to ' + OWNER_EMAIL + '.'
     : 'Pour toute autre question, écrivez à ' + OWNER_EMAIL + '.';
@@ -1198,6 +1571,13 @@ function chatReply(rawMessage, lang) {
       ? 'I can only help with the REMBOURSÉ guides, prices, Interac payment and delivery. '
       : 'Je peux seulement aider avec les guides REMBOURSÉ, les prix, le paiement Interac et la livraison. ') + contactLine;
   }
+  // Online eBook reading (no download needed).
+  if (has('lire en ligne', 'lecture en ligne', 'read online', 'online reading',
+    'sans telecharger', 'without downloading', 'no download', 'liseuse en ligne')) {
+    return en
+      ? 'Yes — every premium eBook can be read online in French AND English, with no download needed. After your Interac payment is received and released (within 24 hours), you get a 📖 Read online link by email: open it and read the whole book in your browser, with a FR/EN toggle. EPUB + PDF files are also included as optional downloads if you want to keep them.\n' + paymentLine + '\n' + disclaimer
+      : 'Oui — chaque eBook premium se lit en ligne en français ET en anglais, sans téléchargement nécessaire. Après réception et libération de votre paiement Interac (dans les 24 h), vous recevez un lien 📖 Lire en ligne par courriel : ouvrez-le et lisez tout le livre dans votre navigateur, avec bascule FR/EN. Les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel si vous voulez les garder.\n' + paymentLine + '\n' + disclaimer;
+  }
   // Specific guide / bundle.
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
     if (has(...keywords)) {
@@ -1205,7 +1585,7 @@ function chatReply(rawMessage, lang) {
       if (BUNDLES[id]) {
         const count = BUNDLES[id].length;
         const what = id === 'bundle-ebooks'
-          ? (en ? count + ' premium eBooks (EPUB + PDF, FR + EN), value ' + formatCAD(30994) + ' CAD' : count + ' eBooks premium (EPUB + PDF, FR + EN), valeur ' + formatCAD(30994) + ' CAD')
+          ? (en ? count + ' premium eBooks (online reading FR/EN, no download needed, plus EPUB + PDF), value ' + formatCAD(30994) + ' CAD' : count + ' eBooks premium (lecture en ligne FR/EN sans téléchargement, plus EPUB + PDF), valeur ' + formatCAD(30994) + ' CAD')
           : id === 'bundle-cours'
             ? (en ? count + ' online video courses (narrated lessons FR/EN), value ' + formatCAD(50997) + ' CAD' : count + ' cours vidéo en ligne (leçons narrées FR/EN), valeur ' + formatCAD(50997) + ' CAD')
             : (en ? 'all 23 guides (FR + EN PDFs)' : 'les 23 guides (PDF FR + EN)');
@@ -1215,8 +1595,8 @@ function chatReply(rawMessage, lang) {
       }
       if (EBOOK_IDS.includes(id)) {
         return en
-          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Premium eBook delivered as EPUB + PDF in French AND English. All 6 eBooks together: bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. eBook premium livré en EPUB + PDF en français ET en anglais. Les 6 eBooks ensemble : bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Premium eBook you can read online in French AND English with no download needed (EPUB + PDF files also included as optional downloads). All 6 eBooks together: bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. eBook premium à lire en ligne en français ET en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel). Les 6 eBooks ensemble : bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       if (COURSE_IDS.includes(id)) {
         return en
@@ -1231,10 +1611,10 @@ function chatReply(rawMessage, lang) {
   // Generic eBooks / courses question.
   if (has('ebook', 'e-book', 'livre numerique', 'livres')) {
     return en
-      ? 'REMBOURSÉ premium eBooks (EPUB + PDF, French AND English, CAD taxes included):\n' + chatEbookList() +
+      ? 'REMBOURSÉ premium eBooks (online reading in French AND English, no download needed, plus EPUB + PDF files; CAD taxes included):\n' + chatEbookList() +
         '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included, value ' + formatCAD(30994) + ')\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-      : 'Les eBooks premium REMBOURSÉ (EPUB + PDF, français ET anglais, CAD taxes incluses) :\n' + chatEbookList() +
+      : 'Les eBooks premium REMBOURSÉ (lecture en ligne en français ET en anglais, sans téléchargement nécessaire, plus fichiers EPUB + PDF; CAD taxes incluses) :\n' + chatEbookList() +
         '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(30994) + ')\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
   }
@@ -1253,14 +1633,14 @@ function chatReply(rawMessage, lang) {
     return en
       ? 'Here are the REMBOURSÉ guides (23 Canada guides (French + English PDFs) in CAD taxes included):\n' + chatGuideList() +
         '\n• Bundle complet — all 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)' +
-        '\nPremium eBooks (EPUB + PDF, FR + EN):\n' + chatEbookList() +
+        '\nPremium eBooks (online reading FR/EN, no download needed, plus EPUB + PDF):\n' + chatEbookList() +
         '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included)' +
         '\nOnline courses (video lessons only, FR/EN):\n' + chatCourseList() +
         '\n• Bundle cours — all 3 courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included)\n' +
         paymentLine + '\n' + deliveryLine
       : 'Voici les guides REMBOURSÉ (23 guides Canada en français et en anglais, CAD taxes incluses) :\n' + chatGuideList() +
         '\n• Bundle complet — les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)' +
-        '\neBooks premium (EPUB + PDF, FR + EN) :\n' + chatEbookList() +
+        '\neBooks premium (lecture en ligne FR/EN sans téléchargement, plus EPUB + PDF) :\n' + chatEbookList() +
         '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses)' +
         '\nCours en ligne (leçons vidéo seulement, FR/EN) :\n' + chatCourseList() +
         '\n• Bundle cours — les 3 cours — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses)\n' +
@@ -1279,8 +1659,8 @@ function chatReply(rawMessage, lang) {
   // Format / language.
   if (has('pdf', 'epub', 'format', 'langue', 'language', 'anglais', 'english', 'francais', 'french')) {
     return en
-      ? 'Guides are PDF files in French AND English (both included). Premium eBooks are EPUB + PDF in French AND English. Online courses are video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles), accessed by signed link; eBooks are separate products. Delivery is by email within 24 hours after payment is received (no automatic delivery).'
-      : 'Les guides sont des fichiers PDF en français ET en anglais (les deux inclus). Les eBooks premium sont en EPUB + PDF en français ET en anglais. Les cours en ligne sont des leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés), accessibles par lien signé; les eBooks sont des produits séparés. Livraison par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
+      ? 'Guides are PDF files in French AND English (both included). Premium eBooks can be read online in French AND English with no download needed (after payment is released, you get a 📖 Read online link by email), and EPUB + PDF files are also included as optional downloads. Online courses are video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles), accessed by signed link; eBooks are separate products. Delivery is by email within 24 hours after payment is received (no automatic delivery).'
+      : 'Les guides sont des fichiers PDF en français ET en anglais (les deux inclus). Les eBooks premium se lisent en ligne en français ET en anglais, sans téléchargement nécessaire (après libération du paiement, vous recevez un lien 📖 Lire en ligne par courriel), et les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel. Les cours en ligne sont des leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés), accessibles par lien signé; les eBooks sont des produits séparés. Livraison par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
   }
   // How to order.
   if (has('commander', 'acheter', 'order', 'buy', 'comment ca marche', 'how it works', 'how do i')) {
@@ -1434,6 +1814,11 @@ const server = http.createServer((req, res) => {
     if (rateLimited(req, res, 'download', 120, 15 * 60 * 1000)) return;
     return handleDownload(req, res, url);
   }
+  if (pathname === '/lire') {
+    if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
+    if (rateLimited(req, res, 'lire', 60, 15 * 60 * 1000)) return;
+    return handleEbookReader(req, res, url);
+  }
   if (pathname === '/cours') {
     if (req.method !== 'GET') return sendJson(res, 405, { ok: false, error: 'Méthode non permise.' });
     if (rateLimited(req, res, 'cours', 60, 15 * 60 * 1000)) return;
@@ -1465,4 +1850,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, PRODUCT_FILES, BUNDLES, GUIDE_IDS, EBOOK_IDS, COURSE_IDS, COURSES, courseVideoFile, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured, videosConfigured };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, PRODUCT_FILES, BUNDLES, GUIDE_IDS, EBOOK_IDS, COURSE_IDS, COURSES, courseVideoFile, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, signToken, verifyToken, releaseConfigured, videosConfigured, renderEpubHtml, sanitizeEpubChapter };
