@@ -202,10 +202,11 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - La page de lecture déchiffre l'EPUB depuis le même `guides.enc` en mémoire, le dézippe avec un parseur minimal intégré (stored + deflate via `zlib.inflateRawSync`, zéro dépendance), suit l'ordre du spine OPF et assainit les chapitres XHTML (scripts/styles/liens/images/formulaires et tous les attributs retirés; titres, paragraphes, listes et tableaux préservés). Table des matières, bascule FR/EN, boutons de téléchargement PDF/EPUB optionnels sous le texte. Cache mémoire seulement (12 rendus max), aucun stockage, CSP stricte sans script.
 - Accès strict : `payload.i` doit nommer cet eBook précis — token de libération non payé, token falsifié, autre eBook ou token de cours seul → 403. Validité inchangée (14 jours, 365 jours si un cours est dans la commande). **Aucun changement d'archive ni de secret** : déployer seulement `server.js` + `public/index.html` + `public/app.js` (+ ce README).
 
-## Paiement Gumroad (optionnel, Interac toujours disponible)
-- Boutons « Payer sur Gumroad » dans le résultat de commande, seulement si configuré dans Railway (aucun changement de code) :
-  - `GUMROAD_URL=https://<boutique>.gumroad.com` (lien boutique/générique), et/ou
-  - `GUMROAD_PRODUCT_LINKS={"<product-id>":"https://<boutique>.gumroad.com/l/xxx"}` (un lien par produit; prioritaire, un bouton par produit commandé).
-- Seuls les liens `https://*.gumroad.com` sont acceptés. Le client garde sa référence et utilise le même courriel sur Gumroad.
-- Livraison inchangée : King confirme le paiement (Interac OU Gumroad) puis clique Release docs dans l'email de commande. `GET /health` → `gumroad_configured`.
-- ⚠️ Sans ces variables, aucun bouton Gumroad ne s'affiche (Interac seulement). Il faut d'abord créer les produits sur Gumroad (compte + moyen de versement) pour obtenir les liens.
+## Paiement Stripe (optionnel, Interac toujours disponible)
+- Bouton « Payer par carte (Stripe) » dans le résultat de commande, seulement si configuré dans Railway (aucun changement de code) :
+  - `STRIPE_SECRET_KEY=sk_live_...` (clé secrète Stripe, environnement seulement — jamais dans le code ni le repo).
+  - `STRIPE_BUSINESS_NAME=REMBOURSÉ` (optionnel; défaut REMBOURSÉ).
+- Le nom d'entreprise de CE site (REMBOURSÉ) est envoyé à chaque session Stripe Checkout (`branding_settings[display_name]` + suffixe de relevé) : le client voit REMBOURSÉ, pas le nom personnel de King. Chaque site a son propre nom.
+- Interac reste toujours affiché en premier et disponible. Le client garde sa référence et utilise le même courriel sur Stripe.
+- Livraison inchangée : King confirme le paiement (Interac OU Stripe) puis clique Release docs dans l'email de commande. `GET /health` → `stripe_configured`, `stripe_business_name`.
+- ⚠️ Sans `STRIPE_SECRET_KEY`, aucun bouton Stripe ne s'affiche (Interac seulement). Les paiements live exigent le compte Stripe vérifié (identité) par King.
