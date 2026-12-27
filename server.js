@@ -1727,7 +1727,7 @@ function handleCoursePage(req, res, url) {
     '<h2>' + escapeHtml(lang === 'en' ? m.titleEn : m.titleFr) + '</h2>' +
     '<video controls preload="metadata" style="width:100%;max-width:860px;background:#000;border-radius:10px" src="/video?token=' +
     encodeURIComponent(token) + '&c=' + encodeURIComponent(courseId) + '&m=' + encodeURIComponent(m.id) +
-    '&lang=' + lang + '"></video>' +
+    '&lang=' + lang + '"></video><p><a href="/video?token=' + encodeURIComponent(token) + '&c=' + encodeURIComponent(courseId) + '&m=' + encodeURIComponent(m.id) + '&lang=' + lang + '&download=1" download>⬇ Télécharger MP4 (tous lecteurs) / Download MP4 (any player)</a></p>' +
     '<p><strong>' + (lang === 'en' ? 'Written summary / checklist:' : 'Résumé écrit / liste de contrôle :') + '</strong></p><ul>' +
     (lang === 'en' ? m.pointsEn : m.pointsFr).map((pt) => '<li>☐ ' + escapeHtml(pt) + '</li>').join('') + '</ul>').join('');
   const langs = courseLangs(courseId);
@@ -1768,6 +1768,7 @@ async function handleVideo(req, res, url) {
       '<h1>Vidéo indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
   }
   const total = plain.length;
+  const disposition = url.searchParams.get('download') === '1' ? { 'Content-Disposition': 'attachment; filename="' + courseId + '-' + moduleId + '-' + lang + '.mp4"' } : {};
   const range = String(req.headers.range || '');
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
   if (m && (m[1] !== '' || m[2] !== '')) {
@@ -1788,13 +1789,13 @@ async function handleVideo(req, res, url) {
     res.writeHead(206, {
       ...securityHeaders(), 'Content-Type': 'video/mp4', 'Content-Length': chunk.length,
       'Content-Range': 'bytes ' + start + '-' + end + '/' + total,
-      'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
+      'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', ...disposition,
     });
     return res.end(req.method === 'HEAD' ? undefined : chunk);
   }
   res.writeHead(200, {
     ...securityHeaders(), 'Content-Type': 'video/mp4', 'Content-Length': total,
-    'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
+    'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', ...disposition,
   });
   return res.end(req.method === 'HEAD' ? undefined : plain);
 }
