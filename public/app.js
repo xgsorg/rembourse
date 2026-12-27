@@ -29,17 +29,28 @@ const PRODUCTS = {
   'guide-succession-testament': { name: 'Guide — Succession et testament', nameEn: 'Guide — Estates and Wills', price: 77.99 },
   'guide-budget-dettes': { name: 'Guide — Budget et dettes', nameEn: 'Guide — Budget and Debt', price: 51.99 },
   'bundle-complet': { name: 'Bundle complet — Les 23 guides (FR + EN)', nameEn: 'Complete Bundle — All 23 Guides (FR + EN)', price: 599.99 },
-  'ebook-argent-quebec': { name: "eBook — L'Argent au Québec : budget, dettes, épargne", nameEn: 'eBook — Money in Quebec: Budget, Debt and Saving', price: 39.99 },
-  'ebook-impots-complet': { name: 'eBook — Impôts Québec + fédéral : le livre complet', nameEn: 'eBook — Quebec + Federal Taxes: The Complete Book', price: 49.99 },
-  'ebook-travailleur-autonome': { name: 'eBook — Devenir travailleur autonome au Québec', nameEn: 'eBook — Becoming Self-Employed in Quebec', price: 49.99 },
-  'ebook-immobilier': { name: 'eBook — Immobilier : locatif, flip et impôts', nameEn: 'eBook — Real Estate: Rentals, Flipping and Taxes', price: 59.99 },
-  'ebook-investir': { name: 'eBook — Investir : REER, CELI, bourse et crypto', nameEn: 'eBook — Investing: RRSP, TFSA, Stocks and Crypto', price: 49.99 },
-  'ebook-entreprise': { name: 'eBook — Entreprise : incorporation, comptabilité et taxes', nameEn: 'eBook — Business: Incorporation, Accounting and Taxes', price: 59.99 },
-  'bundle-ebooks': { name: 'Bundle eBooks — Les 6 eBooks premium (EPUB + PDF, FR + EN)', nameEn: 'eBook Bundle — All 6 Premium eBooks (EPUB + PDF, FR + EN)', price: 199.99 },
-  'cours-argent': { name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", nameEn: 'Online Course — Money in Quebec (4 Videos FR/EN)', price: 149.99 },
-  'cours-impots': { name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', nameEn: 'Online Course — Quebec + Federal Taxes (4 Videos FR/EN)', price: 179.99 },
-  'cours-business': { name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', nameEn: 'Online Course — Business & Self-Employment (4 Videos FR/EN)', price: 179.99 },
-  'bundle-cours': { name: 'Bundle cours — Les 3 cours vidéo (FR/EN)', nameEn: 'Course Bundle — All 3 Video Courses (FR/EN)', price: 399.99 },
+  'ebook-argent-quebec': { name: "eBook — L'Argent au Québec : budget, dettes, épargne", nameEn: 'eBook — Money in Quebec: Budget, Debt and Saving', price: 79.99 },
+  'ebook-impots-complet': { name: 'eBook — Impôts Québec + fédéral : le livre complet', nameEn: 'eBook — Quebec + Federal Taxes: The Complete Book', price: 89.99 },
+  'ebook-travailleur-autonome': { name: 'eBook — Devenir travailleur autonome au Québec', nameEn: 'eBook — Becoming Self-Employed in Quebec', price: 89.99 },
+  'ebook-immobilier': { name: 'eBook — Immobilier : locatif, flip et impôts', nameEn: 'eBook — Real Estate: Rentals, Flipping and Taxes', price: 99.99 },
+  'ebook-investir': { name: 'eBook — Investir : REER, CELI, bourse et crypto', nameEn: 'eBook — Investing: RRSP, TFSA, Stocks and Crypto', price: 89.99 },
+  'ebook-entreprise': { name: 'eBook — Entreprise : incorporation, comptabilité et taxes', nameEn: 'eBook — Business: Incorporation, Accounting and Taxes', price: 99.99 },
+  'ebook-retraite-avancee': { name: 'eBook — Retraite avancée : RRQ, PSV, FERR et décaissement optimal', nameEn: 'eBook — Advanced Retirement: QPP, OAS, RRIF and Optimal Drawdown', price: 89.99 },
+  'ebook-succession-avancee': { name: 'eBook — Succession avancée : testament, liquidateur, fiducie et impôts au décès', nameEn: 'eBook — Advanced Estates: Wills, Liquidators, Trusts and Tax at Death', price: 99.99 },
+  'ebook-flip-avance': { name: 'eBook — Flip immobilier avancé : acheter, rénover, revendre avec profit', nameEn: 'eBook — Advanced Real Estate Flipping: Buy, Renovate, Resell at a Profit', price: 99.99 },
+  'ebook-crypto-avance': { name: 'eBook — Crypto avancée : investir, sécuriser et déclarer ses gains', nameEn: 'eBook — Advanced Crypto: Investing, Security and Reporting Your Gains', price: 89.99 },
+  'bundle-ebooks': { name: 'Bundle eBooks — Les 10 eBooks premium CAD (EPUB + PDF, FR + EN)', nameEn: 'eBook Bundle — All 10 CAD Premium eBooks (EPUB + PDF, FR + EN)', price: 499.99 },
+  'ebook-usa-taxes': { name: 'eBook — USA Taxes: Filing, Deductions and Credits (English only, USD)', nameEn: 'eBook — USA Taxes: Filing, Deductions and Credits (English only, USD)', price: 79.99, currency: 'USD' },
+  'ebook-usa-business': { name: 'eBook — USA Business: LLC, 1099, Bookkeeping and Taxes (English only, USD)', nameEn: 'eBook — USA Business: LLC, 1099, Bookkeeping and Taxes (English only, USD)', price: 89.99, currency: 'USD' },
+  'bundle-ebooks-usa': { name: 'Bundle eBooks USA — Les 2 eBooks USA (EPUB + PDF, English only, USD)', nameEn: 'USA eBook Bundle — Both USA eBooks (EPUB + PDF, English only, USD)', price: 149.99, currency: 'USD' },
+  'cours-argent': { name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", nameEn: 'Online Course — Money in Quebec (4 Videos FR/EN)', price: 299.99 },
+  'cours-impots': { name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', nameEn: 'Online Course — Quebec + Federal Taxes (4 Videos FR/EN)', price: 299.99 },
+  'cours-business': { name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', nameEn: 'Online Course — Business & Self-Employment (4 Videos FR/EN)', price: 299.99 },
+  'cours-retraite': { name: 'Cours en ligne — Retraite avancée (8 vidéos FR/EN, 30 min et plus par module)', nameEn: 'Online Course — Advanced Retirement (8 Videos FR/EN, 30+ min per module)', price: 449.99 },
+  'cours-immobilier': { name: 'Cours en ligne — Immobilier et flip avancé (8 vidéos FR/EN, 30 min et plus par module)', nameEn: 'Online Course — Real Estate and Advanced Flipping (8 Videos FR/EN, 30+ min per module)', price: 499.99 },
+  'cours-crypto': { name: 'Cours en ligne — Crypto avancée (8 vidéos FR/EN, 30 min et plus par module)', nameEn: 'Online Course — Advanced Crypto (8 Videos FR/EN, 30+ min per module)', price: 449.99 },
+  'bundle-cours': { name: 'Bundle cours — Les 6 cours vidéo CAD (FR/EN)', nameEn: 'Course Bundle — All 6 CAD Video Courses (FR/EN)', price: 1499.99 },
+  'cours-usa-taxes': { name: 'Cours en ligne — USA Taxes (8 vidéos, English only, 30+ min per module, USD)', nameEn: 'Online Course — USA Taxes (8 Videos, English only, 30+ min per module, USD)', price: 399.99, currency: 'USD' },
 };
 
 /* English translations for every [data-i18n] / [data-i18n-html] element.
@@ -50,27 +61,34 @@ const I18N_EN = {
   navEbooks: 'eBooks',
   navCours: 'Courses',
   ebooksTitle: 'Our premium eBooks',
-  ebooksSub: 'Complete books, longer and deeper than the guides: 12 chapters, fictional examples and checklists.',
-  ebooksLangNote: '📖 Every eBook can be read online in French AND English, with no download needed — EPUB + PDF files also included as optional downloads (CAD, taxes included).',
-  bundleEbooksTag: 'Best value — save $109.95',
-  bundleEbooksTitle: 'eBook bundle — all 6 premium eBooks (EPUB + PDF, FR + EN)',
-  bundleEbooksDesc: 'All 6 eBooks: money in Quebec, complete taxes, self-employment, real estate, investing and business. Each readable online in French and English with no download needed, plus optional EPUB + PDF files. Total value of $309.94 if bought separately.',
-  bundleEbooksLi1: 'All 6 complete books to read online (FR/EN, no download needed) + 24 optional EPUB/PDF files',
+  ebooksSub: 'Complete premium books of 12,000+ words and 60+ PDF pages per language, 15+ chapters, fictional examples and checklists: over an hour of reading each.',
+  ebooksLangNote: '📖 Every CAD eBook can be read online in French AND English, and every USA eBook in English only, with no download needed — EPUB + PDF files also included as optional downloads (CAD taxes included; USA eBooks in USD). One currency per order.',
+  usdOnly: 'USD, English only',
+  bundleEbooksTag: 'Best value — save $429.91',
+  bundleEbooksTitle: 'eBook bundle — all 10 CAD premium eBooks (EPUB + PDF, FR + EN)',
+  bundleEbooksDesc: 'All 10 CAD eBooks: money in Quebec, complete taxes, self-employment, real estate, investing, business, advanced retirement, advanced estates, advanced flipping and advanced crypto. Each readable online in French and English with no download needed, plus optional EPUB + PDF files. Total value of $929.90 if bought separately.',
+  bundleEbooksLi1: 'All 10 complete books to read online (FR/EN, no download needed) + 40 optional EPUB/PDF files',
+  bundleEbooksUsaTag: 'USA bundle — save $19.99 USD',
+  bundleEbooksUsaTitle: 'USA eBook bundle — both USA eBooks (EPUB + PDF, English only, USD)',
+  bundleEbooksUsaDesc: 'Both USA eBooks in English only: USA Taxes and USA Business. Each readable online in English with no download needed, plus optional EPUB + PDF files. Total value of $169.98 USD if bought separately. One currency per order (CAD or USD).',
+  bundleEbooksUsaLi1: 'Both complete USA books to read online (English only, no download needed) + 4 optional EPUB/PDF files',
+  bundleEbooksUsaLi2: 'USA federal taxes, credits, LLC, 1099, bookkeeping and business taxes',
+  bundleEbooksUsaLi3: 'One payment in USD, one email delivery',
   bundleEbooksLi2: 'Money, taxes, business, real estate and investing',
   bundleEbooksLi3: 'One payment, one email delivery',
   coursTitle: 'Our online courses',
-  coursSub: 'Every course is 4 narrated video lessons in French and 4 in English, with slides, burned-in subtitles and a written summary per module. eBooks are separate products.',
-  coursLangNote: 'Access by signed link for 365 days after your order is released (CAD, taxes included).',
-  bundleCoursTag: 'Best value — save $109.98',
-  bundleCoursTitle: 'Course bundle — all 3 video courses (FR/EN)',
-  bundleCoursDesc: 'All 3 complete video courses: Money in Quebec, Quebec + Federal Taxes and Business & Self-Employment. 24 narrated video lessons (12 FR + 12 EN) with written summaries. Total value of $509.97 if bought separately.',
+  coursSub: 'CAD courses are 4 or 8 narrated video lessons in French and as many in English, at 30+ minutes per module; the USA Taxes course is 8 lessons in English only at 30+ minutes per module. Slides, burned-in subtitles and a written summary per module. eBooks are separate products.',
+  coursLangNote: 'Access by signed link for 365 days after your order is released (CAD taxes included; USA Taxes course in USD). One currency per order.',
+  bundleCoursTag: 'Best value — save $799.95',
+  bundleCoursTitle: 'Course bundle — all 6 CAD video courses (FR/EN)',
+  bundleCoursDesc: 'All 6 complete CAD video courses: Money in Quebec, Quebec + Federal Taxes, Business & Self-Employment, Advanced Retirement, Real Estate and Advanced Flipping, and Advanced Crypto. 72 narrated video lessons (36 FR + 36 EN) with written summaries, 30+ minutes per module. Total value of $2,299.94 if bought separately.',
   bundleCoursLi1: 'Written summary and checklist per module',
-  bundleCoursLi2: '24 narrated video lessons with slides and subtitles',
+  bundleCoursLi2: '72 narrated video lessons with slides and subtitles',
   bundleCoursLi3: 'Access by signed link for 365 days',
   faq8q: 'What format are the eBooks in?',
-  faq8a: 'Every premium eBook can be read online in French AND English, with no download needed: after your Interac e-Transfer is received (within 24 hours), you get a 📖 Read online link by email to read the whole book in your browser, with a FR/EN toggle. EPUB (e-reader, tablet, phone) and PDF files, in French and English, are also included as optional downloads.',
+  faq8a: 'Every CAD premium eBook can be read online in French AND English, and every USA eBook in English only, with no download needed: after your payment is received and released (within 24 hours), you get a 📖 Read online link by email to read the whole book in your browser (FR/EN toggle for CAD eBooks). EPUB (e-reader, tablet, phone) and PDF files are also included as optional downloads.',
   faq9q: 'How does access to the video courses work?',
-  faq9a: 'Every course is 4 narrated video lessons in French plus 4 in English, with slides, burned-in subtitles and a written summary per module. After payment is received, you get a signed access link by email, valid for 365 days, to watch the videos. eBooks are separate products.',
+  faq9a: 'All CAD courses are 4 or 8 narrated video lessons in French plus as many in English, at 30+ minutes per module; the USA Taxes course is 8 lessons in English only at 30+ minutes per module. Slides, burned-in subtitles and a written summary per module. After payment is received, you get a signed access link by email, valid for 365 days, to watch the videos. eBooks are separate products.',
   navHow: 'How it works',
   navOrder: 'Order',
   heroEyebrow: 'REMBOURSÉ · Digital tax guides · Quebec & federal',
@@ -130,8 +148,7 @@ const I18N_EN = {
     'no security question to create. In the transfer message, you must include your order reference ' +
     '(e.g. REMBOURSE-XXXXXX) and your email, so we can match your payment to your order.',
   faq3q: 'Do prices include taxes?',
-  faq3a: 'Yes. All prices shown are in Canadian dollars, taxes included. Your cart total is the ' +
-    'exact amount to send by Interac e-Transfer.',
+  faq3a: 'CAD prices include taxes. USA products are priced in USD, English only. Each order uses one currency (CAD or USD), and your cart total is the exact amount to pay.',
   faq4q: 'What happens after I order?',
   faq4a: 'You receive an order reference. If your order is sent automatically, all that is left is ' +
     'to pay; otherwise, a button lets you email us your order (pre-filled message). Then send your ' +
@@ -159,8 +176,8 @@ const I18N_EN = {
   closeAria: 'Close',
   promoTitle: '📣 Complete bundle — all 23 guides (FR + EN)',
   promoText: 'All <strong>23 guides</strong> in French and English for <strong>$599.99</strong> CAD, taxes included — ' +
-    'instead of $1,452.77. Also: <strong>6 premium eBooks</strong> (EPUB + PDF, FR + EN) bundled at <strong>$199.99</strong> ' +
-    '<strong>3 online video courses</strong> (FR/EN) bundled at <strong>$399.99</strong>, taxes included.',
+    'instead of $1,452.77. Also: <strong>10 CAD premium eBooks</strong> (EPUB + PDF, FR + EN) bundled at <strong>$499.99</strong>, ' +
+    '<strong>2 USA eBooks</strong> (English only) bundled at <strong>$149.99 USD</strong> and <strong>6 CAD online video courses</strong> (FR/EN) bundled at <strong>$1,499.99</strong>, CAD taxes included.',
   promoPoint1: '✓ Pay by Interac e-Transfer',
   promoPoint2: '✓ Delivered by email within 24 hours after payment is received',
   promoPoint3: '✓ Taxes included, no hidden fees',
@@ -446,17 +463,67 @@ const CARDS_EN = {
   'cours-argent': {
     tag: 'Online course — video lessons', title: 'Money in Quebec', subtitle: '4 narrated video lessons FR + 4 EN',
     desc: 'The complete course: budget, debt, credit, emergency fund, TFSA/RRSP and a 90-day plan, in narrated video with slides and subtitles.',
-    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
   },
   'cours-impots': {
     tag: 'Online course — video lessons', title: 'Quebec + Federal Taxes', subtitle: '4 narrated video lessons FR + 4 EN',
     desc: 'Both returns explained on video: slips, deductions, credits, benefits, filing and planning.',
-    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
   },
   'cours-business': {
     tag: 'Online course — video lessons', title: 'Business & Self-Employment', subtitle: '4 narrated video lessons FR + 4 EN',
     desc: 'Start and run your activity: status, registration, pricing, bookkeeping, GST/QST, income tax, payroll and incorporation.',
-    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+    contents: ['Written summary and checklist per module', '4 video modules in French + 4 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'ebook-retraite-avancee': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Advanced Retirement', subtitle: 'QPP, OAS, RRIF and optimal drawdown',
+    desc: 'Time your pensions, melt down your RRSP during low-income years, use the TFSA strategically and coordinate as a couple.',
+    contents: ['QPP and OAS timing, GIS and clawback managed', 'Controlled RRSP meltdown and RRIF planning', 'Drawdown order and pension income splitting', 'Health, tax at death and annual plan', '📖 Online reading FR/EN included, no download needed + optional EPUB + PDF'],
+  },
+  'ebook-succession-avancee': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Advanced Estates', subtitle: 'Wills, liquidators, trusts and tax at death',
+    desc: 'Notarial wills, protection mandates, liquidators, spousal rollover, trusts and planned giving in Quebec.',
+    contents: ['Common-law spouses protected by will, not by law alone', 'Inventory, clearances and distribution without personal risk', 'Deemed disposition and final tax financed in advance', 'Trusts for minors and vulnerable heirs', '📖 Online reading FR/EN included, no download needed + optional EPUB + PDF'],
+  },
+  'ebook-flip-avance': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Advanced Real Estate Flipping', subtitle: 'Buy, renovate, resell at a profit',
+    desc: 'Find motivated sellers, calculate your maximum price, manage contractors and financing, and sell with flip taxation understood.',
+    contents: ['After-repair value and backwards price calculation', 'Line-by-line renovation budget with contingency', 'Business income, 365-day anti-flipping rule, GST/QST', 'Selling, presentation and negotiation', '📖 Online reading FR/EN included, no download needed + optional EPUB + PDF'],
+  },
+  'ebook-crypto-avance': {
+    tag: 'Premium eBook — EPUB + PDF', title: 'Advanced Crypto', subtitle: 'Investing, security and reporting your gains',
+    desc: 'Tokens, Canadian exchanges, hardware wallets, position sizing, staking, scams and Canadian crypto taxation.',
+    contents: ['Recovery phrase security and hardware wallets', 'Position sizing, periodic purchases and rebalancing', 'Every sale or swap is a taxable disposition', 'Average cost, rewards and complete records', '📖 Online reading FR/EN included, no download needed + optional EPUB + PDF'],
+  },
+  'ebook-usa-taxes': {
+    tag: 'Premium eBook USA — EPUB + PDF, English only', title: 'USA Taxes', subtitle: 'Filing, deductions and credits',
+    desc: 'Filing status, W-2 withholding, 1099 income, deductions, credits, capital gains, retirement accounts and IRS notices.',
+    contents: ['Credits that pay: children, education, energy, earned income', 'Self-employment tax and quarterly estimates', '401(k), IRA, Roth and health savings accounts', 'State taxes, audits and November tax planning', '📖 Online reading in English included, no download needed + optional EPUB + PDF'],
+  },
+  'ebook-usa-business': {
+    tag: 'Premium eBook USA — EPUB + PDF, English only', title: 'USA Business', subtitle: 'LLC, 1099, bookkeeping and taxes',
+    desc: 'Entity choice, registration, banking, bookkeeping, pricing, contractors, sales tax, payroll and exit.',
+    contents: ['Sole proprietor, LLC, S corporation or C corporation', 'Contractor classification and 1099-NEC reporting', 'Sales tax nexus and trust-fund discipline', 'Cash flow, financing and building transferable value', '📖 Online reading in English included, no download needed + optional EPUB + PDF'],
+  },
+  'cours-retraite': {
+    tag: 'Online course — video lessons', title: 'Advanced Retirement', subtitle: '8 narrated video lessons FR + 8 EN, 30+ min per module',
+    desc: 'Pension timing, RRSP meltdown, strategic TFSA, drawdown order, couple strategies and tax at death, in narrated video.',
+    contents: ['Written summary and checklist per module', '8 video modules in French + 8 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'cours-immobilier': {
+    tag: 'Online course — video lessons', title: 'Real Estate and Advanced Flipping', subtitle: '8 narrated video lessons FR + 8 EN, 30+ min per module',
+    desc: 'Find and analyze flips, renovate and finance, sell and report, with GST/QST and structure, in narrated video.',
+    contents: ['Written summary and checklist per module', '8 video modules in French + 8 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'cours-crypto': {
+    tag: 'Online course — video lessons', title: 'Advanced Crypto', subtitle: '8 narrated video lessons FR + 8 EN, 30+ min per module',
+    desc: 'Tokens, exchanges and wallets, disciplined investing, crypto taxation, scams and your one-page plan, in narrated video.',
+    contents: ['Written summary and checklist per module', '8 video modules in French + 8 in English, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
+  },
+  'cours-usa-taxes': {
+    tag: 'Online course USA — video lessons, English only', title: 'USA Taxes', subtitle: '8 narrated video lessons in English, 30+ min per module',
+    desc: 'Federal system, filing status, withholding, self-employment, credits, investments, retirement accounts, state taxes and IRS notices.',
+    contents: ['Written summary and checklist per module', '8 video modules in English only, 30+ minutes each', 'Slides and burned-in subtitles, narrated lessons', 'Signed-link access for 365 days after release'],
   },
 };
 
@@ -497,8 +564,8 @@ const STR = {
     autoDepositValue: 'oui — aucune question de sécurité',
     transferMsgLabel: 'Message du virement (obligatoire) : ',
     deliveryLabel: 'Livraison : ',
-    deliveryText: 'Vos documents vous seront envoyés par courriel sous 24 h après réception du paiement : 📖 lien de lecture en ligne pour vos eBooks (FR/EN, sans téléchargement), fichiers EPUB/PDF optionnels, guides et accès aux cours vidéo. Vérifiez aussi vos courriels indésirables.',
-    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les eBooks (📖 lecture en ligne FR/EN, sans téléchargement), les cours vidéo, les prix, le paiement Interac ou la livraison. (Ne transmettez jamais votre NAS ici.)',
+    deliveryText: 'Vos documents vous seront envoyés par courriel sous 24 h après réception du paiement : 📖 lien de lecture en ligne pour vos eBooks (CAD FR/EN, USA anglais seulement, sans téléchargement), fichiers EPUB/PDF optionnels, guides et accès aux cours vidéo. Vérifiez aussi vos courriels indésirables.',
+    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les eBooks (📖 lecture en ligne CAD FR/EN et USA anglais seulement, sans téléchargement), les cours vidéo, les prix CAD/USD, le paiement Interac ou la livraison. (Ne transmettez jamais votre NAS ici.)',
     chatError: 'Désolé, je n’ai pas pu répondre. Écrivez-nous à ligne15000@outlook.com et nous vous répondrons par courriel.',
   },
   en: {
@@ -536,8 +603,8 @@ const STR = {
     autoDepositValue: 'yes — no security question needed',
     transferMsgLabel: 'Transfer message (required): ',
     deliveryLabel: 'Delivery: ',
-    deliveryText: 'Your documents will be emailed within 24 hours after your payment is received: 📖 online-reading link for your eBooks (FR/EN, no download needed), optional EPUB/PDF files, guides and video course access. Check your junk mail folder too.',
-    chatGreeting: 'Hello! Ask me about the guides, eBooks, video courses, prices, Interac payment or delivery. Guides include FR + EN PDFs; eBooks can be read online FR/EN with no download needed (EPUB + PDF also included). (Never share your SIN here.)',
+    deliveryText: 'Your documents will be emailed within 24 hours after your payment is received: 📖 online-reading link for your eBooks (CAD FR/EN, USA English only, no download needed), optional EPUB/PDF files, guides and video course access. Check your junk mail folder too.',
+    chatGreeting: 'Hello! Ask me about the guides, eBooks, video courses, CAD/USD prices, Interac payment or delivery. Guides include FR + EN PDFs; CAD eBooks can be read online FR/EN and USA eBooks in English only, with no download needed (EPUB + PDF also included). (Never share your SIN here.)',
     chatError: 'Sorry, I could not reply. Write to us at ligne15000@outlook.com and we will answer by email.',
   },
 };
@@ -733,8 +800,8 @@ document.querySelectorAll('.add-to-cart').forEach((btn) => {
     if (!PRODUCTS[id]) return;
     if (cart.size && curOf(id) !== cartCurrency()) {
       alert(lang === 'en'
-        ? 'Orders are in CAD only.'
-        : 'Commandes en CAD seulement.');
+        ? 'One currency per order (CAD or USD): remove the products in the other currency first.'
+        : 'Une seule devise par commande (CAD ou USD) : retirez d’abord les produits dans l’autre devise.');
       return;
     }
     cart.set(id, Math.min(5, (cart.get(id) || 0) + 1));
