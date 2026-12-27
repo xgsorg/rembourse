@@ -165,25 +165,41 @@ const PRODUCTS = {
     name: 'Bundle complet — Les 23 guides (FR + EN)',
     priceCents: 59999,
   },
-  'ebook-argent-quebec': { id: 'ebook-argent-quebec', name: "eBook — L'Argent au Québec : budget, dettes, épargne", priceCents: 3999 },
-  'ebook-impots-complet': { id: 'ebook-impots-complet', name: 'eBook — Impôts Québec + fédéral : le livre complet', priceCents: 4999 },
-  'ebook-travailleur-autonome': { id: 'ebook-travailleur-autonome', name: 'eBook — Devenir travailleur autonome au Québec', priceCents: 4999 },
-  'ebook-immobilier': { id: 'ebook-immobilier', name: 'eBook — Immobilier : locatif, flip et impôts', priceCents: 5999 },
-  'ebook-investir': { id: 'ebook-investir', name: 'eBook — Investir : REER, CELI, bourse et crypto', priceCents: 4999 },
-  'ebook-entreprise': { id: 'ebook-entreprise', name: 'eBook — Entreprise : incorporation, comptabilité et taxes', priceCents: 5999 },
+  'ebook-argent-quebec': { id: 'ebook-argent-quebec', name: "eBook — L'Argent au Québec : budget, dettes, épargne", priceCents: 7999 },
+  'ebook-impots-complet': { id: 'ebook-impots-complet', name: 'eBook — Impôts Québec + fédéral : le livre complet', priceCents: 8999 },
+  'ebook-travailleur-autonome': { id: 'ebook-travailleur-autonome', name: 'eBook — Devenir travailleur autonome au Québec', priceCents: 8999 },
+  'ebook-immobilier': { id: 'ebook-immobilier', name: 'eBook — Immobilier : locatif, flip et impôts', priceCents: 9999 },
+  'ebook-investir': { id: 'ebook-investir', name: 'eBook — Investir : REER, CELI, bourse et crypto', priceCents: 8999 },
+  'ebook-entreprise': { id: 'ebook-entreprise', name: 'eBook — Entreprise : incorporation, comptabilité et taxes', priceCents: 9999 },
+  'ebook-retraite-avancee': { id: 'ebook-retraite-avancee', name: 'eBook — Retraite avancée : RRQ, PSV, FERR et décaissement optimal', priceCents: 8999 },
+  'ebook-succession-avancee': { id: 'ebook-succession-avancee', name: 'eBook — Succession avancée : testament, liquidateur, fiducie et impôts au décès', priceCents: 9999 },
+  'ebook-flip-avance': { id: 'ebook-flip-avance', name: 'eBook — Flip immobilier avancé : acheter, rénover, revendre avec profit', priceCents: 9999 },
+  'ebook-crypto-avance': { id: 'ebook-crypto-avance', name: 'eBook — Crypto avancée : investir, sécuriser et déclarer ses gains', priceCents: 8999 },
   'bundle-ebooks': {
     id: 'bundle-ebooks',
-    name: 'Bundle eBooks — Les 6 eBooks premium (EPUB + PDF, FR + EN)',
-    priceCents: 19999,
+    name: 'Bundle eBooks — Les 10 eBooks premium CAD (EPUB + PDF, FR + EN)',
+    priceCents: 49999,
   },
-  'cours-argent': { id: 'cours-argent', name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", priceCents: 14999 },
-  'cours-impots': { id: 'cours-impots', name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', priceCents: 17999 },
-  'cours-business': { id: 'cours-business', name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', priceCents: 17999 },
+  'ebook-usa-taxes': { id: 'ebook-usa-taxes', name: 'eBook — USA Taxes: Filing, Deductions and Credits (English only, USD)', priceCents: 7999, currency: 'USD' },
+  'ebook-usa-business': { id: 'ebook-usa-business', name: 'eBook — USA Business: LLC, 1099, Bookkeeping and Taxes (English only, USD)', priceCents: 8999, currency: 'USD' },
+  'bundle-ebooks-usa': {
+    id: 'bundle-ebooks-usa',
+    name: 'Bundle eBooks USA — Les 2 eBooks USA (EPUB + PDF, English only, USD)',
+    priceCents: 14999,
+    currency: 'USD',
+  },
+  'cours-argent': { id: 'cours-argent', name: "Cours en ligne — L'Argent au Québec (4 vidéos FR/EN)", priceCents: 29999 },
+  'cours-impots': { id: 'cours-impots', name: 'Cours en ligne — Impôts Québec + fédéral (4 vidéos FR/EN)', priceCents: 29999 },
+  'cours-business': { id: 'cours-business', name: 'Cours en ligne — Business & travail autonome (4 vidéos FR/EN)', priceCents: 29999 },
+  'cours-retraite': { id: 'cours-retraite', name: 'Cours en ligne — Retraite avancée (8 vidéos FR/EN, 30 min et plus par module)', priceCents: 44999 },
+  'cours-immobilier': { id: 'cours-immobilier', name: 'Cours en ligne — Immobilier et flip avancé (8 vidéos FR/EN, 30 min et plus par module)', priceCents: 49999 },
+  'cours-crypto': { id: 'cours-crypto', name: 'Cours en ligne — Crypto avancée (8 vidéos FR/EN, 30 min et plus par module)', priceCents: 44999 },
   'bundle-cours': {
     id: 'bundle-cours',
-    name: 'Bundle cours — Les 3 cours vidéo (FR/EN)',
-    priceCents: 39999,
+    name: 'Bundle cours — Les 6 cours vidéo CAD (FR/EN)',
+    priceCents: 149999,
   },
+  'cours-usa-taxes': { id: 'cours-usa-taxes', name: 'Cours en ligne — USA Taxes (8 vidéos, English only, 30+ min per module, USD)', priceCents: 39999, currency: 'USD' },
 };
 const GUIDE_IDS = [
   'guide-remboursement', 'checklist-feuillets', 'guide-travailleur-autonome',
@@ -195,22 +211,31 @@ const GUIDE_IDS = [
   'guide-audit-verification', 'guide-protection-audit', 'guide-flip-immobilier',
   'guide-succession-testament', 'guide-budget-dettes',
 ];
-const EBOOK_IDS = [
+const EBOOK_CAD_IDS = [
   'ebook-argent-quebec', 'ebook-impots-complet', 'ebook-travailleur-autonome',
   'ebook-immobilier', 'ebook-investir', 'ebook-entreprise',
+  'ebook-retraite-avancee', 'ebook-succession-avancee',
+  'ebook-flip-avance', 'ebook-crypto-avance',
 ];
-const COURSE_IDS = ['cours-argent', 'cours-impots', 'cours-business'];
+const EBOOK_USA_IDS = ['ebook-usa-taxes', 'ebook-usa-business'];
+const EBOOK_IDS = [...EBOOK_CAD_IDS, ...EBOOK_USA_IDS];
+const COURSE_CAD_IDS = ['cours-argent', 'cours-impots', 'cours-business', 'cours-retraite', 'cours-immobilier', 'cours-crypto'];
+const COURSE_USA_IDS = ['cours-usa-taxes'];
+const COURSE_IDS = [...COURSE_CAD_IDS, ...COURSE_USA_IDS];
 // Bundles expand ONLY to their explicit member list (never to every product).
+// CAD bundles never include USA (USD) products and vice versa.
 const BUNDLES = {
   'bundle-complet': GUIDE_IDS,
-  'bundle-ebooks': EBOOK_IDS,
-  'bundle-cours': COURSE_IDS,
+  'bundle-ebooks': EBOOK_CAD_IDS,
+  'bundle-ebooks-usa': EBOOK_USA_IDS,
+  'bundle-cours': COURSE_CAD_IDS,
 };
+const ebookLangs = (id) => (EBOOK_USA_IDS.includes(id) ? ['en'] : ['fr', 'en']);
 const productCurrency = (prod) => (prod && prod.currency) || 'CAD';
 
 // Product -> deliverable files inside the encrypted guides archive, with labels.
-// Guides: FR PDF + EN PDF. eBooks (and the eBook inside each course):
-// FR PDF + EN PDF + FR EPUB + EN EPUB.
+// Guides: FR PDF + EN PDF. CAD eBooks: FR PDF + EN PDF + FR EPUB + EN EPUB.
+// USA eBooks: EN PDF + EN EPUB only.
 const PRODUCT_PDF = {
   'guide-remboursement': 'guide-maximiser-remboursement.pdf',
   'checklist-feuillets': 'checklist-feuillets-impots.pdf',
@@ -234,14 +259,23 @@ function ebookFiles(id) {
     { file: id + '-en.epub', label: 'EN EPUB' },
   ];
 }
-for (const id of EBOOK_IDS) PRODUCT_FILES[id] = ebookFiles(id);
+for (const id of EBOOK_CAD_IDS) PRODUCT_FILES[id] = ebookFiles(id);
+// USA eBooks are English only: EN PDF + EN EPUB (reader serves EN, FR falls back to EN).
+for (const id of EBOOK_USA_IDS) {
+  PRODUCT_FILES[id] = [
+    { file: id + '-en.pdf', label: 'EN PDF' },
+    { file: id + '-en.epub', label: 'EN EPUB' },
+  ];
+}
 
 // Videos live ONLY in the encrypted videos.enc part files and are streamed
 // with a signed token naming the purchased course.
 // Online courses are VIDEO LESSONS ONLY (separate from the eBooks, which are
-// their own products): 4 narrated video modules in French and 4 in English
-// (slides + burned subtitles), with a written summary/checklist per module
-// on the course page. No eBook file is included in a course.
+// their own products): CAD courses 4 or 8 narrated modules FR + EN;
+// USA Taxes course 8 modules EN only. EVERY module is 30+ minutes
+// (King rule 2026-12-27, verified by ffprobe on all 80 videos).
+// (slides + burned subtitles, written summary/checklist per module).
+// No eBook file is included in a course.
 const COURSES = {
   'cours-argent': {
     modules: [
@@ -291,10 +325,126 @@ const COURSES = {
         pointsEn: ["Disability and liability insurance in place", "Truly independent subcontractors, full cost of an employee", "Incorporate on lasting profits, not image", "Accountant consulted before year-end"] },
     ],
   },
+  'cours-retraite': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Portrait complet et RRQ : quand commencer votre rente", titleEn: "Module 1 — Complete Picture and QPP: When to Start Your Pension",
+        pointsFr: ["Portrait complet des sources de revenu", "RRQ hâtif ou reporté, après impôt", "Rente bonifiée et indexée si reportée", "Coordonner les rentes du couple"],
+        pointsEn: ["Complete picture of income sources", "QPP early or deferred, after tax", "Enhanced indexed pension if deferred", "Coordinate both spouses pensions"] },
+      { id: 'm2', titleFr: "Module 2 — PSV, SRG, récupération et régimes d'employeur", titleEn: "Module 2 — OAS, GIS, Clawback and Employer Plans",
+        pointsFr: ["PSV reportée ou non, SRG et récupération", "Rente d'employeur ou valeur de transfert", "Fonds immobilisés et déblocage encadré", "Options au conjoint survivant"],
+        pointsEn: ["OAS timing, GIS and clawback", "Employer pension or transfer value", "Locked-in funds and unlocking rules", "Survivor options examined"] },
+      { id: 'm3', titleFr: "Module 3 — Fonte du REER, FERR et CELI stratégique", titleEn: "Module 3 — RRSP Meltdown, RRIF and Strategic TFSA",
+        pointsFr: ["Fonte du REER pendant les années creuses", "Conversion en FERR à 71 ans", "CELI alimenté chaque année", "Retraits CELI invisibles au revenu net"],
+        pointsEn: ["RRSP meltdown in low-income years", "RRIF conversion at 71", "TFSA funded every year", "TFSA withdrawals invisible to net income"] },
+      { id: 'm4', titleFr: "Module 4 — Ordre de décaissement et stratégies de couple", titleEn: "Module 4 — Drawdown Order and Couple Strategies",
+        pointsFr: ["Ordre de décaissement annuel", "Fractionnement du revenu de pension", "Localisation d'actifs", "Plan testé avec un seul revenu"],
+        pointsEn: ["Annual drawdown order", "Pension income splitting", "Asset location", "Plan tested on one income"] },
+      { id: 'm5', titleFr: "Module 5 — Maison, immeubles, santé et longévité", titleEn: "Module 5 — Home, Properties, Health and Longevity",
+        pointsFr: ["Résidence principale et immeubles locatifs", "Année de vente choisie délibérément", "Réserve pour soins et maintien à domicile", "Rentes viagères comme assurance longévité"],
+        pointsEn: ["Principal residence and rental properties", "Sale year chosen deliberately", "Reserve for care and home support", "Life annuities as longevity insurance"] },
+      { id: 'm6', titleFr: "Module 6 — Impôt au décès et plan annuel de décaissement", titleEn: "Module 6 — Tax at Death and Annual Drawdown Plan",
+        pointsFr: ["Disposition réputée au décès", "FERR inclus au revenu sauf roulement", "CELI transmis sans impôt", "Plan d'une page revu chaque automne"],
+        pointsEn: ["Deemed disposition at death", "RRIF taxed unless rolled over", "TFSA transferred tax-free", "One-page plan reviewed every fall"] },
+      { id: 'm7', titleFr: "Module 7 — Approfondissement : crédits, frais médicaux et cas pratiques", titleEn: "Module 7 — Deep Dive: Credits, Medical Expenses and Case Studies",
+        pointsFr: ["Crédits d'aînés et frais médicaux regroupés", "Solidarité, PSV et prestations vérifiées", "Études de cas complètes chiffrées", "Erreurs fréquentes évitées"],
+        pointsEn: ["Seniors credits and pooled medical expenses", "Solidarity, OAS and benefits checked", "Complete case studies with numbers", "Frequent mistakes avoided"] },
+      { id: 'm8', titleFr: "Module 8 — Atelier avancé : douze points de contrôle et révision annuelle", titleEn: "Module 8 — Advanced Workshop: Twelve Checkpoints and Annual Review",
+        pointsFr: ["Douze points de contrôle un par un", "Trois priorités datées en 90 jours", "Révision annuelle avant le 31 décembre", "Documents et bénéficiaires à jour"],
+        pointsEn: ["Twelve checkpoints one by one", "Three dated priorities in 90 days", "Annual review before December 31", "Documents and beneficiaries up to date"] },
+    ],
+  },
+  'cours-immobilier': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Le flip comme entreprise et trouver les aubaines", titleEn: "Module 1 — Flipping as a Business and Finding Deals",
+        pointsFr: ["Flip comme entreprise, pas placement passif", "Vendeurs motivés et problèmes solvables", "Profit sécurisé à l'achat", "Canaux d'approvisionnement construits"],
+        pointsEn: ["Flipping as a business, not passive investing", "Motivated sellers and solvable problems", "Profit secured at purchase", "Deal channels built systematically"] },
+      { id: 'm2', titleFr: "Module 2 — Analyser le deal et diligence : prix maximum d'achat", titleEn: "Module 2 — Analyzing the Deal and Diligence: Maximum Purchase Price",
+        pointsFr: ["Valeur après rénovation prudente", "Prix maximum calculé à rebours", "Inspection structure, eau, toiture", "Zonage, condo et locataires vérifiés"],
+        pointsEn: ["Conservative after-repair value", "Maximum price calculated backwards", "Structure, water and roof inspected", "Zoning, condo and tenants checked"] },
+      { id: 'm3', titleFr: "Module 3 — Estimer les rénovations et gérer entrepreneurs et chantier", titleEn: "Module 3 — Estimating Renovations and Managing Contractors and Site",
+        pointsFr: ["Budget poste par poste avec réserve", "Finition calibrée sur le quartier", "Entrepreneurs licenciés et assurés", "Permis et échéancier hebdomadaire"],
+        pointsEn: ["Line-by-line budget with contingency", "Finish level calibrated to the area", "Licensed and insured contractors", "Permits and weekly schedule"] },
+      { id: 'm4', titleFr: "Module 4 — Financement, assurance et risques du chantier", titleEn: "Module 4 — Financing, Insurance and Job-Site Risks",
+        pointsFr: ["Coût complet du capital calculé", "Prêteur privé seulement si projet rapide", "Assurance chantier et vacance", "Liquidité personnelle jamais tout engagée"],
+        pointsEn: ["Full cost of capital calculated", "Private lender only if project is fast", "Construction and vacancy insurance", "Personal liquidity never fully committed"] },
+      { id: 'm5', titleFr: "Module 5 — Vendre : prix, présentation, négociation et fiscalité", titleEn: "Module 5 — Selling: Price, Presentation, Negotiation and Taxation",
+        pointsFr: ["Prix d'affichage calibré", "Présentation impeccable et déclaration complète", "Revenu d'entreprise ou gain en capital", "Règle anti-flip de 365 jours"],
+        pointsEn: ["Calibrated list price", "Impeccable presentation, complete declaration", "Business income or capital gain", "365-day anti-flipping rule"] },
+      { id: 'm6', titleFr: "Module 6 — TPS/TVQ, structure et croissance sans se brûler", titleEn: "Module 6 — GST/QST, Structure and Growing Without Burning Out",
+        pointsFr: ["Rénovation majeure et TPS/TVQ", "Crédits de taxe sur les intrants", "Structure choisie avant l'achat", "Systèmes et partenaires écrits"],
+        pointsEn: ["Substantial renovation and GST/QST", "Input tax credits managed", "Structure chosen before buying", "Systems and written partnerships"] },
+      { id: 'm7', titleFr: "Module 7 — Approfondissement : locatif, première maison et cas pratiques", titleEn: "Module 7 — Deep Dive: Rentals, First Home and Case Studies",
+        pointsFr: ["Revenu locatif et sortie de secours", "Première maison et programmes d'aide", "Études de cas complètes chiffrées", "Erreurs fréquentes évitées"],
+        pointsEn: ["Rental income and backup exit", "First home and assistance programs", "Complete case studies with numbers", "Frequent mistakes avoided"] },
+      { id: 'm8', titleFr: "Module 8 — Atelier avancé : journal de projet et révision annuelle", titleEn: "Module 8 — Advanced Workshop: Project Journal and Annual Review",
+        pointsFr: ["Journal de projet prévu contre réel", "Douze points de contrôle un par un", "Liquidités pour traverser les cycles", "Refuser les projets médiocres"],
+        pointsEn: ["Project journal: planned versus actual", "Twelve checkpoints one by one", "Liquidity to survive cycles", "Refusing mediocre deals"] },
+    ],
+  },
+  'cours-crypto': {
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — Ce que vous achetez et plateformes d'échange au Canada", titleEn: "Module 1 — What You Are Buying and Canadian Exchanges",
+        pointsFr: ["Un jeton n'est pas une action", "Familles de cryptoactifs distinguées", "Plateformes canadiennes vérifiées", "Frais complets et retraits comparés"],
+        pointsEn: ["A token is not a stock", "Cryptoasset families distinguished", "Canadian exchanges verified", "Full fees and withdrawals compared"] },
+      { id: 'm2', titleFr: "Module 2 — Portefeuilles, clés et acheter avec méthode", titleEn: "Module 2 — Wallets, Keys and Buying with Method",
+        pointsFr: ["Phrase de récupération hors ligne", "Portefeuille matériel pour grosses sommes", "Taille de position survivant à une chute", "Achats périodiques et rééquilibrage"],
+        pointsEn: ["Recovery phrase offline", "Hardware wallet for large amounts", "Position size surviving a crash", "Periodic purchases and rebalancing"] },
+      { id: 'm3', titleFr: "Module 3 — Comptes enregistrés, jalonnement et finance décentralisée", titleEn: "Module 3 — Registered Accounts, Staking and Decentralized Finance",
+        pointsFr: ["Produits cotés admissibles en REER/CELI", "Jalonnement : récompenses imposables", "Finance décentralisée et ses risques", "Source du rendement comprise"],
+        pointsEn: ["Eligible listed products in RRSP/TFSA", "Staking rewards taxable on receipt", "Decentralized finance and its risks", "Source of yield understood"] },
+      { id: 'm4', titleFr: "Module 4 — Fiscalité canadienne : dispositions et coût moyen", titleEn: "Module 4 — Canadian Taxation: Dispositions and Average Cost",
+        pointsFr: ["Chaque échange est une disposition", "Coût moyen pondéré calculé", "Perte apparente évitée", "Registre complet conservé"],
+        pointsEn: ["Every swap is a disposition", "Weighted average cost calculated", "Superficial loss avoided", "Complete records kept"] },
+      { id: 'm5', titleFr: "Module 5 — Arnaques, jetons stables et usages réels", titleEn: "Module 5 — Scams, Stablecoins and Real Uses",
+        pointsFr: ["Arnaques : rendement garanti et pression", "Autorisations de contrats révoquées", "Jetons stables pas assurés", "Payer en crypto est une disposition"],
+        pointsEn: ["Scams: guaranteed returns and pressure", "Contract approvals revoked", "Stablecoins are not insured deposits", "Paying in crypto is a disposition"] },
+      { id: 'm6', titleFr: "Module 6 — NFT, spéculation et plan crypto en une page", titleEn: "Module 6 — NFTs, Speculation and Your One-Page Crypto Plan",
+        pointsFr: ["NFT illiquides, droits limités", "Budget de divertissement perdable", "Distribution et déblocages examinés", "Plan crypto en une page"],
+        pointsEn: ["Illiquid NFTs, limited rights", "Losable entertainment budget", "Distribution and unlocks examined", "One-page crypto plan"] },
+      { id: 'm7', titleFr: "Module 7 — Approfondissement : investissements, audit et cas pratiques", titleEn: "Module 7 — Deep Dive: Investing, Audit and Case Studies",
+        pointsFr: ["Investir simple et fiscalement efficace", "Audit et vérification : registres prêts", "Études de cas complètes chiffrées", "Erreurs fréquentes évitées"],
+        pointsEn: ["Simple tax-efficient investing", "Audit ready records", "Complete case studies with numbers", "Frequent mistakes avoided"] },
+      { id: 'm8', titleFr: "Module 8 — Atelier avancé : sécurité, registres et révision annuelle", titleEn: "Module 8 — Advanced Workshop: Security, Records and Annual Review",
+        pointsFr: ["Sécurité et restauration testées", "Douze points de contrôle un par un", "Gains et pertes planifiés avant le 31 décembre", "Transmission aux héritiers documentée"],
+        pointsEn: ["Security and recovery tested", "Twelve checkpoints one by one", "Gains and losses planned before December 31", "Inheritance transfer documented"] },
+    ],
+  },
+  'cours-usa-taxes': {
+    langs: ['en'],
+    modules: [
+      { id: 'm1', titleFr: "Module 1 — How the Federal System Works and Filing Status", titleEn: "Module 1 — How the Federal System Works and Filing Status",
+        pointsFr: ["Income, deductions, credits and payments in order", "Filing status sets brackets and eligibility", "Dependents drive major benefits", "Marginal rate on the next dollar"],
+        pointsEn: ["Income, deductions, credits and payments in order", "Filing status sets brackets and eligibility", "Dependents drive major benefits", "Marginal rate on the next dollar"] },
+      { id: 'm2', titleFr: "Module 2 — Wages, Withholding and Self-Employment Income", titleEn: "Module 2 — Wages, Withholding and Self-Employment Income",
+        pointsFr: ["W-2 boxes matched to pay stubs", "W-4 withholding matched to liability", "Self-employment tax from first payment", "Quarterly estimates in safe harbor"],
+        pointsEn: ["W-2 boxes matched to pay stubs", "W-4 withholding matched to liability", "Self-employment tax from first payment", "Quarterly estimates in safe harbor"] },
+      { id: 'm3', titleFr: "Module 3 — Standard Deduction, Itemizing and Credits That Pay", titleEn: "Module 3 — Standard Deduction, Itemizing and Credits That Pay",
+        pointsFr: ["Standard deduction or itemizing computed yearly", "Bunching deductions into alternating years", "Child and dependent credits documented", "Education, energy and earned income credits"],
+        pointsEn: ["Standard deduction or itemizing computed yearly", "Bunching deductions into alternating years", "Child and dependent credits documented", "Education, energy and earned income credits"] },
+      { id: 'm4', titleFr: "Module 4 — Capital Gains, Dividends and Investment Taxes", titleEn: "Module 4 — Capital Gains, Dividends and Investment Taxes",
+        pointsFr: ["Long-term gains at preferential rates", "Losses offset gains, excess carried forward", "Wash sale window respected", "Asset location compared after tax"],
+        pointsEn: ["Long-term gains at preferential rates", "Losses offset gains, excess carried forward", "Wash sale window respected", "Asset location compared after tax"] },
+      { id: 'm5', titleFr: "Module 5 — Retirement Accounts and Real Estate Taxes", titleEn: "Module 5 — Retirement Accounts and Real Estate Taxes",
+        pointsFr: ["Employer match captured in full", "Pre-tax versus Roth by bracket", "Health savings account triple advantage", "Main home exclusion and rental depreciation"],
+        pointsEn: ["Employer match captured in full", "Pre-tax versus Roth by bracket", "Health savings account triple advantage", "Main home exclusion and rental depreciation"] },
+      { id: 'm6', titleFr: "Module 6 — State Taxes, IRS Notices and Fixing Mistakes", titleEn: "Module 6 — State Taxes, IRS Notices and Fixing Mistakes",
+        pointsFr: ["Multi-state filing obligations identified", "Domicile change made real and documented", "IRS notices answered by deadline", "Errors amended within allowed period"],
+        pointsEn: ["Multi-state filing obligations identified", "Domicile change made real and documented", "IRS notices answered by deadline", "Errors amended within allowed period"] },
+      { id: 'm7', titleFr: "Module 7 — Deep Dive: Refunds, Deductions and Case Studies", titleEn: "Module 7 — Deep Dive: Refunds, Deductions and Case Studies",
+        pointsFr: ["Refund mechanics and W-4 correction", "Deductions and credits deep dive", "Complete case studies with numbers", "Frequent mistakes avoided"],
+        pointsEn: ["Refund mechanics and W-4 correction", "Deductions and credits deep dive", "Complete case studies with numbers", "Frequent mistakes avoided"] },
+      { id: 'm8', titleFr: "Module 8 — Advanced Workshop: Records, Routines and Annual Tax Plan", titleEn: "Module 8 — Advanced Workshop: Records, Routines and Annual Tax Plan",
+        pointsFr: ["Records folder and identity protection", "November projection before year-end", "Contributions, harvesting and bunching timed", "Lifetime tax minimized accurately"],
+        pointsEn: ["Records folder and identity protection", "November projection before year-end", "Contributions, harvesting and bunching timed", "Lifetime tax minimized accurately"] },
+    ],
+  },
 };
 for (const id of COURSE_IDS) PRODUCT_FILES[id] = []; // video lessons only, no downloadable file
+const courseLangs = (courseId) => (COURSES[courseId] && COURSES[courseId].langs) || ['fr', 'en'];
 function courseVideoFile(courseId, moduleId, lang) {
-  return courseId + '-' + moduleId + '-' + (lang === 'en' ? 'en' : 'fr') + '.mp4';
+  // EN-only courses (USA) always serve the English video, even if FR is requested.
+  const effective = courseLangs(courseId).includes(lang) ? lang : courseLangs(courseId)[0];
+  return courseId + '-' + moduleId + '-' + effective + '.mp4';
 }
 // Backward-compatible filename lists (guides FR/EN PDFs, eBooks 4 files).
 const PRODUCT_PDFS = {};
@@ -631,7 +781,7 @@ function validateOrder(payload) {
 
   const currencies = new Set([...merged.keys()].map((id) => productCurrency(PRODUCTS[id])));
   if (currencies.size > 1) {
-    return { error: 'Commande en CAD seulement. / Orders are in CAD only.' };
+    return { error: 'Une seule devise par commande (CAD ou USD) : retirez les produits dans l\'autre devise. / One currency per order (CAD or USD): remove the products in the other currency.' };
   }
   const currency = [...currencies][0] || 'CAD';
   const lines = [...merged.entries()].map(([id, qty]) => {
@@ -666,7 +816,7 @@ function buildOrderResponse(order) {
   const mailLines = [
     usd ? 'Hello,' : 'Bonjour,',
     '',
-    usd ? 'I am placing an order on REMBOURSÉ (USA guides).' : 'Je passe une commande sur REMBOURSÉ.',
+    usd ? 'I am placing an order on REMBOURSÉ (USA products, English only).' : 'Je passe une commande sur REMBOURSÉ.',
     '',
     (usd ? 'Order reference: ' : 'Référence de commande : ') + reference,
     (usd ? 'Name: ' : 'Nom : ') + order.name,
@@ -681,9 +831,11 @@ function buildOrderResponse(order) {
     '',
     payNote,
     (usd ? 'Transfer message: ' : 'Message du virement : ') + interacMessage,
-    ...(stripe.enabled ? ['Ou paiement par carte via Stripe (bouton affiché après la commande sur le site, nom affiché : ' + stripeBusinessName() + '), même courriel, référence ' + reference + '.'] : []),
+    ...(stripe.enabled ? [usd
+      ? 'Or pay by card via Stripe (button shown after ordering on the site, display name: ' + stripeBusinessName() + '), same email, reference ' + reference + '. Interac remains available first.'
+      : 'Ou paiement par carte via Stripe (bouton affiché après la commande sur le site, nom affiché : ' + stripeBusinessName() + '), même courriel, référence ' + reference + '.'] : []),
     '',
-    usd ? 'Please email my guides after payment is received (within 24 hours).'
+    usd ? 'Please email my products and access links after payment is received (within 24 hours).'
         : 'Merci de m’envoyer mes documents par courriel après réception du paiement (délai 24 h).',
   ];
   const mailto =
@@ -725,7 +877,7 @@ function buildOrderResponse(order) {
     nextSteps: usd ? [
       '1. Send your order by email (button below) or write to ' + INTERAC_EMAIL + ' with reference ' + reference + '.',
       '2. ' + payNote + ' Transfer message: ' + interacMessage,
-      '3. You will receive your guides by email within 24 hours after payment is received.',
+      '3. You will receive your products and access links by email within 24 hours after payment is received.',
     ] : [
       '1. Cliquez sur le bouton pour envoyer votre commande par courriel (ou écrivez à ' + INTERAC_EMAIL + ' avec la référence ' + reference + ').',
       '2. Envoyez le virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL + ' avec le message : ' + interacMessage,
@@ -963,12 +1115,16 @@ function handleReleaseConfirm(req, res) {
     // eBooks: the online reader is the PRIMARY link (no download needed,
     // FR/EN toggle on the page); PDF/EPUB downloads stay secondary below.
     // Guides and courses keep their exact existing links and labels.
-    const readerLinks = payload.i.filter((id) => EBOOK_IDS.includes(id)).map((id) => ({
-      kind: 'reader',
-      name: '📖 Lire en ligne : ' + PRODUCTS[id].name + ' (FR/EN — aucun téléchargement nécessaire)',
-      url: PUBLIC_BASE_URL + '/lire?token=' + encodeURIComponent(downloadToken) +
-        '&p=' + encodeURIComponent(id) + '&lang=fr',
-    }));
+    const readerLinks = payload.i.filter((id) => EBOOK_IDS.includes(id)).map((id) => {
+      const usa = EBOOK_USA_IDS.includes(id);
+      return {
+        kind: 'reader',
+        name: '📖 Lire en ligne / Read online : ' + PRODUCTS[id].name +
+          (usa ? ' (English only — no download needed)' : ' (FR/EN — aucun téléchargement nécessaire)'),
+        url: PUBLIC_BASE_URL + '/lire?token=' + encodeURIComponent(downloadToken) +
+          '&p=' + encodeURIComponent(id) + '&lang=' + (usa ? 'en' : 'fr'),
+      };
+    });
     const links = payload.i.flatMap((id) => PRODUCT_FILES[id].map((f) => ({
       kind: EBOOK_IDS.includes(id) ? 'download-ebook' : 'download',
       name: PRODUCTS[id].name + ' (' + f.label + ')',
@@ -992,7 +1148,7 @@ function handleReleaseConfirm(req, res) {
         (hasEbook ? ' :' : ', téléchargez vos fichiers et gardez-les :'),
       ...(hasEbook ? [
         '',
-        '📖 Vos eBooks se lisent en ligne (FR/EN) avec le lien « Lire en ligne » ci-dessous — aucun téléchargement nécessaire. Les fichiers PDF/EPUB restent disponibles en téléchargement optionnel, plus bas.',
+        '📖 Vos eBooks se lisent en ligne avec le lien « Lire en ligne » ci-dessous (FR/EN; eBooks USA en anglais seulement) — aucun téléchargement nécessaire. Les fichiers PDF/EPUB restent disponibles en téléchargement optionnel, plus bas.',
       ] : []),
       '',
       ...allLinks.map((l) => '- ' + l.name + '\n  ' + l.url),
@@ -1073,7 +1229,7 @@ function handleDownload(req, res, url) {
 // scripts/styles/links/images/forms and every attribute are stripped,
 // headings/paragraphs/lists/tables are preserved. PDF/EPUB downloads stay
 // available as optional buttons below the text. Nothing new is stored:
-// rendered chapters are cached in memory only (max 12 = 6 eBooks x FR/EN),
+// rendered chapters are cached in memory only (max 24 = 10 CAD eBooks x FR/EN + 2 USA eBooks EN),
 // and the token check runs on every request before anything is served.
 function unzipEntries(buf) {
   if (!Buffer.isBuffer(buf) || buf.length < 22 || buf[0] !== 0x50 || buf[1] !== 0x4b) {
@@ -1318,14 +1474,16 @@ function loadEbookReader(id, lang) {
   if (!b64) throw new Error('ebook absent');
   const rendered = renderEpubHtml(Buffer.from(b64, 'base64'), PRODUCTS[id].name);
   readerCache.set(file, rendered);
-  while (readerCache.size > 12) readerCache.delete(readerCache.keys().next().value);
+  while (readerCache.size > 24) readerCache.delete(readerCache.keys().next().value);
   return rendered;
 }
 function handleEbookReader(req, res, url) {
   const token = url.searchParams.get('token') || '';
   const payload = verifyToken(token, 'download');
   const id = url.searchParams.get('p') || '';
-  const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'fr';
+  // USA eBooks are English only: a FR request falls back to EN gracefully.
+  const usaEbook = EBOOK_USA_IDS.includes(id);
+  const lang = usaEbook ? 'en' : (url.searchParams.get('lang') === 'en' ? 'en' : 'fr');
   const en = lang === 'en';
   if (!payload || !EBOOK_IDS.includes(id) || !payload.i.includes(id)) {
     return sendReleasePage(res, releasePage('Lien invalide',
@@ -1382,8 +1540,10 @@ function handleEbookReader(req, res, url) {
     '<p>' + (en
       ? 'Online reading — no download needed. Access with this link until ' + escapeHtml(until) + '.'
       : 'Lecture en ligne — aucun téléchargement nécessaire. Accès avec ce lien jusqu\'au ' + escapeHtml(until) + '.') + '</p>' +
-    '<div class="langs"><a href="' + escapeHtml(readerUrl('fr')) + '"' + (en ? '' : ' class="on"') + '>🇫🇷 Français</a>' +
-    '<a href="' + escapeHtml(readerUrl('en')) + '"' + (en ? ' class="on"' : '') + '>🇬🇧 English</a></div>' +
+    (usaEbook
+      ? '<div class="langs"><a href="' + escapeHtml(readerUrl('en')) + '" class="on">🇬🇧 English only</a></div>'
+      : '<div class="langs"><a href="' + escapeHtml(readerUrl('fr')) + '"' + (en ? '' : ' class="on"') + '>🇫🇷 Français</a>' +
+        '<a href="' + escapeHtml(readerUrl('en')) + '"' + (en ? ' class="on"' : '') + '>🇬🇧 English</a></div>') +
     '</div></div><main>' +
     '<nav class="toc"><h2>' + (en ? 'Table of contents' : 'Table des matières') + '</h2><ol>' + toc + '</ol></nav>' +
     chaptersHtml +
@@ -1420,11 +1580,94 @@ function loadVideosIndex() {
   videosIndexCache = JSON.parse(fs.readFileSync(VIDEOS_INDEX_PATH, 'utf8'));
   return videosIndexCache;
 }
+// Remote archive modes, in priority order:
+//  1. VIDEOS_ARCHIVE_URLS: comma-separated chunk URLs (each chunk <=20 MB,
+//     e.g. GitHub Release assets). The encrypted archive is the concatenation
+//     of the chunks in order; a video entry may span chunk boundaries, so
+//     its bytes are fetched with one Range request per overlapped chunk.
+//     Chunk sizes are discovered once (HEAD, fallback Range bytes=0-0) and
+//     cached. A host ignoring Range returns a whole chunk: it is sliced.
+//  2. VIDEOS_ARCHIVE_URL: single archive URL (Range fetch).
+//  3. Local videos.enc.partNNN files listed in videos-index.json.
+const VIDEOS_ARCHIVE_URL = (process.env.VIDEOS_ARCHIVE_URL || '').trim();
+const VIDEOS_ARCHIVE_URLS = String(process.env.VIDEOS_ARCHIVE_URLS || '')
+  .split(',').map((u) => u.trim()).filter(Boolean);
+function archiveUrlOk(u) {
+  return /^https:\/\//.test(u) || /^http:\/\/(127\.0\.0\.1|localhost)(:|\/)/.test(u);
+}
 function videosConfigured() {
   try {
     const idx = loadVideosIndex();
-    return !!masterSecret() && idx.parts.every((part) => fs.existsSync(path.join(__dirname, part)));
+    if (!masterSecret() || !idx.files || !Object.keys(idx.files).length) return false;
+    if (VIDEOS_ARCHIVE_URLS.length) return VIDEOS_ARCHIVE_URLS.every(archiveUrlOk);
+    if (VIDEOS_ARCHIVE_URL) return archiveUrlOk(VIDEOS_ARCHIVE_URL);
+    return idx.parts.every((part) => fs.existsSync(path.join(__dirname, part)));
   } catch { return false; }
+}
+async function fetchRangeSlice(url, start, endInclusive) {
+  const res = await fetch(url, {
+    headers: { Range: 'bytes=' + start + '-' + endInclusive },
+    signal: AbortSignal.timeout(60000),
+  });
+  if (res.status !== 206 && res.status !== 200) throw new Error('archive vidéo distante HTTP ' + res.status);
+  const buf = Buffer.from(await res.arrayBuffer());
+  const want = endInclusive - start + 1;
+  if (buf.length === want) return buf;
+  // A host ignoring Range returns the whole file: slice the range out.
+  if (buf.length > endInclusive) return buf.subarray(start, endInclusive + 1);
+  throw new Error('archive vidéo distante tronquée');
+}
+let chunkSizesPromise = null;
+function chunkSizes() {
+  if (!chunkSizesPromise) {
+    chunkSizesPromise = (async () => {
+      const sizes = [];
+      for (const url of VIDEOS_ARCHIVE_URLS) {
+        let size = NaN;
+        try {
+          const head = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) });
+          if (head.ok) size = Number(head.headers.get('content-length'));
+        } catch { /* fall through to the Range probe */ }
+        if (!Number.isFinite(size) || size <= 0) {
+          const probe = await fetch(url, {
+            headers: { Range: 'bytes=0-0' }, signal: AbortSignal.timeout(30000),
+          });
+          const m = /\/(\d+)\s*$/.exec(String(probe.headers.get('content-range') || ''));
+          if (probe.status === 206 && m) size = Number(m[1]);
+          else if (probe.status === 200) size = Number(probe.headers.get('content-length'));
+          try { await probe.arrayBuffer(); } catch { /* ignore */ }
+        }
+        if (!Number.isFinite(size) || size <= 0) throw new Error('taille de chunk vidéo inconnue');
+        sizes.push(size);
+      }
+      return sizes;
+    })().catch((err) => { chunkSizesPromise = null; throw err; });
+  }
+  return chunkSizesPromise;
+}
+async function readVideoCipherChunks(entry) {
+  const sizes = await chunkSizes();
+  const chunks = [];
+  let pos = entry.offset;
+  let remaining = entry.length;
+  let chunkStart = 0;
+  for (let i = 0; i < sizes.length && remaining > 0; i++) {
+    const chunkEnd = chunkStart + sizes[i]; // exclusive
+    if (pos < chunkEnd) {
+      const within = pos - chunkStart;
+      const take = Math.min(remaining, sizes[i] - within);
+      chunks.push(await fetchRangeSlice(VIDEOS_ARCHIVE_URLS[i], within, within + take - 1));
+      pos += take;
+      remaining -= take;
+    }
+    chunkStart = chunkEnd;
+  }
+  if (remaining > 0) throw new Error('archive vidéo distante incomplète');
+  return Buffer.concat(chunks);
+}
+async function readVideoCipherRemote(entry) {
+  if (VIDEOS_ARCHIVE_URLS.length) return readVideoCipherChunks(entry);
+  return fetchRangeSlice(VIDEOS_ARCHIVE_URL, entry.offset, entry.offset + entry.length - 1);
 }
 function readVideoCipher(entry) {
   const idx = loadVideosIndex();
@@ -1453,7 +1696,7 @@ function readVideoCipher(entry) {
   if (remaining > 0) throw new Error('archive vidéo incomplète');
   return Buffer.concat(chunks);
 }
-function loadVideoPlain(file) {
+async function loadVideoPlain(file) {
   if (videoPlainCache.has(file)) {
     const buf = videoPlainCache.get(file);
     videoPlainCache.delete(file);
@@ -1465,7 +1708,7 @@ function loadVideoPlain(file) {
   const decipher = crypto.createDecipheriv('aes-256-gcm', deriveKey('videos'),
     Buffer.from(entry.iv, 'base64'));
   decipher.setAuthTag(Buffer.from(entry.tag, 'base64'));
-  const plain = Buffer.concat([decipher.update(readVideoCipher(entry)), decipher.final()]);
+  const plain = Buffer.concat([decipher.update((VIDEOS_ARCHIVE_URLS.length || VIDEOS_ARCHIVE_URL) ? await readVideoCipherRemote(entry) : readVideoCipher(entry)), decipher.final()]);
   if (plain.length !== entry.plainLength) throw new Error('vidéo corrompue');
   videoPlainCache.set(file, plain);
   while (videoPlainCache.size > 2) videoPlainCache.delete(videoPlainCache.keys().next().value);
@@ -1487,20 +1730,26 @@ function handleCoursePage(req, res, url) {
     '&lang=' + lang + '"></video>' +
     '<p><strong>' + (lang === 'en' ? 'Written summary / checklist:' : 'Résumé écrit / liste de contrôle :') + '</strong></p><ul>' +
     (lang === 'en' ? m.pointsEn : m.pointsFr).map((pt) => '<li>☐ ' + escapeHtml(pt) + '</li>').join('') + '</ul>').join('');
+  const langs = courseLangs(courseId);
+  const enOnly = langs.length === 1 && langs[0] === 'en';
   const page = releasePage(PRODUCTS[courseId].name,
     '<h1>' + escapeHtml(PRODUCTS[courseId].name) + '</h1>' +
-    '<p>Leçons vidéo narrées avec diapositives et sous-titres intégrés (français et anglais), avec résumé écrit et liste de contrôle par module. ' +
-    'Narrated video lessons with slides and burned-in subtitles (French and English), with a written summary and checklist per module. ' +
-    'Information générale seulement, pas un avis personnalisé. / General information only, not personalized advice.</p>' +
-    '<h2>🎬 Vidéos en français</h2>' + moduleHtml('fr') +
-    '<h2>🎬 Videos in English</h2>' + moduleHtml('en'));
+    (enOnly
+      ? '<p>Narrated video lessons with slides and burned-in subtitles (English only), with a written summary and checklist per module. ' +
+        'General information only, not personalized advice.</p>' +
+        '<h2>🎬 Videos in English</h2>' + moduleHtml('en')
+      : '<p>Leçons vidéo narrées avec diapositives et sous-titres intégrés (français et anglais), avec résumé écrit et liste de contrôle par module. ' +
+        'Narrated video lessons with slides and burned-in subtitles (French and English), with a written summary and checklist per module. ' +
+        'Information générale seulement, pas un avis personnalisé. / General information only, not personalized advice.</p>' +
+        '<h2>🎬 Vidéos en français</h2>' + moduleHtml('fr') +
+        '<h2>🎬 Videos in English</h2>' + moduleHtml('en')));
   const headers = { ...securityHeaders(), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
   headers['Content-Security-Policy'] =
     "default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'";
   res.writeHead(page.status, headers);
   return res.end(page.html);
 }
-function handleVideo(req, res, url) {
+async function handleVideo(req, res, url) {
   const payload = verifyToken(url.searchParams.get('token') || '', 'download');
   const courseId = url.searchParams.get('c') || '';
   const moduleId = url.searchParams.get('m') || '';
@@ -1513,7 +1762,7 @@ function handleVideo(req, res, url) {
   }
   let plain;
   try {
-    plain = loadVideoPlain(courseVideoFile(courseId, moduleId, lang));
+    plain = await loadVideoPlain(courseVideoFile(courseId, moduleId, lang));
   } catch {
     return sendReleasePage(res, releasePage('Indisponible',
       '<h1>Vidéo indisponible</h1><p>Écrivez à ' + OWNER_EMAIL + ' avec votre référence ' + escapeHtml(payload.r) + '.</p>', 503));
@@ -1585,8 +1834,19 @@ function handleOrder(req, res) {
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
-  ['bundle-ebooks', ['bundle ebook', 'bundle ebooks', 'les 6 ebooks', '6 ebooks', 'tous les ebooks', 'all ebooks', 'all the ebooks']],
-  ['bundle-cours', ['bundle cours', 'les 3 cours', '3 cours', 'tous les cours', 'all courses', 'all the courses', 'bundle courses']],
+  ['bundle-ebooks-usa', ['bundle ebook usa', 'bundle ebooks usa', 'usa ebook bundle', 'les 2 ebooks usa', '2 usa ebooks', 'bundle usa']],
+  ['bundle-ebooks', ['bundle ebook', 'bundle ebooks', 'les 10 ebooks', '10 ebooks', 'les 6 ebooks', '6 ebooks', 'tous les ebooks', 'all ebooks', 'all the ebooks']],
+  ['bundle-cours', ['bundle cours', 'les 6 cours', '6 cours', 'les 3 cours', '3 cours', 'tous les cours', 'all courses', 'all the courses', 'bundle courses']],
+  ['cours-usa-taxes', ['cours usa', 'usa tax course', 'us tax course', 'cours taxes usa', 'usa taxes course']],
+  ['cours-retraite', ['cours retraite', 'retirement course', 'cours rrq', 'cours ferr']],
+  ['cours-immobilier', ['cours immobilier', 'cours flip', 'real estate course', 'flipping course']],
+  ['cours-crypto', ['cours crypto', 'crypto course']],
+  ['ebook-usa-taxes', ['ebook usa tax', 'usa taxes ebook', 'us taxes ebook', 'ebook taxes usa', 'usa tax ebook']],
+  ['ebook-usa-business', ['ebook usa business', 'usa business ebook', 'ebook llc', 'llc ebook', '1099 ebook']],
+  ['ebook-retraite-avancee', ['ebook retraite', 'livre retraite', 'retirement ebook', 'ebook rrq', 'ebook ferr']],
+  ['ebook-succession-avancee', ['ebook succession', 'livre succession', 'estate ebook', 'ebook testament']],
+  ['ebook-flip-avance', ['ebook flip', 'livre flip', 'flipping ebook', 'ebook flip avance']],
+  ['ebook-crypto-avance', ['ebook crypto', 'livre crypto', 'crypto ebook']],
   ['cours-argent', ['cours argent', 'cours budget', 'cours finances', 'money course', 'budget course']],
   ['cours-impots', ['cours impot', 'cours impots', 'cours fiscal', 'tax course', 'cours declaration']],
   ['cours-business', ['cours business', 'cours autonome', 'cours entreprise', 'business course', 'self-employed course', 'self employed course']],
@@ -1644,8 +1904,8 @@ function chatReply(rawMessage, lang) {
     : 'Paiement : virement Interac à ' + INTERAC_EMAIL + ' (dépôt automatique, aucune question de sécurité). Dans le message du virement, indiquez toujours votre référence de commande + votre courriel (ex. REMBOURSE-XXXXXX — vous@exemple.com).';
   const paymentLine = paymentLineBase + (stripeConfigured() ? (en ? ' Or pay by card via Stripe: the Stripe button appears after you submit your order on this site (same email, keep your reference).' : ' Ou payez par carte via Stripe : le bouton Stripe apparaît après l’envoi de votre commande sur ce site (même courriel, gardez votre référence).') : '');
   const deliveryLine = en
-    ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each eBook can be read online in French and English with no download needed (EPUB + PDF files also included as optional downloads); each online course is 4 narrated video lessons in French and 4 in English (slides with burned-in subtitles, written summary per module); eBooks are separate products.'
-    : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook se lit en ligne en français et en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel); chaque cours en ligne comprend 4 leçons vidéo narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés.';
+    ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each CAD eBook can be read online in French and English with no download needed (EPUB + PDF files also included as optional downloads) and each USA eBook in English only; CAD online courses are 4 or 8 narrated video lessons in French and as many in English at 30+ minutes per module, and the USA Taxes course is 8 lessons in English only at 30+ minutes per module (slides with burned-in subtitles, written summary per module); eBooks are separate products. One currency per order (CAD or USD).'
+    : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook CAD se lit en ligne en français et en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel) et chaque eBook USA en anglais seulement; les cours CAD comprennent 4 ou 8 leçons vidéo narrées en français et autant en anglais de 30 minutes et plus par module, et le cours USA Taxes 8 leçons en anglais seulement de 30 minutes et plus par module (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés. Une seule devise par commande (CAD ou USD).';
   const contactLine = en
     ? 'For anything else, write to ' + OWNER_EMAIL + '.'
     : 'Pour toute autre question, écrivez à ' + OWNER_EMAIL + '.';
@@ -1674,8 +1934,8 @@ function chatReply(rawMessage, lang) {
   if (has('lire en ligne', 'lecture en ligne', 'read online', 'online reading',
     'sans telecharger', 'without downloading', 'no download', 'liseuse en ligne')) {
     return en
-      ? 'Yes — every premium eBook can be read online in French AND English, with no download needed. After your Interac payment is received and released (within 24 hours), you get a 📖 Read online link by email: open it and read the whole book in your browser, with a FR/EN toggle. EPUB + PDF files are also included as optional downloads if you want to keep them.\n' + paymentLine + '\n' + disclaimer
-      : 'Oui — chaque eBook premium se lit en ligne en français ET en anglais, sans téléchargement nécessaire. Après réception et libération de votre paiement Interac (dans les 24 h), vous recevez un lien 📖 Lire en ligne par courriel : ouvrez-le et lisez tout le livre dans votre navigateur, avec bascule FR/EN. Les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel si vous voulez les garder.\n' + paymentLine + '\n' + disclaimer;
+      ? 'Yes — every CAD premium eBook can be read online in French AND English, and every USA eBook in English only, with no download needed. After your Interac payment is received and released (within 24 hours), you get a 📖 Read online link by email: open it and read the whole book in your browser, with a FR/EN toggle. EPUB + PDF files are also included as optional downloads if you want to keep them.\n' + paymentLine + '\n' + disclaimer
+      : 'Oui — chaque eBook premium CAD se lit en ligne en français ET en anglais, et chaque eBook USA en anglais seulement, sans téléchargement nécessaire. Après réception et libération de votre paiement Interac (dans les 24 h), vous recevez un lien 📖 Lire en ligne par courriel : ouvrez-le et lisez tout le livre dans votre navigateur, avec bascule FR/EN. Les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel si vous voulez les garder.\n' + paymentLine + '\n' + disclaimer;
   }
   // Specific guide / bundle.
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
@@ -1683,24 +1943,42 @@ function chatReply(rawMessage, lang) {
       const p = PRODUCTS[id];
       if (BUNDLES[id]) {
         const count = BUNDLES[id].length;
+        const cur = productCurrency(p);
+        const fmtB = (c) => formatMoney(c, cur) + ' ' + cur;
         const what = id === 'bundle-ebooks'
-          ? (en ? count + ' premium eBooks (online reading FR/EN, no download needed, plus EPUB + PDF), value ' + formatCAD(30994) + ' CAD' : count + ' eBooks premium (lecture en ligne FR/EN sans téléchargement, plus EPUB + PDF), valeur ' + formatCAD(30994) + ' CAD')
+          ? (en ? count + ' CAD premium eBooks (online reading FR/EN, no download needed, plus EPUB + PDF), value ' + fmtB(92990) : count + ' eBooks premium CAD (lecture en ligne FR/EN sans téléchargement, plus EPUB + PDF), valeur ' + fmtB(92990))
+          : id === 'bundle-ebooks-usa'
+            ? (en ? count + ' USA premium eBooks (online reading in English only, no download needed, plus EPUB + PDF), value ' + fmtB(16998) : count + ' eBooks premium USA (lecture en ligne en anglais seulement, sans téléchargement, plus EPUB + PDF), valeur ' + fmtB(16998))
           : id === 'bundle-cours'
-            ? (en ? count + ' online video courses (narrated lessons FR/EN), value ' + formatCAD(50997) + ' CAD' : count + ' cours vidéo en ligne (leçons narrées FR/EN), valeur ' + formatCAD(50997) + ' CAD')
+            ? (en ? count + ' CAD online video courses (narrated lessons FR/EN), value ' + fmtB(229994) : count + ' cours vidéo CAD en ligne (leçons narrées FR/EN), valeur ' + fmtB(229994))
             : (en ? 'all 23 guides (FR + EN PDFs)' : 'les 23 guides (PDF FR + EN)');
+        const taxNote = cur === 'USD' ? (en ? 'USD, English only' : 'USD, anglais seulement') : (en ? 'CAD, taxes included' : 'CAD, taxes incluses');
         return en
-          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Includes ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. Comprend ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? p.name + ' — ' + formatMoney(p.priceCents, cur) + ' ' + taxNote + '. Includes ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatMoney(p.priceCents, cur) + ' ' + taxNote + '. Comprend ' + what + '.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       if (EBOOK_IDS.includes(id)) {
+        if (EBOOK_USA_IDS.includes(id)) {
+          return en
+            ? p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD, English only. Premium eBook of 12,000+ words and 60+ PDF pages you can read online in English with no download needed (EPUB + PDF files also included as optional downloads). Both USA eBooks together: bundle ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD. One currency per order (CAD or USD).\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+            : p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD, anglais seulement. eBook premium de plus de 12 000 mots et 60 pages PDF et plus, à lire en ligne en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel). Les 2 eBooks USA ensemble : bundle ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD. Une seule devise par commande (CAD ou USD).\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+        }
         return en
-          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Premium eBook you can read online in French AND English with no download needed (EPUB + PDF files also included as optional downloads). All 6 eBooks together: bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. eBook premium à lire en ligne en français ET en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel). Les 6 eBooks ensemble : bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Premium eBook of 12,000+ words and 60+ PDF pages per language you can read online in French AND English with no download needed (EPUB + PDF files also included as optional downloads). All 10 CAD eBooks together: bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. eBook premium de plus de 12 000 mots et 60 pages PDF et plus par langue, à lire en ligne en français ET en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel). Les 10 eBooks CAD ensemble : bundle ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       if (COURSE_IDS.includes(id)) {
+        if (COURSE_USA_IDS.includes(id)) {
+          return en
+            ? p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD, English only. Video lessons only: 8 narrated lessons in English, 30+ minutes per module (slides with burned-in subtitles, written summary per module, access by signed link for 365 days after release). The eBook is a separate product. One currency per order (CAD or USD).\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+            : p.name + ' — ' + formatMoney(p.priceCents, 'USD') + ' USD, anglais seulement. Leçons vidéo seulement : 8 leçons narrées en anglais, 30 minutes et plus par module (diapositives avec sous-titres intégrés, résumé écrit par module, accès par lien signé pendant 365 jours après libération). L\'eBook est un produit séparé. Une seule devise par commande (CAD ou USD).\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+        }
+        const longCourse = ['cours-retraite', 'cours-immobilier', 'cours-crypto'].includes(id);
+        const lessonNoteEn = longCourse ? '8 narrated lessons in French and 8 in English, 30+ minutes per module' : '4 narrated lessons in French and 4 in English';
+        const lessonNoteFr = longCourse ? '8 leçons narrées en français et 8 en anglais, 30 minutes et plus par module' : '4 leçons narrées en français et 4 en anglais';
         return en
-          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles, written summary per module, access by signed link for 365 days after release). The eBook is a separate product. All 3 courses: bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. Leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés, résumé écrit par module, accès par lien signé pendant 365 jours après libération). L\'eBook est un produit séparé. Les 3 cours : bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
+          ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. Video lessons only: ' + lessonNoteEn + ' (slides with burned-in subtitles, written summary per module, access by signed link for 365 days after release). The eBook is a separate product. All 6 CAD courses: bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes included.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
+          : p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes incluses. Leçons vidéo seulement : ' + lessonNoteFr + ' (diapositives avec sous-titres intégrés, résumé écrit par module, accès par lien signé pendant 365 jours après libération). L\'eBook est un produit séparé. Les 6 cours CAD : bundle ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ', taxes incluses.\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
       }
       return en
         ? p.name + ' — ' + formatCAD(p.priceCents) + ' CAD, taxes included. (French + English PDFs; all 23 guides together: bundle ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.)\n' + paymentLine + '\n' + deliveryLine + '\n' + disclaimer
@@ -1710,20 +1988,22 @@ function chatReply(rawMessage, lang) {
   // Generic eBooks / courses question.
   if (has('ebook', 'e-book', 'livre numerique', 'livres')) {
     return en
-      ? 'REMBOURSÉ premium eBooks (online reading in French AND English, no download needed, plus EPUB + PDF files; CAD taxes included):\n' + chatEbookList() +
-        '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included, value ' + formatCAD(30994) + ')\n' +
+      ? 'REMBOURSÉ premium eBooks (10 CAD eBooks with online reading in French AND English, taxes included, plus 2 USA eBooks in English only priced in USD; no download needed, EPUB + PDF files included):\n' + chatEbookList() +
+        '\n• Bundle eBooks — all 10 CAD eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included, value ' + formatCAD(92990) + ')' +
+        '\n• Bundle eBooks USA — both USA eBooks — ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD (English only, value ' + formatMoney(16998, 'USD') + ' USD)\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-      : 'Les eBooks premium REMBOURSÉ (lecture en ligne en français ET en anglais, sans téléchargement nécessaire, plus fichiers EPUB + PDF; CAD taxes incluses) :\n' + chatEbookList() +
-        '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(30994) + ')\n' +
+      : 'Les eBooks premium REMBOURSÉ (10 eBooks CAD à lire en ligne en français ET en anglais, taxes incluses, plus 2 eBooks USA en anglais seulement en USD; sans téléchargement nécessaire, fichiers EPUB + PDF inclus) :\n' + chatEbookList() +
+        '\n• Bundle eBooks — les 10 eBooks CAD — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(92990) + ')' +
+        '\n• Bundle eBooks USA — les 2 eBooks USA — ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD (anglais seulement, valeur ' + formatMoney(16998, 'USD') + ' USD)\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
   }
   if (has('cours', 'course', 'video', 'formation en ligne', 'online course')) {
     return en
-      ? 'REMBOURSÉ online courses — video lessons only (4 narrated lessons in French and 4 in English, slides with burned-in subtitles, written summary per module, CAD taxes included; eBooks are separate products):\n' + chatCourseList() +
-        '\n• Bundle cours — all 3 courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included, value ' + formatCAD(50997) + ')\n' +
+      ? 'REMBOURSÉ online courses — video lessons only (6 CAD courses (4 or 8 narrated lessons in French and as many in English, 30+ minutes per module), taxes included, plus the USA Taxes course with 8 lessons in English only at 30+ minutes per module priced in USD; slides with burned-in subtitles, written summary per module; eBooks are separate products):\n' + chatCourseList() +
+        '\n• Bundle cours — all 6 CAD courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included, value ' + formatCAD(229994) + ')\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer
-      : 'Les cours en ligne REMBOURSÉ — leçons vidéo seulement (4 leçons narrées en français et 4 en anglais, diapositives avec sous-titres intégrés, résumé écrit par module, CAD taxes incluses; les eBooks sont des produits séparés) :\n' + chatCourseList() +
-        '\n• Bundle cours — les 3 cours — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(50997) + ')\n' +
+      : 'Les cours en ligne REMBOURSÉ — leçons vidéo seulement (6 cours CAD (4 ou 8 leçons narrées en français et autant en anglais, 30 minutes et plus par module), taxes incluses, plus le cours USA Taxes avec 8 leçons en anglais seulement de 30 minutes et plus par module en USD; diapositives avec sous-titres intégrés, résumé écrit par module; les eBooks sont des produits séparés) :\n' + chatCourseList() +
+        '\n• Bundle cours — les 6 cours CAD — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses, valeur ' + formatCAD(229994) + ')\n' +
         paymentLine + '\n' + deliveryLine + '\n' + disclaimer;
   }
   // Catalogue / prices.
@@ -1732,17 +2012,19 @@ function chatReply(rawMessage, lang) {
     return en
       ? 'Here are the REMBOURSÉ guides (23 Canada guides (French + English PDFs) in CAD taxes included):\n' + chatGuideList() +
         '\n• Bundle complet — all 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes included)' +
-        '\nPremium eBooks (online reading FR/EN, no download needed, plus EPUB + PDF):\n' + chatEbookList() +
-        '\n• Bundle eBooks — all 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included)' +
-        '\nOnline courses (video lessons only, FR/EN):\n' + chatCourseList() +
-        '\n• Bundle cours — all 3 courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included)\n' +
+        '\nPremium eBooks (10 CAD online reading FR/EN + 2 USA English only in USD, no download needed, plus EPUB + PDF):\n' + chatEbookList() +
+        '\n• Bundle eBooks — all 10 CAD eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes included)' +
+        '\n• Bundle eBooks USA — both USA eBooks — ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD (English only)' +
+        '\nOnline courses (video lessons only, 6 CAD FR/EN + USA Taxes English only in USD):\n' + chatCourseList() +
+        '\n• Bundle cours — all 6 CAD courses — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes included)\n' +
         paymentLine + '\n' + deliveryLine
       : 'Voici les guides REMBOURSÉ (23 guides Canada en français et en anglais, CAD taxes incluses) :\n' + chatGuideList() +
         '\n• Bundle complet — les 23 guides — ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ' CAD (taxes incluses)' +
-        '\neBooks premium (lecture en ligne FR/EN sans téléchargement, plus EPUB + PDF) :\n' + chatEbookList() +
-        '\n• Bundle eBooks — les 6 eBooks — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses)' +
-        '\nCours en ligne (leçons vidéo seulement, FR/EN) :\n' + chatCourseList() +
-        '\n• Bundle cours — les 3 cours — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses)\n' +
+        '\neBooks premium (10 CAD lecture en ligne FR/EN + 2 USA anglais seulement en USD, sans téléchargement, plus EPUB + PDF) :\n' + chatEbookList() +
+        '\n• Bundle eBooks — les 10 eBooks CAD — ' + formatCAD(PRODUCTS['bundle-ebooks'].priceCents) + ' CAD (taxes incluses)' +
+        '\n• Bundle eBooks USA — les 2 eBooks USA — ' + formatMoney(PRODUCTS['bundle-ebooks-usa'].priceCents, 'USD') + ' USD (anglais seulement)' +
+        '\nCours en ligne (leçons vidéo seulement, 6 CAD FR/EN + USA Taxes anglais seulement en USD) :\n' + chatCourseList() +
+        '\n• Bundle cours — les 6 cours CAD — ' + formatCAD(PRODUCTS['bundle-cours'].priceCents) + ' CAD (taxes incluses)\n' +
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.
@@ -1758,8 +2040,8 @@ function chatReply(rawMessage, lang) {
   // Format / language.
   if (has('pdf', 'epub', 'format', 'langue', 'language', 'anglais', 'english', 'francais', 'french')) {
     return en
-      ? 'Guides are PDF files in French AND English (both included). Premium eBooks can be read online in French AND English with no download needed (after payment is released, you get a 📖 Read online link by email), and EPUB + PDF files are also included as optional downloads. Online courses are video lessons only: 4 narrated lessons in French and 4 in English (slides with burned-in subtitles), accessed by signed link; eBooks are separate products. Delivery is by email within 24 hours after payment is received (no automatic delivery).'
-      : 'Les guides sont des fichiers PDF en français ET en anglais (les deux inclus). Les eBooks premium se lisent en ligne en français ET en anglais, sans téléchargement nécessaire (après libération du paiement, vous recevez un lien 📖 Lire en ligne par courriel), et les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel. Les cours en ligne sont des leçons vidéo seulement : 4 leçons narrées en français et 4 en anglais (diapositives avec sous-titres intégrés), accessibles par lien signé; les eBooks sont des produits séparés. Livraison par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
+      ? 'Guides are PDF files in French AND English (both included). CAD premium eBooks can be read online in French AND English and USA eBooks in English only, with no download needed (after payment is released, you get a 📖 Read online link by email), and EPUB + PDF files are also included as optional downloads. Online courses are video lessons only: CAD courses have 4 or 8 narrated lessons in French and as many in English at 30+ minutes per module, and the USA Taxes course has 8 lessons in English only at 30+ minutes per module (slides with burned-in subtitles), accessed by signed link; eBooks are separate products. One currency per order (CAD or USD). Delivery is by email within 24 hours after payment is received (no automatic delivery).'
+      : 'Les guides sont des fichiers PDF en français ET en anglais (les deux inclus). Les eBooks premium CAD se lisent en ligne en français ET en anglais et les eBooks USA en anglais seulement, sans téléchargement nécessaire (après libération du paiement, vous recevez un lien 📖 Lire en ligne par courriel), et les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel. Les cours en ligne sont des leçons vidéo seulement : les cours CAD existants ont 4 leçons narrées en français et 4 en anglais, les nouveaux cours CAD longs ont 8 et 8 de 30 minutes et plus par module, et le cours USA Taxes a 8 leçons en anglais seulement de 30 minutes et plus par module (diapositives avec sous-titres intégrés), accessibles par lien signé; les eBooks sont des produits séparés. Une seule devise par commande (CAD ou USD). Livraison par courriel dans les 24 h suivant la réception du paiement (aucune livraison automatique).';
   }
   // How to order.
   if (has('commander', 'acheter', 'order', 'buy', 'comment ca marche', 'how it works', 'how do i')) {
@@ -1770,8 +2052,8 @@ function chatReply(rawMessage, lang) {
   // Taxes included.
   if (has('taxe', 'tax', 'tps', 'tvq', 'gst', 'qst', 'incluse', 'included')) {
     return en
-      ? 'Yes — every price shown on REMBOURSÉ is in CAD with taxes included. The 23-guide bundle is ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.'
-      : 'Oui — tous les prix affichés sur REMBOURSÉ sont en CAD, taxes incluses. Le bundle des 23 guides est ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.';
+      ? 'Yes — CAD prices shown on REMBOURSÉ include taxes; USA products are priced in USD, English only, and each order uses one currency (CAD or USD). The 23-guide bundle is ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included.'
+      : 'Oui — les prix CAD affichés sur REMBOURSÉ incluent les taxes; les produits USA sont en USD, anglais seulement, et chaque commande utilise une seule devise (CAD ou USD). Le bundle des 23 guides est ' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses.';
   }
   // Contact.
   if (has('contact', 'courriel', 'email', 'telephone', 'phone', 'joindre', 'reach')) {
@@ -1962,4 +2244,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, PRODUCT_FILES, BUNDLES, GUIDE_IDS, EBOOK_IDS, COURSE_IDS, COURSES, courseVideoFile, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, stripeConfigured, stripeBusinessName, stripeCheckoutParams, createStripeCheckoutSession, signToken, verifyToken, releaseConfigured, videosConfigured, renderEpubHtml, sanitizeEpubChapter };
+module.exports = { server, PRODUCTS, PRODUCT_PDF, PRODUCT_PDFS, PRODUCT_FILES, BUNDLES, GUIDE_IDS, EBOOK_IDS, EBOOK_CAD_IDS, EBOOK_USA_IDS, COURSE_IDS, COURSE_CAD_IDS, COURSE_USA_IDS, COURSES, courseVideoFile, courseLangs, ebookLangs, expandProductIds, validateOrder, buildOrderResponse, formatCAD, formatMoney, chatReply, emailjsConfigured, stripeConfigured, stripeBusinessName, stripeCheckoutParams, createStripeCheckoutSession, signToken, verifyToken, releaseConfigured, videosConfigured, renderEpubHtml, sanitizeEpubChapter };
