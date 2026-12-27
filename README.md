@@ -186,20 +186,20 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - Bundle haussé : 519,99 $ → **599,99 $** pour les 23 guides FR+EN (valeur 1 452,77 $, économie 852,78 $).
 - `guides.enc` reconstruit : 46 PDF, **nouveau `REMBOURSE_SECRET`** dans `.release-secret.local` (gitignoré, jamais commité) — à mettre dans Railway dans le même déploiement que ce code + ce `guides.enc`, sinon Release docs/téléchargements échouent.
 
-## eBooks premium + cours en ligne (2026-12-23)
+## eBooks premium + cours en ligne (2026-12-23, historique — remplacé par le catalogue premium 2026-12-24 en fin de fichier)
 - **6 eBooks premium** (12 chapitres + annexe, ~4 000-4 600 mots FR, exemples fictifs, listes de contrôle, disclaimer info générale) livrés **EPUB + PDF, FR + EN** (4 fichiers/eBook) : L'Argent au Québec 39,99 $; Impôts Québec + fédéral 49,99 $; Travailleur autonome 49,99 $; Immobilier 59,99 $; Investir 49,99 $; Entreprise 59,99 $ (CAD, taxes incluses). **Bundle eBooks : 199,99 $** (valeur 309,94 $).
 - **3 cours en ligne** : L'Argent au Québec 149,99 $; Impôts Québec + fédéral 179,99 $; Business & travail autonome 179,99 $ (CAD, taxes incluses). Chaque cours = eBook correspondant (EPUB + PDF, FR + EN) + **4 leçons vidéo narrées FR + 4 EN** (~5 min chacune, diapositives + sous-titres brûlés, voix Piper TTS locale — leçons narrées honnêtes, aucun avatar humain réaliste). **Bundle cours : 399,99 $** (valeur 509,97 $).
 - Bundles à **listes de membres explicites** : `bundle-complet` = 23 guides seulement (jamais les eBooks/cours), `bundle-ebooks` = 6 eBooks, `bundle-cours` = 3 cours.
 - `PRODUCT_FILES` généralise la livraison : guides FR/EN PDF; eBooks/cours FR PDF + EN PDF + FR EPUB + EN EPUB, étiquettes dans le courriel de livraison, `Content-Type` PDF vs `application/epub+zip`, seuls les fichiers du produit acheté sont servis (403 sinon / token falsifié).
 - **Vidéos chiffrées** : `videos.enc.part001…` (parties < 20 Mo) + `videos-index.json` (noms/offsets/IV/tags seulement). Chaque MP4 est chiffré AES-256-GCM (clé dérivée de `REMBOURSE_SECRET`, label `videos`); aucun MP4 en clair dans le repo. Page cours `/cours?token&c=<cours>` (modules FR/EN + liens eBook) et streaming `/video` avec **Range (206)**, token signé nommant le cours acheté, 403 sinon. Accès cours : token 365 jours (14 jours sans cours).
 - Sources : manuscrits `~/workspace/produits-digitaux/ebooks/*.txt` (+ `en/`), scripts vidéo `~/workspace/produits-digitaux/cours/*.txt` (+ `en/`), MP4 en clair seulement dans `~/workspace/produits-digitaux/cours/videos/` (jamais commités).
-- Rebuild : `~/workspace/.ebook-tools/venv/bin/python ~/workspace/produits-digitaux/scripts/build_ebooks.py`, puis `.../build_courses.py`, puis `node scripts/build-guides.js` (70 fichiers : 58 PDF + 12 EPUB) et `node scripts/build-videos.js` (24 vidéos).
-- ⚠️ **Nouveau `REMBOURSE_SECRET`** dans `.release-secret.local` (gitignoré, chmod 600) : à mettre dans Railway **dans le même déploiement** que ce code + `guides.enc` + `videos.enc.part*` + `videos-index.json`, sinon Release docs/téléchargements/vidéos échouent. Les anciens liens de libération/téléchargement cesseront de fonctionner. Supprimer `.release-secret.local` après le déploiement.
+- Rebuild : `~/workspace/.ebook-tools/venv/bin/python ~/workspace/produits-digitaux/scripts/build_ebooks.py`, puis `.../build_courses.py`, puis `node scripts/build-guides.js` (90 fichiers : 68 PDF + 22 EPUB) et `node scripts/build-videos.js` (80 vidéos).
+- ⚠️ **Nouveau `REMBOURSE_SECRET`** dans `.release-secret.local` (gitignoré, chmod 600) : à mettre dans Railway **dans le même déploiement** que ce code + `guides.enc` + `videos.enc.part*` + `videos-index.json`, sinon Release docs/téléchargements/vidéos échouent. Les anciens liens de libération/téléchargement cesseront de fonctionner. Ne pas supprimer `.release-secret.local` avant le transfert confirmé vers Railway.
 - **Correction King (2026-12-23) : les cours sont des leçons VIDÉO seulement** — aucun eBook EPUB/PDF inclus dans `cours-argent`/`cours-impots`/`cours-business`/`bundle-cours`, prix inchangés (149,99 $ / 179,99 $ / 179,99 $ / bundle 399,99 $). Les eBooks restent des produits séparés (section + bundle-ebooks). La page cours affiche les vidéos FR/EN + un résumé écrit/liste de contrôle par module; la libération d'un cours donne seulement l'accès vidéo (365 jours), le téléchargement d'eBook exige l'achat séparé de l'eBook.
 
 ## Lecture en ligne des eBooks (2026-12-23)
 - **📖 Lire en ligne, sans téléchargement** : après Release docs, le courriel de livraison met en premier, pour chaque eBook acheté, un lien principal « 📖 Lire en ligne » vers `GET /lire?token=<token de téléchargement>&p=<ebook-id>&lang=fr|en` (même token signé que les téléchargements/cours; les bundles sont déjà expansés en membres dans `payload.i`). Les téléchargements PDF/EPUB de l'eBook deviennent secondaires (boutons plus bas dans le courriel et au bas de la page de lecture); guides et cours inchangés.
-- La page de lecture déchiffre l'EPUB depuis le même `guides.enc` en mémoire, le dézippe avec un parseur minimal intégré (stored + deflate via `zlib.inflateRawSync`, zéro dépendance), suit l'ordre du spine OPF et assainit les chapitres XHTML (scripts/styles/liens/images/formulaires et tous les attributs retirés; titres, paragraphes, listes et tableaux préservés). Table des matières, bascule FR/EN, boutons de téléchargement PDF/EPUB optionnels sous le texte. Cache mémoire seulement (12 rendus max), aucun stockage, CSP stricte sans script.
+- La page de lecture déchiffre l'EPUB depuis le même `guides.enc` en mémoire, le dézippe avec un parseur minimal intégré (stored + deflate via `zlib.inflateRawSync`, zéro dépendance), suit l'ordre du spine OPF et assainit les chapitres XHTML (scripts/styles/liens/images/formulaires et tous les attributs retirés; titres, paragraphes, listes et tableaux préservés). Table des matières, bascule FR/EN, boutons de téléchargement PDF/EPUB optionnels sous le texte. Cache mémoire seulement (24 rendus max), aucun stockage, CSP stricte sans script.
 - Accès strict : `payload.i` doit nommer cet eBook précis — token de libération non payé, token falsifié, autre eBook ou token de cours seul → 403. Validité inchangée (14 jours, 365 jours si un cours est dans la commande). **Aucun changement d'archive ni de secret** : déployer seulement `server.js` + `public/index.html` + `public/app.js` (+ ce README).
 
 ## Paiement Stripe (optionnel, Interac toujours disponible)
@@ -210,3 +210,32 @@ l'avis est affiché dans le pied de page du site et dans la FAQ.
 - Interac reste toujours affiché en premier et disponible. Le client garde sa référence et utilise le même courriel sur Stripe.
 - Livraison inchangée : King confirme le paiement (Interac OU Stripe) puis clique Release docs dans l'email de commande. `GET /health` → `stripe_configured`, `stripe_business_name`.
 - ⚠️ Sans `STRIPE_SECRET_KEY`, aucun bouton Stripe ne s'affiche (Interac seulement). Les paiements live exigent le compte Stripe vérifié (identité) par King.
+
+## Admin (King seulement) — visites, paiements, abonnements
+- Compteur de visites anonyme sur la page d'accueil : nombre seulement, **aucune IP conservée**.
+- Base admin : paiements/commandes et abonnements enregistrés (référence, courriel, items, montant, statut, expiration) — jamais de dossier, NAS, document ou IP.
+- Page : `/admin-stats.html` (mot de passe `ADMIN_PASSWORD`, env Railway seulement). API : `POST /api/admin/stats` {password}.
+- Persistance permanente : définir `DATABASE_URL` (Postgres/Neon, une base séparée par site) dans Railway. Sans ça : SQLite local (dev) / mémoire, remis à zéro au redéploiement.
+
+## Catalogue premium — mise à jour 2026-12-24 (46 produits)
+
+Cette section remplace les prix/comptes eBooks et cours des sections précédentes.
+
+### eBooks premium (12 000+ mots, 60+ pages PDF par langue, 1 h+ de lecture, EPUB + PDF + lecteur en ligne /lire)
+CAD FR+EN : ebook-argent-quebec 79,99 $ · ebook-impots-complet 89,99 $ · ebook-travailleur-autonome 89,99 $ · ebook-immobilier 99,99 $ · ebook-investir 89,99 $ · ebook-entreprise 99,99 $ · ebook-retraite-avancee 89,99 $ · ebook-succession-avancee 99,99 $ · ebook-flip-avance 99,99 $ · ebook-crypto-avance 89,99 $ (total individuel 929,90 $).
+Bundle eBooks CAD (les 10) : 499,99 $ (économie 429,91 $).
+USA English only USD : ebook-usa-taxes 79,99 $ USD · ebook-usa-business 89,99 $ USD (total 169,98 $ USD).
+Bundle eBooks USA (les 2) : 149,99 $ USD (économie 19,99 $ USD).
+
+### Cours vidéo seulement (slides narrées Piper + sous-titres incrustés, résumé écrit par module)
+CAD FR+EN, 4 modules par langue, **30 min et plus par module** (régénérés 2026-12-27, règle King : tous les cours ≥30 min/vidéo) : cours-argent 299,99 $ · cours-impots 299,99 $ · cours-business 299,99 $.
+CAD FR+EN, 8 modules par langue, 30 min et plus par module : cours-retraite 449,99 $ · cours-immobilier 499,99 $ · cours-crypto 449,99 $.
+Bundle cours CAD (les 6 cours CAD, 72 leçons FR+EN) : 1 499,99 $ (valeur individuelle 2 299,94 $, économie 799,95 $). Le cours USA n'est pas inclus.
+USA English only USD : cours-usa-taxes 399,99 $ USD (8 modules EN, 30 min et plus par module; une demande FR sert la vidéo EN).
+
+### Règles inchangées
+- Une seule devise par commande (CAD + USD rejeté). Interac en premier, Stripe en second si configuré.
+- Livraison seulement après le clic Release docs de King dans son email de commande; le client reçoit seulement les produits achetés. Accès non payé/altéré = 403.
+- Archives chiffrées : guides.enc (90 fichiers : 68 PDF + 22 EPUB) + videos.enc.partNNN + videos-index.json, chiffrées avec REMBOURSE_SECRET. Le secret de rebuild local vit dans .release-secret.local (gitignoré, jamais commité); la même valeur doit être mise dans Railway REMBOURSE_SECRET dans le même déploiement que les nouvelles archives, sinon les liens ne fonctionneront pas.
+- Rebuild : guides via `node scripts/build-guides.js` (lit .release-secret.local), vidéos via `node scripts/build-videos.js` (même secret, parties de 18 Mo).
+- Archive vidéo distante : `VIDEOS_ARCHIVE_URLS` = URLs de chunks séparées par des virgules (chaque chunk ≤20 Mo, ex. assets GitHub Release; l'archive = concaténation des chunks, Range inter-chunks, tailles découvertes par HEAD) — prioritaire sur `VIDEOS_ARCHIVE_URL` (archive unique), lui-même prioritaire sur les parties locales `videos.enc.partNNN`.
