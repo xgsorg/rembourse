@@ -99,7 +99,7 @@ const I18N_EN = {
   heroSeeGuides: 'See the guides',
   heroHow: 'How it works',
   heroPoint1: '✓ Taxes included, no hidden fees',
-  heroPoint2: '✓ Pay by Interac e-Transfer',
+  heroPoint2: '✓ Pay by card via Stripe',
   heroPoint3: '✓ Delivered by email within 24 hours',
   guidesTitle: 'Our guides',
   guidesSub: 'Choose a guide, or get the complete bundle and save $852.78.',
@@ -119,10 +119,9 @@ const I18N_EN = {
   step1Title: 'Order',
   step1Text: 'Choose your guides, enter your name and email, and confirm your order in one click. ' +
     'You will receive an order reference (e.g. REMBOURSE-XXXXXX).',
-  step2Title: 'Pay by Interac e-Transfer',
-  step2Text: 'Send the total (taxes included) by Interac e-Transfer to <strong>ligne15000@outlook.com</strong> ' +
-    '— autodeposit is on, no security question needed. Include your order reference and your email ' +
-    'in the transfer message.',
+  step2Title: 'Pay by card via Stripe',
+  step2Text: 'After confirming, click the Stripe button and pay the total shown by card. ' +
+    'Use the same email as for your order and keep your order reference.',
   step3Title: 'Receive your guides',
   step3Text: 'Once your payment is received, your guides are sent <strong>manually by email</strong> ' +
     'to the address you provided, within <strong>24 hours</strong>. Check your junk mail folder too.',
@@ -136,24 +135,23 @@ const I18N_EN = {
   emailLabel: 'Delivery email',
   emailPlaceholder: 'you@example.ca',
   emailHint: 'Your guides will be sent to this address once your payment is received.',
-  formHint: 'When you confirm, you will receive your order reference and the Interac payment ' +
-    'instructions. Nothing is paid on this site.',
+  formHint: 'When you confirm, you will receive your order reference and the Stripe ' +
+    'card payment button.',
   faqTitle: 'Frequently asked questions',
   faq1q: 'How will I receive my guides?',
   faq1a: 'By email, at the address you enter in the form. Guides are sent manually after your ' +
-    'Interac e-Transfer is received, within 24 hours. Please check your junk mail folder. ' +
+    'Stripe payment is received, within 24 hours. Please check your junk mail folder. ' +
     'Every guide includes both the French and English PDF.',
   faq2q: 'How do I pay?',
-  faq2a: 'By Interac e-Transfer to <strong>ligne15000@outlook.com</strong>. Autodeposit is enabled: ' +
-    'no security question to create. In the transfer message, you must include your order reference ' +
-    '(e.g. REMBOURSE-XXXXXX) and your email, so we can match your payment to your order.',
+  faq2a: 'By card via Stripe. After confirming your order, click the Stripe button shown ' +
+    'and pay the total indicated. Use the same email as for your order and keep your order ' +
+    'reference (e.g. REMBOURSE-XXXXXX), so we can match your payment to your order.',
   faq3q: 'Do prices include taxes?',
   faq3a: 'CAD prices include taxes. USA products are priced in USD, English only. Each order uses one currency (CAD or USD), and your cart total is the exact amount to pay.',
   faq4q: 'What happens after I order?',
-  faq4a: 'You receive an order reference. If your order is sent automatically, all that is left is ' +
-    'to pay; otherwise, a button lets you email us your order (pre-filled message). Then send your ' +
-    'Interac e-Transfer with the reference in the message. Once payment is received, your guides ' +
-    'are emailed to you within 24 hours.',
+  faq4a: 'You receive an order reference; your order is emailed to us (a pre-filled email ' +
+    'button remains available as a backup). Then pay by card with the Stripe button shown. ' +
+    'Once payment is received, your guides are emailed to you within 24 hours.',
   faq5q: 'What if I have not received anything after 24 hours?',
   faq5a: 'First check your junk mail, then write to us at <strong>ligne15000@outlook.com</strong> ' +
     'with your order reference. We will check that your payment was received and resend your guides.',
@@ -170,7 +168,7 @@ const I18N_EN = {
     'only and does not constitute personalized tax, accounting or legal advice. Tax rules change and ' +
     'every situation is different; check the rules in effect with the Canada Revenue Agency and ' +
     'Revenu Québec, or consult a professional for your specific case.',
-  footerMuted: 'No order is stored on this site. Payment by Interac e-Transfer, manual email delivery ' +
+  footerMuted: 'No order is stored on this site. Payment by card via Stripe, manual email delivery ' +
     'within 24 hours after payment is received.',
   promoBtnAria: 'See the offer',
   closeAria: 'Close',
@@ -178,7 +176,7 @@ const I18N_EN = {
   promoText: 'All <strong>23 guides</strong> in French and English for <strong>$599.99</strong> CAD, taxes included — ' +
     'instead of $1,452.77. Also: <strong>10 CAD premium eBooks</strong> (EPUB + PDF, FR + EN) bundled at <strong>$499.99</strong>, ' +
     '<strong>2 USA eBooks</strong> (English only) bundled at <strong>$149.99 USD</strong> and <strong>6 CAD online video courses</strong> (FR/EN) bundled at <strong>$1,499.99</strong>, CAD taxes included.',
-  promoPoint1: '✓ Pay by Interac e-Transfer',
+  promoPoint1: '✓ Pay by card via Stripe',
   promoPoint2: '✓ Delivered by email within 24 hours after payment is received',
   promoPoint3: '✓ Taxes included, no hidden fees',
   promoCta: 'See the bundle',
@@ -531,7 +529,7 @@ const CARDS_EN = {
 const STR = {
   fr: {
     pageTitle: 'REMBOURSÉ — Guides fiscaux Québec & fédéral',
-    metaDesc: 'REMBOURSÉ — guides fiscaux numériques en français et en anglais : maximiser son remboursement, autonome, locatif, famille, retraité, crypto, flip immobilier, succession, budget et dettes. Prix en CAD, taxes incluses. Paiement par virement Interac, livraison par courriel sous 24 h.',
+    metaDesc: 'REMBOURSÉ — guides fiscaux numériques en français et en anglais : maximiser son remboursement, autonome, locatif, famille, retraité, crypto, flip immobilier, succession, budget et dettes. Prix en CAD, taxes incluses. Paiement par carte via Stripe, livraison par courriel sous 24 h.',
     addToCart: 'Ajouter au panier',
     addBundle: 'Ajouter le bundle au panier',
     added: '✓ Ajouté au panier',
@@ -546,31 +544,27 @@ const STR = {
     errGeneric: 'Une erreur est survenue. Réessayez.',
     resultTitle: '✓ Commande créée — plus que 2 étapes',
     resultSentTitle: '✓ Commande envoyée automatiquement',
-    resultSentText: 'Votre commande nous a été envoyée automatiquement par courriel. Il ne reste qu’à payer par virement Interac ci-dessous.',
+    resultSentText: 'Votre commande nous a été envoyée automatiquement par courriel. Il ne reste qu’à payer par carte via Stripe ci-dessous.',
     refLabel: 'Votre référence de commande :',
     totalLabel: 'Total (taxes incluses) :',
     mailBtn: '✉ 1. Envoyer ma commande par courriel',
     mailHint: 'Ce bouton ouvre votre application courriel avec le message déjà rempli — il ne reste qu’à l’envoyer. Sans application courriel, écrivez à {to} en indiquant la référence {ref}.',
     mailBtnOptional: '✉ (Optionnel) Renvoyer ma commande par courriel',
     mailHintOptional: 'Votre commande est déjà envoyée automatiquement : ce bouton est seulement une copie de secours, au cas où. Sans application courriel, vous pouvez aussi écrire à {to} en indiquant la référence {ref}.',
-    interacTitle2: '2. Payez par virement Interac',
-    interacTitleNext: 'Étape suivante : payez par virement Interac',
-    stripeTitle: 'Ou payez par carte via Stripe',
+    stripeTitle2: '2. Payez par carte via Stripe',
+    stripeTitleNext: 'Étape suivante : payez par carte via Stripe',
+    stripeUnavailable: 'Le paiement Stripe n’est pas disponible pour le moment. Gardez votre référence et écrivez-nous par courriel : nous vous aiderons à terminer votre commande.',
     stripeBtn: '💳 Payer sur Stripe',
     amountLabel: 'Montant exact : ',
     amountSuffix: ' CAD (taxes incluses)',
-    sendToLabel: 'À envoyer à : ',
-    autoDepositLabel: 'Dépôt automatique : ',
-    autoDepositValue: 'oui — aucune question de sécurité',
-    transferMsgLabel: 'Message du virement (obligatoire) : ',
     deliveryLabel: 'Livraison : ',
     deliveryText: 'Vos documents vous seront envoyés par courriel sous 24 h après réception du paiement : 📖 lien de lecture en ligne pour vos eBooks (CAD FR/EN, USA anglais seulement, sans téléchargement), fichiers EPUB/PDF optionnels, guides et accès aux cours vidéo. Vérifiez aussi vos courriels indésirables.',
-    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les eBooks (📖 lecture en ligne CAD FR/EN et USA anglais seulement, sans téléchargement), les cours vidéo, les prix CAD/USD, le paiement Interac ou la livraison. (Ne transmettez jamais votre NAS ici.)',
+    chatGreeting: 'Bonjour ! Posez-moi vos questions sur les guides, les eBooks (📖 lecture en ligne CAD FR/EN et USA anglais seulement, sans téléchargement), les cours vidéo, les prix CAD/USD, le paiement par carte via Stripe ou la livraison. (Ne transmettez jamais votre NAS ici.)',
     chatError: 'Désolé, je n’ai pas pu répondre. Écrivez-nous à ligne15000@outlook.com et nous vous répondrons par courriel.',
   },
   en: {
     pageTitle: 'REMBOURSÉ — Quebec & Federal Tax Guides',
-    metaDesc: 'REMBOURSÉ — digital tax guides in French and English: maximize your refund, self-employed, rental income, family, retiree, crypto, real estate flipping, estates, budget and debt. Prices in CAD, taxes included. Pay by Interac e-Transfer, delivered by email within 24 hours.',
+    metaDesc: 'REMBOURSÉ — digital tax guides in French and English: maximize your refund, self-employed, rental income, family, retiree, crypto, real estate flipping, estates, budget and debt. Prices in CAD, taxes included. Pay by card via Stripe, delivered by email within 24 hours.',
     addToCart: 'Add to cart',
     addBundle: 'Add the bundle to cart',
     added: '✓ Added to cart',
@@ -585,26 +579,22 @@ const STR = {
     errGeneric: 'Something went wrong. Please try again.',
     resultTitle: '✓ Order created — just 2 steps left',
     resultSentTitle: '✓ Order sent automatically',
-    resultSentText: 'Your order was sent to us automatically by email. All that is left is to pay by Interac e-Transfer below.',
+    resultSentText: 'Your order was sent to us automatically by email. All that is left is to pay by card via Stripe below.',
     refLabel: 'Your order reference:',
     totalLabel: 'Total (taxes included):',
     mailBtn: '✉ 1. Email my order',
     mailHint: 'This button opens your email app with the message already filled in — just press send. If you have no email app, write to {to} and include reference {ref}.',
     mailBtnOptional: '✉ (Optional) Resend my order by email',
     mailHintOptional: 'Your order has already been sent automatically: this button is only a backup copy, just in case. If you have no email app, you can also write to {to} and include reference {ref}.',
-    interacTitle2: '2. Pay by Interac e-Transfer',
-    interacTitleNext: 'Next step: pay by Interac e-Transfer',
-    stripeTitle: 'Or pay by card via Stripe',
+    stripeTitle2: '2. Pay by card via Stripe',
+    stripeTitleNext: 'Next step: pay by card via Stripe',
+    stripeUnavailable: 'Stripe payment is unavailable right now. Keep your reference and write to us by email: we will help you complete your order.',
     stripeBtn: '💳 Pay on Stripe',
     amountLabel: 'Exact amount: ',
     amountSuffix: ' CAD (taxes included)',
-    sendToLabel: 'Send to: ',
-    autoDepositLabel: 'Autodeposit: ',
-    autoDepositValue: 'yes — no security question needed',
-    transferMsgLabel: 'Transfer message (required): ',
     deliveryLabel: 'Delivery: ',
     deliveryText: 'Your documents will be emailed within 24 hours after your payment is received: 📖 online-reading link for your eBooks (CAD FR/EN, USA English only, no download needed), optional EPUB/PDF files, guides and video course access. Check your junk mail folder too.',
-    chatGreeting: 'Hello! Ask me about the guides, eBooks, video courses, CAD/USD prices, Interac payment or delivery. Guides include FR + EN PDFs; CAD eBooks can be read online FR/EN and USA eBooks in English only, with no download needed (EPUB + PDF also included). (Never share your SIN here.)',
+    chatGreeting: 'Hello! Ask me about the guides, eBooks, video courses, CAD/USD prices, card payment via Stripe or delivery. Guides include FR + EN PDFs; CAD eBooks can be read online FR/EN and USA eBooks in English only, with no download needed (EPUB + PDF also included). (Never share your SIN here.)',
     chatError: 'Sorry, I could not reply. Write to us at ligne15000@outlook.com and we will answer by email.',
   },
 };
@@ -861,52 +851,40 @@ function renderResult(data) {
   const mailHint = document.createElement('p');
   mailHint.className = 'field-hint';
   mailHint.textContent = (emailed ? t('mailHintOptional') : t('mailHint'))
-    .replace('{to}', data.payment.to)
+    .replace('{to}', data.orderEmail || '')
     .replace('{ref}', data.reference);
 
-  const interac = document.createElement('div');
-  interac.className = 'interac-box';
-  const ih = document.createElement('h3');
-  ih.textContent = emailed ? t('interacTitleNext') : t('interacTitle2');
-  const lines = [
-    [t('amountLabel'), fmtServer(data.payment.amountFormatted) + ' ' + (data.currency || 'CAD') + (data.currency === 'USD' ? '' : t('amountSuffix').replace(' CAD',''))],
-    [t('sendToLabel'), data.payment.to],
-    [t('autoDepositLabel'), t('autoDepositValue')],
-    [t('transferMsgLabel'), data.payment.message],
-  ];
-  interac.appendChild(ih);
-  for (const [label, value] of lines) {
-    const p = document.createElement('p');
-    const strong = document.createElement('strong');
-    strong.textContent = label;
-    const code = document.createElement('code');
-    code.textContent = value;
-    p.append(strong, code);
-    interac.appendChild(p);
-  }
-
   const stripeBox = document.createElement('div');
+  stripeBox.className = 'payment-box stripe-box';
+  const gh = document.createElement('h3');
+  gh.textContent = emailed ? t('stripeTitleNext') : t('stripeTitle2');
+  stripeBox.appendChild(gh);
+  const amountP = document.createElement('p');
+  const amountStrong = document.createElement('strong');
+  amountStrong.textContent = t('amountLabel');
+  const amountCode = document.createElement('code');
+  amountCode.textContent = fmtServer(data.payment.amountFormatted) + ' ' + (data.currency || 'CAD') +
+    (data.currency === 'USD' ? '' : t('amountSuffix').replace(' CAD', ''));
+  amountP.append(amountStrong, amountCode);
+  stripeBox.appendChild(amountP);
   const stripe = data.payment && data.payment.stripe;
   if (stripe && stripe.enabled && stripe.url) {
-    stripeBox.className = 'interac-box stripe-box';
-    const gh = document.createElement('h3');
-    gh.textContent = t('stripeTitle');
-    stripeBox.appendChild(gh);
     const gp = document.createElement('p');
     gp.textContent = lang === 'en' ? (stripe.instructionsEn || stripe.instructions) : stripe.instructions;
     stripeBox.appendChild(gp);
-    const links = stripe.url ? [{ label: t('stripeBtn') + (stripe.businessName ? ' — ' + stripe.businessName : ''), url: stripe.url }] : [];
-    for (const link of links) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-gold btn-large';
-      a.href = link.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = link.label;
-      const wrap = document.createElement('p');
-      wrap.appendChild(a);
-      stripeBox.appendChild(wrap);
-    }
+    const a = document.createElement('a');
+    a.className = 'btn btn-gold btn-large';
+    a.href = stripe.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = t('stripeBtn') + (stripe.businessName ? ' — ' + stripe.businessName : '');
+    const wrap = document.createElement('p');
+    wrap.appendChild(a);
+    stripeBox.appendChild(wrap);
+  } else {
+    const unavailable = document.createElement('p');
+    unavailable.textContent = t('stripeUnavailable');
+    stripeBox.appendChild(unavailable);
   }
 
   const delivery = document.createElement('p');
@@ -915,7 +893,7 @@ function renderResult(data) {
   delivery.append(dStrong, document.createTextNode(
     lang === 'en' ? t('deliveryText') : (data.delivery || t('deliveryText'))));
 
-  parts.push(refLabel, ref, itemsP, mailBtn, mailHint, interac, ...(stripeBox.childNodes.length ? [stripeBox] : []), delivery);
+  parts.push(refLabel, ref, itemsP, ...(emailed ? [stripeBox, mailBtn, mailHint] : [mailBtn, mailHint, stripeBox]), delivery);
   box.append(...parts);
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

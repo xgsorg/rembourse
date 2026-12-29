@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REMBOURSÉ — Guides fiscaux Québec &amp; fédéral</title>
-<meta name="description" content="REMBOURSÉ — guides fiscaux numériques en français et en anglais : maximiser son remboursement, autonome, locatif, famille, retraité, crypto, flip immobilier, succession, budget et dettes. Prix en CAD, taxes incluses. Paiement par virement Interac, livraison par courriel sous 24 h.">
+<meta name="description" content="REMBOURSÉ — guides fiscaux numériques en français et en anglais : maximiser son remboursement, autonome, locatif, famille, retraité, crypto, flip immobilier, succession, budget et dettes. Prix en CAD, taxes incluses. Paiement par carte via Stripe, livraison par courriel sous 24 h.">
 <link rel="stylesheet" href="/styles.css?v=20261223d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f2a4a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23d4a437' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
 </head>
@@ -42,7 +42,7 @@
     </div>
     <ul class="hero-points">
       <li data-i18n="heroPoint1">✓ Taxes incluses, aucun frais caché</li>
-      <li data-i18n="heroPoint2">✓ Paiement par virement Interac</li>
+      <li data-i18n="heroPoint2">✓ Paiement par carte via Stripe</li>
       <li data-i18n="heroPoint3">✓ Livraison par courriel sous 24 h</li>
     </ul>
   </section>
@@ -677,12 +677,12 @@
       <li>
         <span class="step-num">1</span>
         <h3 data-i18n="step1Title">Commandez</h3>
-        <p data-i18n="step1Text">Choisissez vos guides, indiquez votre nom et votre courriel, puis envoyez votre commande par courriel en un clic. Vous recevez une référence de commande (ex. REMBOURSE-XXXXXX).</p>
+        <p data-i18n="step1Text">Choisissez vos guides, indiquez votre nom et votre courriel, puis confirmez votre commande en un clic. Vous recevez une référence de commande (ex. REMBOURSE-XXXXXX).</p>
       </li>
       <li>
         <span class="step-num">2</span>
-        <h3 data-i18n="step2Title">Payez par virement Interac</h3>
-        <p data-i18n-html="step2Text">Envoyez le total (taxes incluses) par virement Interac à <strong>ligne15000@outlook.com</strong> — dépôt automatique, aucune question de sécurité. Indiquez votre référence de commande et votre courriel dans le message du virement.</p>
+        <h3 data-i18n="step2Title">Payez par carte via Stripe</h3>
+        <p data-i18n-html="step2Text">Après la confirmation, cliquez sur le bouton Stripe et payez le total affiché par carte. Utilisez le même courriel que pour votre commande et gardez votre référence de commande.</p>
       </li>
       <li>
         <span class="step-num">3</span>
@@ -714,12 +714,12 @@
         <p class="field-hint" data-i18n="emailHint">C’est à cette adresse que vos guides seront envoyés après réception du paiement.</p>
 
         <div aria-hidden="true" class="hp-field"><label>Ne pas remplir<input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="field-hint" id="stripe-note" hidden>💳 Paiement par carte aussi accepté via Stripe : le bouton Stripe apparaîtra après l’envoi de votre commande (même courriel, gardez votre référence). Le virement Interac reste disponible.</p>
+        <p class="field-hint" id="stripe-note" hidden>💳 Paiement par carte via Stripe : le bouton Stripe apparaîtra après l’envoi de votre commande (même courriel, gardez votre référence).</p>
         <button type="submit" class="btn btn-gold btn-large" id="submit-btn">Confirmer ma commande</button>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <p class="field-hint" data-i18n="formHint">
-          En confirmant, vous recevrez votre référence de commande et les instructions
-          de paiement Interac. Rien n’est payé sur ce site.
+          En confirmant, vous recevrez votre référence de commande et le bouton
+          de paiement par carte via Stripe.
         </p>
       </form>
     </div>
@@ -732,11 +732,11 @@
     <h2 data-i18n="faqTitle">Questions fréquentes</h2>
     <details>
       <summary data-i18n="faq1q">Comment vais-je recevoir mes guides ?</summary>
-      <p data-i18n="faq1a">Par courriel, à l’adresse que vous indiquez dans le formulaire. L’envoi est fait manuellement après réception de votre virement Interac, dans un délai de 24&nbsp;h. Pensez à vérifier votre dossier de courriels indésirables.</p>
+      <p data-i18n="faq1a">Par courriel, à l’adresse que vous indiquez dans le formulaire. L’envoi est fait manuellement après réception de votre paiement Stripe, dans un délai de 24&nbsp;h. Pensez à vérifier votre dossier de courriels indésirables.</p>
     </details>
     <details>
       <summary data-i18n="faq2q">Comment payer ?</summary>
-      <p data-i18n-html="faq2a">Par virement Interac (e-Transfer) à <strong>ligne15000@outlook.com</strong>. Le dépôt automatique est activé : aucune question de sécurité à créer. Dans le message du virement, indiquez obligatoirement votre référence de commande (ex. REMBOURSE-XXXXXX) et votre courriel, pour que nous puissions associer votre paiement à votre commande.</p>
+      <p data-i18n-html="faq2a">Par carte via Stripe. Après la confirmation de votre commande, cliquez sur le bouton Stripe affiché et payez le total indiqué. Utilisez le même courriel que pour votre commande et gardez votre référence de commande (ex. REMBOURSE-XXXXXX), pour que nous puissions associer votre paiement à votre commande.</p>
     </details>
     <details>
       <summary data-i18n="faq3q">Les prix incluent-ils les taxes ?</summary>
@@ -744,7 +744,7 @@
     </details>
     <details>
       <summary data-i18n="faq4q">Que se passe-t-il après ma commande ?</summary>
-      <p data-i18n="faq4a">Vous recevez une référence de commande et un bouton pour nous envoyer votre commande par courriel (message prérempli). Envoyez ensuite votre virement Interac avec la référence dans le message. Dès le paiement reçu, vos guides partent par courriel, sous 24&nbsp;h.</p>
+      <p data-i18n="faq4a">Vous recevez une référence de commande; votre commande nous est envoyée par courriel (un bouton prérempli reste disponible en secours). Payez ensuite par carte avec le bouton Stripe affiché. Dès le paiement reçu, vos guides partent par courriel, sous 24&nbsp;h.</p>
     </details>
     <details>
       <summary data-i18n="faq5q">Et si je n’ai rien reçu après 24 h ?</summary>
@@ -778,7 +778,7 @@
     changent et chaque situation est différente ; vérifiez les règles en vigueur auprès de l’Agence
     du revenu du Canada et de Revenu Québec, ou consultez un professionnel pour votre cas précis.
   </p>
-  <p class="muted" data-i18n="footerMuted">Aucune commande n’est conservée sur ce site. Paiement par virement Interac, livraison manuelle par courriel sous 24 h après réception du paiement.</p>
+  <p class="muted" data-i18n="footerMuted">Aucune commande n’est conservée sur ce site. Paiement par carte via Stripe, livraison manuelle par courriel sous 24 h après réception du paiement.</p>
 </footer>
 
 <!-- PROMO -->
@@ -788,7 +788,7 @@
   <h3 id="promo-title" data-i18n="promoTitle">📣 Bundle complet — les 23 guides (FR + EN)</h3>
   <p data-i18n-html="promoText">Les <strong>23 guides</strong> en français et en anglais pour <strong>599,99&nbsp;$</strong> CAD, taxes incluses — au lieu de 1 452,77&nbsp;$. Aussi : <strong>10 eBooks premium CAD</strong> (EPUB + PDF, FR + EN) en bundle à <strong>499,99&nbsp;$</strong>, <strong>2 eBooks USA</strong> (anglais seulement) en bundle à <strong>149,99&nbsp;$ USD</strong> et <strong>6 cours vidéo CAD en ligne</strong> (FR/EN) en bundle à <strong>1 499,99&nbsp;$</strong>, CAD taxes incluses.</p>
   <ul class="promo-points">
-    <li data-i18n="promoPoint1">✓ Paiement par virement Interac</li>
+    <li data-i18n="promoPoint1">✓ Paiement par carte via Stripe</li>
     <li data-i18n="promoPoint2">✓ Livraison par courriel sous 24 h après réception du paiement</li>
     <li data-i18n="promoPoint3">✓ Taxes incluses, aucun frais caché</li>
   </ul>
