@@ -7,11 +7,11 @@
  * payment/subscription records (reference, email, items, amount, status).
  * POST /api/order validates, computes the total server-side, generates an
  * order reference, emails the order to the owner via EmailJS when configured
- * (failure never fails the order) and always returns Interac e-Transfer
- * instructions plus a prefilled mailto: fallback link.
+ * (failure never fails the order) and returns Stripe card-payment
+ * instructions plus a prefilled mailto: order-email fallback link.
  * Delivery is manual, by email, after payment is received (délai 24 h).
  * POST /api/chat is a stateless rule-based robot limited strictly to the
- * REMBOURSÉ shop context (guides, prices, Interac payment, delivery).
+ * REMBOURSÉ shop context (guides, prices, Stripe payment, delivery).
  */
 const http = require('http');
 const fs = require('fs');
@@ -24,10 +24,9 @@ adminDb.init();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const INTERAC_EMAIL = process.env.INTERAC_EMAIL || 'ligne15000@outlook.com';
 const OWNER_EMAIL = 'ligne15000@outlook.com'; // order + security-alert recipient
 
-// Stripe Checkout (optional card payment; Interac always stays available).
+// Stripe Checkout (the only payment method: card via Stripe).
 // Keys come from the environment ONLY — never hard-code a key here.
 //   STRIPE_SECRET_KEY=sk_live_... (or rk_live_... / sk_test_... for tests)
 //   STRIPE_BUSINESS_NAME=REMBOURSÉ   (optional; default REMBOURSÉ)
@@ -35,8 +34,9 @@ const OWNER_EMAIL = 'ligne15000@outlook.com'; // order + security-alert recipien
 // (branding_settings[display_name] + statement_descriptor_suffix), so each
 // site shows its own business name, never King's personal name. Buttons
 // appear in the order result only when configured; delivery still happens
-// only after King confirms payment (Interac OR Stripe) and clicks
-// Release docs. A Stripe failure never fails the order (Interac remains).
+// only after King confirms the Stripe payment and clicks Release docs.
+// A Stripe failure never fails the order email, but no other payment
+// method is offered: the result then says Stripe is unavailable.
 const STRIPE_DEFAULT_BUSINESS_NAME = 'REMBOURSÉ';
 function stripeBusinessName() {
   const name = String(process.env.STRIPE_BUSINESS_NAME || '').trim();
@@ -45,22 +45,31 @@ function stripeBusinessName() {
 function stripeConfigured() {
   return /^(sk|rk)_(live|test)_[A-Za-z0-9]+$/.test(String(process.env.STRIPE_SECRET_KEY || '').trim());
 }
+function stripeUnavailableInstructions() {
+  return {
+    fr: 'Le paiement Stripe n’est pas disponible pour le moment. Gardez votre référence et écrivez-nous par courriel : nous vous aiderons à terminer votre commande.',
+    en: 'Stripe payment is unavailable right now. Keep your reference and write to us by email: we will help you complete your order.',
+  };
+}
 function stripePayment(order, reference) {
-  if (!stripeConfigured()) return { enabled: false, url: null, businessName: stripeBusinessName() };
+  if (!stripeConfigured()) {
+    const unavailable = stripeUnavailableInstructions();
+    return { enabled: false, url: null, businessName: stripeBusinessName(), instructions: unavailable.fr, instructionsEn: unavailable.en };
+  }
   return {
     enabled: true,
     url: null, // filled by createStripeCheckoutSession() in handleOrder
     businessName: stripeBusinessName(),
     instructions:
-      'Ou payez par carte via Stripe (bouton ci-dessous) — le paiement s’affiche sous le nom « ' +
+      'Payez par carte via Stripe (bouton ci-dessous) — le paiement s’affiche sous le nom « ' +
       stripeBusinessName() + ' ». Gardez votre référence ' + reference +
       ' et utilisez le même courriel (' + order.email + '). ' +
-      'Livraison après confirmation du paiement, comme pour Interac.',
+      'Livraison après confirmation du paiement.',
     instructionsEn:
-      'Or pay by card via Stripe (button below) — the payment shows under the name “' +
+      'Pay by card via Stripe (button below) — the payment shows under the name “' +
       stripeBusinessName() + '”. Keep your reference ' + reference +
       ' and use the same email (' + order.email + '). ' +
-      'Delivery after payment is confirmed, same as Interac.',
+      'Delivery after payment is confirmed.',
   };
 }
 function stripeCheckoutParams(response) {
@@ -805,14 +814,15 @@ function buildOrderResponse(order) {
   const currency = order.currency || 'CAD';
   const usd = currency === 'USD';
   const fmt = (c) => formatMoney(c, currency);
-  const interacMessage = reference + ' — ' + order.email;
   const stripe = stripePayment(order, reference);
   const payNote = usd
-    ? 'Prices are in USD. Payment is by Interac e-Transfer (Canada) to ' + INTERAC_EMAIL +
-      ': send the CAD equivalent of ' + fmt(order.totalCents) + ' USD and write the reference in the transfer message. ' +
-      'If you cannot send an Interac e-Transfer, email ' + INTERAC_EMAIL + ' with your reference before paying.'
-    : 'Paiement : virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL;
+    ? 'Prices are in USD. Payment is by card via Stripe: use the Stripe button shown after ordering on the site (display name: ' +
+      stripeBusinessName() + '), same email, reference ' + reference + '.'
+    : 'Paiement : par carte via Stripe (bouton affiché après la commande sur le site, nom affiché : ' +
+      stripeBusinessName() + '), même courriel, référence ' + reference + '.';
 
+  // Prefilled order email to the owner (fallback if the automatic owner
+  // email fails; the Release docs link only travels in the owner email).
   const mailLines = [
     usd ? 'Hello,' : 'Bonjour,',
     '',
@@ -830,16 +840,12 @@ function buildOrderResponse(order) {
     (usd ? 'Total: ' : 'Total (taxes incluses) : ') + fmt(order.totalCents) + ' ' + currency,
     '',
     payNote,
-    (usd ? 'Transfer message: ' : 'Message du virement : ') + interacMessage,
-    ...(stripe.enabled ? [usd
-      ? 'Or pay by card via Stripe (button shown after ordering on the site, display name: ' + stripeBusinessName() + '), same email, reference ' + reference + '. Interac remains available first.'
-      : 'Ou paiement par carte via Stripe (bouton affiché après la commande sur le site, nom affiché : ' + stripeBusinessName() + '), même courriel, référence ' + reference + '.'] : []),
     '',
     usd ? 'Please email my products and access links after payment is received (within 24 hours).'
         : 'Merci de m’envoyer mes documents par courriel après réception du paiement (délai 24 h).',
   ];
   const mailto =
-    'mailto:' + INTERAC_EMAIL +
+    'mailto:' + OWNER_EMAIL +
     '?subject=' + encodeURIComponent('Commande ' + reference + ' — REMBOURSÉ') +
     '&body=' + encodeURIComponent(mailLines.join('\n'));
 
@@ -849,25 +855,20 @@ function buildOrderResponse(order) {
     reference,
     name: order.name,
     email: order.email,
+    orderEmail: OWNER_EMAIL,
     items: order.lines,
     total,
     totalFormatted: fmt(order.totalCents),
     currency,
     taxesIncluded: !usd,
     payment: {
-      method: 'Interac e-Transfer',
-      to: INTERAC_EMAIL,
+      method: 'Stripe',
       amount: total,
       amountFormatted: fmt(order.totalCents),
       currency,
-      autodeposit: true,
-      message: interacMessage,
       stripe,
-      instructions: usd
-        ? payNote + ' Transfer message: ' + interacMessage
-        : 'Envoyez un virement Interac de ' + fmt(order.totalCents) + ' CAD à ' + INTERAC_EMAIL +
-          ' (dépôt automatique activé, aucune question de sécurité). Dans le message du virement, ' +
-          'indiquez obligatoirement : ' + interacMessage,
+      instructions: stripe.instructions,
+      instructionsEn: stripe.instructionsEn,
     },
     delivery: usd
       ? 'Delivery by email to ' + order.email + ' after payment is received, within 24 hours.'
@@ -875,12 +876,12 @@ function buildOrderResponse(order) {
         ' après réception du paiement, dans un délai de 24 h.',
     mailto,
     nextSteps: usd ? [
-      '1. Send your order by email (button below) or write to ' + INTERAC_EMAIL + ' with reference ' + reference + '.',
-      '2. ' + payNote + ' Transfer message: ' + interacMessage,
+      '1. Send your order by email (button below) or write to ' + OWNER_EMAIL + ' with reference ' + reference + '.',
+      '2. ' + payNote,
       '3. You will receive your products and access links by email within 24 hours after payment is received.',
     ] : [
-      '1. Cliquez sur le bouton pour envoyer votre commande par courriel (ou écrivez à ' + INTERAC_EMAIL + ' avec la référence ' + reference + ').',
-      '2. Envoyez le virement Interac de ' + fmt(order.totalCents) + ' à ' + INTERAC_EMAIL + ' avec le message : ' + interacMessage,
+      '1. Cliquez sur le bouton pour envoyer votre commande par courriel (ou écrivez à ' + OWNER_EMAIL + ' avec la référence ' + reference + ').',
+      '2. ' + payNote,
       '3. Vous recevrez vos documents (guides, eBooks et accès aux cours) par courriel dans les 24 h suivant la réception du paiement.',
     ],
   };
@@ -933,10 +934,10 @@ async function sendOrderEmail(response) {
       tot: Math.round(response.total * 100), cur, exp: Date.now() + 30 * 24 * 3600 * 1000,
     });
     const url = PUBLIC_BASE_URL + '/release?token=' + encodeURIComponent(token);
-    releaseLines = ['', 'RELEASE DOCS (après réception du paiement Interac ou Stripe seulement) :', url];
+    releaseLines = ['', 'RELEASE DOCS (après réception du paiement Stripe seulement) :', url];
     releaseSection = {
       title: '🚀 Release docs',
-      rows: [['', 'Quand le paiement (Interac ou Stripe) est reçu/confirmé, cliquez le bouton : le client recevra ses documents par courriel automatiquement (📖 lecture en ligne des eBooks sans téléchargement, PDF/EPUB optionnels, et accès aux cours vidéo). Lien valide 30 jours, ne le partagez pas.']],
+      rows: [['', 'Quand le paiement Stripe est reçu/confirmé, cliquez le bouton : le client recevra ses documents par courriel automatiquement (📖 lecture en ligne des eBooks sans téléchargement, PDF/EPUB optionnels, et accès aux cours vidéo). Lien valide 30 jours, ne le partagez pas.']],
       raw: '<div style="padding:16px 14px;"><a href="' + escapeHtml(url) + '" style="display:inline-block;background:#0a2342;color:#e8c766;' +
         'padding:15px 22px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;">✅ Paiement reçu — Release docs</a></div>',
     };
@@ -951,9 +952,8 @@ async function sendOrderEmail(response) {
     'Produits commandés :',
     ...itemLines,
     '',
-    'Total : ' + response.totalFormatted + ' ' + cur + (cur === 'USD' ? ' (USD — recevoir l\'équivalent CAD par Interac)' : ' (taxes incluses)'),
-    'Paiement : virement Interac de ' + response.totalFormatted + ' ' + cur + ' à ' + INTERAC_EMAIL + ' (dépôt automatique)',
-    'Message du virement : ' + response.payment.message,
+    'Total : ' + response.totalFormatted + ' ' + cur + (cur === 'USD' ? ' (USD)' : ' (taxes incluses)'),
+    'Paiement : par carte via Stripe, ' + response.totalFormatted + ' ' + cur + ' (nom affiché : ' + stripeBusinessName() + ', référence ' + response.reference + ')',
     '',
     'Après réception du paiement : cliquez Release docs, le client reçoit ses liens de téléchargement et d\'accès aux cours par courriel.',
     ...releaseLines,
@@ -976,11 +976,11 @@ async function sendOrderEmail(response) {
       ],
     },
     {
-      title: '💳 Paiement Interac',
+      title: '💳 Paiement Stripe',
       rows: [
         ['Montant à recevoir', response.totalFormatted + ' ' + cur, true],
-        ['Envoyé à', INTERAC_EMAIL + ' (dépôt automatique)'],
-        ['Message du virement', response.payment.message],
+        ['Méthode', 'Carte via Stripe (nom affiché : ' + stripeBusinessName() + ')'],
+        ['Référence de commande', response.reference],
       ],
     },
     {
@@ -1005,7 +1005,7 @@ async function sendOrderEmail(response) {
 // the (public) repo — unreadable without REMBOURSE_SECRET, which exists
 // only as a Railway env var. Order email to the owner carries a signed
 // release link (HMAC, 30 days, no password). King clicks it ONLY after
-// seeing the Interac payment, confirms on the page, and the server emails
+// seeing the Stripe payment, confirms on the page, and the server emails
 // the client signed download links (14 days). Downloads decrypt in memory
 // and serve the PDF only with a valid token naming that product.
 // Nothing is stored: released refs are remembered in memory only to stop
@@ -1086,7 +1086,7 @@ function handleReleaseGet(req, res, url) {
     '<strong>Total commandé :</strong> ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') + '</p><ul>' + items + '</ul>' +
     (already
       ? '<p class="ok">✅ Déjà libéré : le client a reçu ses liens (lecture en ligne, téléchargement, cours) par courriel.</p>'
-      : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le virement Interac</strong> de ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') +
+      : '<p class="warn">⚠️ Cliquez seulement si vous avez <strong>reçu le paiement Stripe</strong> de ' + formatMoney(payload.tot || 0, payload.cur || 'CAD') + ' ' + escapeHtml(payload.cur || 'CAD') +
         ' avec la référence ' + escapeHtml(payload.r) + '. Le client recevra immédiatement ses liens de téléchargement par courriel.</p>' +
         '<form method="POST" action="/release/confirm"><input type="hidden" name="token" value="' +
         escapeHtml(url.searchParams.get('token')) + '"><button type="submit">✅ Paiement reçu — Release docs</button></form>')));
@@ -1813,7 +1813,17 @@ function handleOrder(req, res) {
     const response = buildOrderResponse(result);
     await adminDb.recordPayment({ reference: response.reference, email: response.email, name: response.name, items: response.items.map((l) => l.name + ' x' + l.qty), totalCents: Math.round(response.total * 100), currency: response.currency || 'CAD', status: 'pending' });
     try { await createStripeCheckoutSession(response); }
-    catch { if (response.payment && response.payment.stripe) { response.payment.stripe.enabled = false; response.payment.stripe.url = null; } }
+    catch {
+      if (response.payment && response.payment.stripe) {
+        const unavailable = stripeUnavailableInstructions();
+        response.payment.stripe.enabled = false;
+        response.payment.stripe.url = null;
+        response.payment.stripe.instructions = unavailable.fr;
+        response.payment.stripe.instructionsEn = unavailable.en;
+        response.payment.instructions = unavailable.fr;
+        response.payment.instructionsEn = unavailable.en;
+      }
+    }
     if (emailjsConfigured()) {
       try {
         await sendOrderEmail(response);
@@ -1831,7 +1841,7 @@ function handleOrder(req, res) {
 
 // --- Chat robot (stateless, REMBOURSÉ context ONLY) ------------------------
 // Rule-based replies about the guides/prices (taxes included), the bundle,
-// Interac payment, manual 24 h delivery, PDF format and contact. Anything
+// Stripe payment, manual 24 h delivery, PDF format and contact. Anything
 // else gets a polite refusal + redirect. The visitor's message is never
 // echoed back, so SIN-like numbers can never leak into a reply.
 const CHAT_PRODUCT_KEYWORDS = [
@@ -1900,10 +1910,13 @@ function chatReply(rawMessage, lang) {
   const disclaimer = en
     ? 'The guides are general information only, not personalized advice, and they do not guarantee any result or that you will not be audited.'
     : 'Les guides sont de l\'information générale seulement, pas un conseil personnalisé, et ne garantissent aucun résultat ni l\'absence d\'audit.';
-  const paymentLineBase = en
-    ? 'Payment: Interac e-Transfer to ' + INTERAC_EMAIL + ' (autodeposit, no security question). In the transfer message, always write your order reference + your email (e.g. REMBOURSE-XXXXXX — you@example.com).'
-    : 'Paiement : virement Interac à ' + INTERAC_EMAIL + ' (dépôt automatique, aucune question de sécurité). Dans le message du virement, indiquez toujours votre référence de commande + votre courriel (ex. REMBOURSE-XXXXXX — vous@exemple.com).';
-  const paymentLine = paymentLineBase + (stripeConfigured() ? (en ? ' Or pay by card via Stripe: the Stripe button appears after you submit your order on this site (same email, keep your reference).' : ' Ou payez par carte via Stripe : le bouton Stripe apparaît après l’envoi de votre commande sur ce site (même courriel, gardez votre référence).') : '');
+  const paymentLine = stripeConfigured()
+    ? (en
+      ? 'Payment: by card via Stripe. Submit your order on this site first: the Stripe button then appears (same email, keep your order reference, e.g. REMBOURSE-XXXXXX).'
+      : 'Paiement : par carte via Stripe. Envoyez d’abord votre commande sur ce site : le bouton Stripe apparaît ensuite (même courriel, gardez votre référence de commande, ex. REMBOURSE-XXXXXX).')
+    : (en
+      ? 'Payment is by card via Stripe only. If no Stripe button appears after you submit your order, write to ' + OWNER_EMAIL + ' with your order reference.'
+      : 'Le paiement se fait par carte via Stripe seulement. Si aucun bouton Stripe n’apparaît après l’envoi de votre commande, écrivez à ' + OWNER_EMAIL + ' avec votre référence de commande.');
   const deliveryLine = en
     ? 'Delivery is by email within 24 hours after payment is received — there is no automatic/instant delivery. Each guide includes both the French and English PDF; each CAD eBook can be read online in French and English with no download needed (EPUB + PDF files also included as optional downloads) and each USA eBook in English only; CAD online courses are 4 or 8 narrated video lessons in French and as many in English at 30+ minutes per module, and the USA Taxes course is 8 lessons in English only at 30+ minutes per module (slides with burned-in subtitles, written summary per module); eBooks are separate products. One currency per order (CAD or USD).'
     : 'La livraison se fait par courriel dans les 24 h suivant la réception du paiement — aucune livraison automatique/instantanée. Chaque guide inclut le PDF en français ET en anglais; chaque eBook CAD se lit en ligne en français et en anglais, sans téléchargement nécessaire (fichiers EPUB + PDF aussi inclus en téléchargement optionnel) et chaque eBook USA en anglais seulement; les cours CAD comprennent 4 ou 8 leçons vidéo narrées en français et autant en anglais de 30 minutes et plus par module, et le cours USA Taxes 8 leçons en anglais seulement de 30 minutes et plus par module (diapositives avec sous-titres intégrés, résumé écrit par module); les eBooks sont des produits séparés. Une seule devise par commande (CAD ou USD).';
@@ -1928,15 +1941,15 @@ function chatReply(rawMessage, lang) {
     'ma situation', 'my situation', 'combien je vais recevoir', 'how much will i get',
     'how much will i receive', 'devrais-je', 'should i', 'mon cas', 'my case')) {
     return disclaimer + ' ' + (en
-      ? 'I can only help with the REMBOURSÉ guides, prices, Interac payment and delivery. '
-      : 'Je peux seulement aider avec les guides REMBOURSÉ, les prix, le paiement Interac et la livraison. ') + contactLine;
+      ? 'I can only help with the REMBOURSÉ guides, prices, Stripe payment and delivery. '
+      : 'Je peux seulement aider avec les guides REMBOURSÉ, les prix, le paiement par carte via Stripe et la livraison. ') + contactLine;
   }
   // Online eBook reading (no download needed).
   if (has('lire en ligne', 'lecture en ligne', 'read online', 'online reading',
     'sans telecharger', 'without downloading', 'no download', 'liseuse en ligne')) {
     return en
-      ? 'Yes — every CAD premium eBook can be read online in French AND English, and every USA eBook in English only, with no download needed. After your Interac payment is received and released (within 24 hours), you get a 📖 Read online link by email: open it and read the whole book in your browser, with a FR/EN toggle. EPUB + PDF files are also included as optional downloads if you want to keep them.\n' + paymentLine + '\n' + disclaimer
-      : 'Oui — chaque eBook premium CAD se lit en ligne en français ET en anglais, et chaque eBook USA en anglais seulement, sans téléchargement nécessaire. Après réception et libération de votre paiement Interac (dans les 24 h), vous recevez un lien 📖 Lire en ligne par courriel : ouvrez-le et lisez tout le livre dans votre navigateur, avec bascule FR/EN. Les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel si vous voulez les garder.\n' + paymentLine + '\n' + disclaimer;
+      ? 'Yes — every CAD premium eBook can be read online in French AND English, and every USA eBook in English only, with no download needed. After your Stripe payment is received and released (within 24 hours), you get a 📖 Read online link by email: open it and read the whole book in your browser, with a FR/EN toggle. EPUB + PDF files are also included as optional downloads if you want to keep them.\n' + paymentLine + '\n' + disclaimer
+      : 'Oui — chaque eBook premium CAD se lit en ligne en français ET en anglais, et chaque eBook USA en anglais seulement, sans téléchargement nécessaire. Après réception et libération de votre paiement Stripe (dans les 24 h), vous recevez un lien 📖 Lire en ligne par courriel : ouvrez-le et lisez tout le livre dans votre navigateur, avec bascule FR/EN. Les fichiers EPUB + PDF sont aussi inclus en téléchargement optionnel si vous voulez les garder.\n' + paymentLine + '\n' + disclaimer;
   }
   // Specific guide / bundle.
   for (const [id, keywords] of CHAT_PRODUCT_KEYWORDS) {
@@ -2029,10 +2042,10 @@ function chatReply(rawMessage, lang) {
         paymentLine + '\n' + deliveryLine;
   }
   // Payment.
-  if (has('stripe', 'interac', 'payer', 'paiement', 'virement', 'pay', 'payment', 'e-transfer', 'etransfer', 'carte de credit', 'credit card')) {
+  if (has('stripe', 'payer', 'paiement', 'pay', 'payment', 'carte de credit', 'credit card')) {
     return paymentLine + '\n' + deliveryLine + '\n' + (en
-      ? 'Place your order on this site first to get your reference, then send the exact total shown.'
-      : 'Passez d\'abord votre commande sur ce site pour obtenir votre référence, puis envoyez le total exact affiché.');
+      ? 'Place your order on this site first to get your reference, then pay the exact total shown with the Stripe button.'
+      : 'Passez d\'abord votre commande sur ce site pour obtenir votre référence, puis payez le total exact affiché avec le bouton Stripe.');
   }
   // Delivery.
   if (has('livraison', 'delai', 'recevoir', 'quand', 'delivery', 'when', 'receive', '24 h', '24h', 'instant')) {
@@ -2047,8 +2060,8 @@ function chatReply(rawMessage, lang) {
   // How to order.
   if (has('commander', 'acheter', 'order', 'buy', 'comment ca marche', 'how it works', 'how do i')) {
     return en
-      ? 'To order: 1) choose your guide(s) or the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included) on this site and submit the order form to get your reference; 2) send the Interac e-Transfer for the exact total to ' + INTERAC_EMAIL + ' (autodeposit) with your reference + email in the transfer message; 3) ' + deliveryLine
-      : 'Pour commander : 1) choisissez votre ou vos guides, ou le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses), sur ce site et envoyez le formulaire pour obtenir votre référence; 2) envoyez le virement Interac du total exact à ' + INTERAC_EMAIL + ' (dépôt automatique) avec votre référence + votre courriel dans le message du virement; 3) ' + deliveryLine;
+      ? 'To order: 1) choose your guide(s) or the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes included) on this site and submit the order form to get your reference; 2) pay the exact total by card with the Stripe button shown (same email, keep your reference); 3) ' + deliveryLine
+      : 'Pour commander : 1) choisissez votre ou vos guides, ou le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + ', taxes incluses), sur ce site et envoyez le formulaire pour obtenir votre référence; 2) payez le total exact par carte avec le bouton Stripe affiché (même courriel, gardez votre référence); 3) ' + deliveryLine;
   }
   // Taxes included.
   if (has('taxe', 'tax', 'tps', 'tvq', 'gst', 'qst', 'incluse', 'included')) {
@@ -2065,8 +2078,8 @@ function chatReply(rawMessage, lang) {
   // Greeting / thanks.
   if (/^\s*(bonjour|salut|bonsoir|hello|hi|hey)\b/.test(t) || has('merci', 'thank')) {
     return en
-      ? 'Hello! I can help with the REMBOURSÉ guides and prices (taxes included), the 23-guide bundle, Interac payment and delivery. What would you like to know?'
-      : 'Bonjour! Je peux vous aider avec les guides REMBOURSÉ et leurs prix (taxes incluses), le bundle des 23 guides, le paiement Interac et la livraison. Que voulez-vous savoir?';
+      ? 'Hello! I can help with the REMBOURSÉ guides and prices (taxes included), the 23-guide bundle, Stripe payment and delivery. What would you like to know?'
+      : 'Bonjour! Je peux vous aider avec les guides REMBOURSÉ et leurs prix (taxes incluses), le bundle des 23 guides, le paiement par carte via Stripe et la livraison. Que voulez-vous savoir?';
   }
   // Generic tax topic: point to the guides, no personalized advice.
   if (has('impot', 'tax return', 'declaration', 'deduction', 'credit', 'revenu', 'income', 'arc', 'cra', 'revenu quebec')) {
@@ -2076,8 +2089,8 @@ function chatReply(rawMessage, lang) {
   }
   // Off-topic: polite refusal + redirect, never echo the message.
   return en
-    ? 'Sorry, I can only answer questions about REMBOURSÉ: the guides and prices (taxes included), the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), Interac payment to ' + INTERAC_EMAIL + ', and manual delivery within 24 hours after payment. ' + contactLine
-    : 'Désolé, je peux seulement répondre aux questions sur REMBOURSÉ : les guides et les prix (taxes incluses), le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), le paiement Interac à ' + INTERAC_EMAIL + ' et la livraison manuelle dans les 24 h suivant le paiement. ' + contactLine;
+    ? 'Sorry, I can only answer questions about REMBOURSÉ: the guides and prices (taxes included), the 23-guide bundle (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), card payment via Stripe, and manual delivery within 24 hours after payment. ' + contactLine
+    : 'Désolé, je peux seulement répondre aux questions sur REMBOURSÉ : les guides et les prix (taxes incluses), le bundle des 23 guides (' + formatCAD(PRODUCTS['bundle-complet'].priceCents) + '), le paiement par carte via Stripe et la livraison manuelle dans les 24 h suivant le paiement. ' + contactLine;
 }
 
 function handleChat(req, res) {

@@ -1,5 +1,5 @@
 {
-  "description": "REMBOURSÉ — guides fiscaux numériques (Québec / fédéral). Node.js sans dépendances, commandes par courriel, paiement Interac.",
+  "description": "REMBOURSÉ — guides fiscaux numériques (Québec / fédéral). Node.js sans dépendances, commandes par courriel, paiement par carte via Stripe.",
   "engines": {
     "node": ">=22.5"
   },
